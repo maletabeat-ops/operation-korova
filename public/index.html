@@ -114,6 +114,12 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .mi .prog{grid-column:1/-1;margin:2px 0 0;height:4px}
 #vs{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:linear-gradient(90deg,#4a1a2a,#2a1a4a);border:1px solid #ff6b8a;font:600 15px Rubik,sans-serif}#vs small{display:block;font-weight:400;font-size:13px;color:#ffc0cc}
 #tsc{position:absolute;left:50%;top:46px;transform:translateX(-50%);font:600 12px Rubik,sans-serif;white-space:nowrap;background:rgba(10,14,34,.6);padding:2px 10px;border-radius:10px}#tsc[hidden]{display:none}#tsc b{font:400 14px 'Russo One',sans-serif}body.clip #tsc{display:none}
+#bCine{position:absolute;left:calc(50% + 74px);top:76px;pointer-events:auto;min-height:30px;padding:4px 9px;border-radius:15px;border:1px solid rgba(255,255,255,.35);background:rgba(10,14,34,.6);font-size:14px;cursor:pointer}#bCine[hidden]{display:none}body.clip #bCine{display:none}
+#rcam{position:absolute;left:50%;top:30%;transform:translateX(-50%);text-align:center;font:400 clamp(20px,5vw,30px) 'Russo One',sans-serif;color:#fff;background:rgba(80,10,20,.55);border:2px solid #ff5a4a;padding:8px 18px;border-radius:16px;white-space:nowrap}#rcam b{color:#ff5a4a}#rcam small{display:block;font:600 13px Rubik,sans-serif;color:#ffd0d0}#rcam[hidden]{display:none}
+.ft.emo{background:rgba(255,255,255,.94);color:#111!important;padding:3px 11px;border-radius:14px;font:600 18px Rubik,sans-serif!important;box-shadow:0 3px 10px rgba(0,0,0,.45);text-shadow:none}
+#bEmo{right:20px;bottom:330px;width:48px!important;height:48px!important;font-size:22px!important;background:rgba(10,14,34,.6)}
+#emo{position:absolute;right:76px;bottom:326px;display:flex;gap:6px;pointer-events:auto}#emo[hidden]{display:none}#emo button{position:static!important;width:auto!important;height:44px!important;padding:0 10px!important;border-radius:22px!important;background:rgba(255,255,255,.92)!important;color:#111!important;text-shadow:none!important;font:600 15px Rubik,sans-serif!important;border:0!important}
+#clipv{z-index:5}#cvid{display:block;width:100%;max-height:56vh;aspect-ratio:9/16;object-fit:contain;border-radius:12px;background:#000;margin:8px 0}
 #flash{position:fixed;inset:0;background:#dfe8ff;opacity:0;pointer-events:none;z-index:1}
 .sl{font:600 12px Rubik,sans-serif;color:#9aa3c8;margin:12px 0 4px;text-transform:uppercase;letter-spacing:.05em}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
@@ -146,10 +152,10 @@ body.clip #wm{display:block}body.clip #touch{opacity:.3}body.clip #bClip{top:aut
 <div id="tl" hidden><div id="score">0</div><div id="lvl"></div>
 <div class="bar"><span data-t="shield">Shield</span><div class="meter"><i id="sh"></i></div></div>
 <div class="bar"><span data-t="hold">Hold</span><div class="meter" id="cg"><i id="cgi"></i></div></div><div id="pc"></div><div id="chl" hidden></div><div id="pw" hidden></div><canvas id="mm" width="300" height="300"></canvas><button id="bInv" hidden>+ Invite a friend</button></div><div id="arr"><i></i><span></span></div>
-<div id="timer" hidden>3:00</div><div id="tsc" hidden></div><button id="bClip" hidden data-t="clip">● Clip</button><div id="wait" hidden></div><div id="wm" data-t="wm">OPERATION MOO<small>play free — link in bio</small></div><div id="lb"></div><div id="feed"></div><div id="unl" hidden></div>
+<div id="timer" hidden>3:00</div><div id="tsc" hidden></div><button id="bClip" hidden data-t="clip">● Clip 20s</button><button id="bCine" hidden>🎬</button><div id="rcam" hidden></div><div id="wait" hidden></div><div id="wm" data-t="wm">OPERATION MOO<small>play free — link in bio</small></div><div id="lb"></div><div id="feed"></div><div id="unl" hidden></div>
 <div id="ev" hidden><b id="evt"></b><small id="evd"></small></div>
-<div id="hint" hidden data-t="hint">WASD — fly · Space — beam · E or Shift — pulse: knocks cargo out of other saucers</div>
-<div id="touch"><div id="jzone"></div><div id="joy"><i></i></div><button id="bGad">DASH</button><button id="bAuto">AUTO</button><button id="bPulse" data-t="pulse">PULSE</button><button id="bBeam" data-t="beam">BEAM</button></div><div id="tut" hidden></div>
+<div id="hint" hidden data-t="hint">WASD — fly · Space — beam · E — pulse · Q — gadget · 1–6 — emotes · M — music</div>
+<div id="touch"><div id="jzone"></div><div id="joy"><i></i></div><button id="bGad">DASH</button><button id="bAuto">AUTO</button><button id="bPulse" data-t="pulse">PULSE</button><button id="bBeam" data-t="beam">BEAM</button><button id="bEmo">😀</button><div id="emo" hidden></div></div><div id="tut" hidden></div>
 </div>
 <div class="ov" id="menu"><div class="card">
 <div class="lang"><button data-l="en">EN</button><button data-l="ru">RU</button></div>
@@ -181,13 +187,14 @@ body.clip #wm{display:block}body.clip #touch{opacity:.3}body.clip #bClip{top:aut
 </div></div>
 <div class="ov" id="end" hidden><div class="card">
 <h2 id="et">Round over</h2><p class="tag" id="es"></p>
-<p id="aw"></p><ol id="res"></ol><div id="rew"></div><button class="btn2" id="nudge" hidden></button><p class="small" id="rec"></p>
+<p id="aw"></p><ol id="res"></ol><div id="rew"></div><button class="btn2" id="nudge" hidden></button><button class="btn2" id="clipBtn" hidden></button><p class="small" id="rec"></p>
 <p id="unlk"></p><div class="daily" id="daily2"></div><button class="btn" id="again">One more round</button><button class="btn2" id="share">Challenge a friend</button><input id="shareTxt" readonly hidden><button class="btn2" id="toHangar" data-t="toHangar">To the hangar</button>
 </div></div>
+<div class="ov" id="clipv" hidden><div class="card"><h2 data-t="clipT">Your clip</h2><video id="cvid" playsinline loop muted controls></video><p class="small" id="cinfo"></p><button class="btn" id="cShare" data-t="cShare">Share</button><button class="btn2" id="cSave" data-t="cSave">Download</button><button class="btn2" id="cClose" data-t="cClose">Close</button></div></div>
 <script>
 (function(){var l=null;try{l=localStorage.getItem('ufo_lang')}catch(e){}if(!l)l=/^ru\b|^ru-/i.test(navigator.language||'')?'ru':'en';window.LANG=l==='ru'?0:1;
 document.documentElement.lang=l;if(l!=='ru')return;
-var R={shield:'Щит',hold:'Трюм',clip:'● Клип',wm:'ОПЕРАЦИЯ «КОРОВА»<small>играй бесплатно — ссылка в профиле</small>',hint:'WASD — полёт · Пробел — луч · E или Shift — импульс: выбивает груз из чужой тарелки',pulse:'ИМПУЛЬС',beam:'ЛУЧ',
+var R={shield:'Щит',hold:'Трюм',clip:'● Клип 20 с',clipT:'Твой клип',cShare:'Поделиться',cSave:'Скачать',cClose:'Закрыть',wm:'ОПЕРАЦИЯ «КОРОВА»<small>играй бесплатно — ссылка в профиле</small>',hint:'WASD — полёт · Пробел — луч · E — импульс · Q — гаджет · 1–6 — эмодзи · M — музыка',pulse:'ИМПУЛЬС',beam:'ЛУЧ',
 title:'Операция «Корова»',tag:'Ангар пилота. Собери тарелку и утащи с фермы всё, что мычит.',tShape:'Корпус',tColor:'Окраска',tPilot:'Пилот',tBeam:'Луч',tTrail:'След',tArr:'Появление',tDrop:'Падение',tSet:'★ Наборы',xinfo:'★ — премиум-предметы за Ксенонит. Он даётся за новую лигу (+10), каждый 5-й уровень пилота (+5), 7-й день подарков (+10), космическую корову (+5) и первую победу дня (+2). Покупка Ксенонита за деньги — скоро.',loading:'Загрузка…',goFr:'Позвать друга',go:'Одиночная игра',how:'Как играть',toHangar:'В ангар',mHangar:'Ангар',mGear:'Снаряжение',mMis:'Задания',gGad:'Гаджет — клавиша Q или кнопка рядом с ЛУЧОМ',gUp:'Улучшения — работают всегда',optAuto:'Автолуч: луч включается сам, когда зависаешь над животным',sMode:'Режим',sMap:'Карта',optMus:'Музыка (клавиша M)',
 pts:'<span>Курица <b>5</b></span><span>Овца <b>10</b></span><span>Свинья <b>15</b></span><span>Корова <b>25</b></span><span>Фермер <b>40</b></span><span>Трактор <b>80</b></span>',
 rules:'<li>Держи луч над животным — оно взлетит и будет болтаться. Отпустишь — упадёт.</li><li>Полный трюм вези под корабль-матку в центре (на карте — «Б»). Разгрузка идёт по одному: чем дольше стоишь, тем выше множитель.</li><li><b>Импульс</b> (E, Shift или кнопка) оглушает тарелки рядом и вытряхивает груз из их трюма. Подбирай чужое!</li><li>Кто тебя обокрал — <b>обидчик</b>. Ударь его импульсом — бонус за месть.</li><li><b>Бонусы</b> — светящиеся кристаллы, которые корабль-матка сбрасывает над полями. Просто пролети сквозь кристалл: магнит, турбо или пузырь-щит. Их видно на карте ромбиками.</li><li>Очки за все раунды открывают корпуса, цвета, пилотов и лучи в ангаре.</li><li>Каждый день — три новых задания. Выполнил все — серия дней растёт.</li><li><b>Клип</b> (кнопка вверху или C) прячет интерфейс и замедляет яркие моменты — удобно записывать видео.</li><li>Говорят, иногда где-то в глуши бродит космическая корова…</li>'};
@@ -427,6 +434,7 @@ const IM={};for(const k of Object.keys(GEO))IM[k]=IMk(GEO[k],k==='cosmic'?new TH
 const PELL=IMk(new THREE.SphereGeometry(.25,6,4),new THREE.MeshBasicMaterial({color:new THREE.Color(3,2.4,1),toneMapped:false}),120,false);
 const SPARK=IMk(new THREE.BoxGeometry(.3,.3,.3),new THREE.MeshBasicMaterial({toneMapped:false}),800,false);
 const DUST=IMk(new THREE.IcosahedronGeometry(1,0),new THREE.MeshStandardMaterial({color:0x6b5a44,transparent:true,opacity:.5,roughness:1}),120,false);
+const GCOW=IMk(GEO.cow,new THREE.MeshBasicMaterial({color:new THREE.Color(.6,1.7,1.2),transparent:true,opacity:.42,blending:THREE.AdditiveBlending,depthWrite:false,toneMapped:false}),12,false);
 const GHOST=IMk(new THREE.SphereGeometry(.6,8,6),new THREE.MeshBasicMaterial({color:new THREE.Color(1,3,1.6),toneMapped:false}),200,false);
 const BULB=IMk(new THREE.SphereGeometry(.22,8,6),new THREE.MeshBasicMaterial({toneMapped:false}),300,false);
 const FLY=IMk(new THREE.SphereGeometry(.12,6,4),new THREE.MeshBasicMaterial({color:new THREE.Color(2.6,3.2,.8),toneMapped:false}),260,false);
@@ -560,7 +568,7 @@ const GX={b:burstRaw,d:dustRaw,s:(x,y,z,txt,c,sz,r=160,ex)=>{if(ex&&me&&ex.inclu
   k:pid=>{const k=byPid(pid);if(k)feed(k===me?_t('Ты — король похищений! Тебя будут трясти','You are the Abduction King! Everyone will be after you'):_t(`${k.name} — новый король похищений`,`${k.name} is the new Abduction King`),k===me?'#5cff8a':'#ffd23f')}};
 function gx(k,...a){GX[k](...a);if(LOG)LOG.push([k,...a])}
 function burst(...a){gx('b',...a)}function dust(...a){gx('d',...a)}
-const PE={say:(...a)=>say(...a),feed:(t,c)=>feed(t,c),banner:(t,d)=>banner(t,d),sfx:(n,a)=>{sfx[n](a);const v={stun:90,crash:220,deliver:25,zap:12,steal:60,revenge:50,lvl:40}[n];if(v)vibe(v)},shake:v=>shake=Math.max(shake,v),slow:d=>slowmo(d),mprog:(k,v)=>mprog(k,v),
+const PE={say:(...a)=>{say(...a);if((a[5]||0)>=24)clipPop(tx(a[3]),a[4])},feed:(t,c)=>feed(t,c),banner:(t,d)=>{banner(t,d);clipPop(tx(t),'#ffd23f')},rcam:pid=>rcamStart(pid),sfx:(n,a)=>{sfx[n](a);const v={stun:90,crash:220,deliver:25,zap:12,steal:60,revenge:50,lvl:40}[n];if(v)vibe(v)},shake:v=>shake=Math.max(shake,v),slow:d=>slowmo(d),mprog:(k,v)=>mprog(k,v),
   xen:v=>{addXen(v);feed(_t(`+${v} Ксенонита!`,`+${v} Xenonite!`),'#c89bff')},rival:pid=>{if(me)me.rival=pid?byPid(pid)||null:null},kick:(x,z)=>{if(me){me.vx+=x;me.vz+=z}},tp:(x,z,q)=>{if(me){me.x=x;me.z=z;me.vx=me.vz=0;NET.tseq=q}}};
 function pev(u,k,...a){if(!u||u.bot)return;if(u===me)PE[k](...a);else if(u.remote&&LOG)LOG.push(['p',u.pid,k,...a])}
 function setRival(a,b){if(!a)return;a.rival=b;pev(a,'rival',b?b.pid:null)}
@@ -623,7 +631,7 @@ function setMusic(v){MUS.on=v;LS.set('ufo_music',v);if(MUS.g)MUS.g.gain.setTarge
 addEventListener('pointerdown',()=>{ac();musicSet(map)},{once:true});addEventListener('keydown',e=>{ac();musicSet(map);if(e.code==='KeyM'&&document.activeElement!==$('nm'))setMusic(!MUS.on)});
 
 // ============ INPUT ============
-const keys={};addEventListener('keydown',e=>{keys[e.code]=1;if(e.code==='Space'&&state==='play')e.preventDefault();if((e.code==='KeyE'||e.code==='ShiftLeft'||e.code==='ShiftRight')&&state==='play'&&!e.repeat)doPulse();if(e.code==='KeyQ'&&state==='play'&&!e.repeat)doGadget()});addEventListener('keyup',e=>{keys[e.code]=0});
+const keys={};addEventListener('keydown',e=>{keys[e.code]=1;if(e.code==='Space'&&state==='play')e.preventDefault();if((e.code==='KeyE'||e.code==='ShiftLeft'||e.code==='ShiftRight')&&state==='play'&&!e.repeat)doPulse();if(e.code==='KeyQ'&&state==='play'&&!e.repeat)doGadget();if(/^Digit[1-6]$/.test(e.code)&&state==='play'&&!e.repeat&&document.activeElement!==$('nm'))doEmote(+e.code[5]-1)});addEventListener('keyup',e=>{keys[e.code]=0});
 const tin={jx:0,jy:0,jid:null,beam:false,ox:0,oy:0};const joy=$('joy'),knob=joy.firstChild,jz=$('jzone');
 const vibe=ms=>{try{if(navigator.vibrate)navigator.vibrate(ms)}catch(e){}};
 let autoBeam=LS.get('ufo_auto',matchMedia('(pointer:coarse)').matches);
@@ -633,6 +641,7 @@ jz.addEventListener('pointermove',jm);const je=e=>{if(e.pointerId!==tin.jid)retu
 {const b=$('bBeam');b.addEventListener('pointerdown',e=>{e.preventDefault();tin.beam=true;b.setPointerCapture(e.pointerId);ac()});const u=()=>tin.beam=false;b.addEventListener('pointerup',u);b.addEventListener('pointercancel',u)}
 {const b=$('bPulse');b.addEventListener('pointerdown',e=>{e.preventDefault();ac();if(state==='play')doPulse()})}
 {const b=$('bGad');b.addEventListener('pointerdown',e=>{e.preventDefault();ac();if(state==='play')doGadget()})}
+$('bEmo').addEventListener('pointerdown',e=>{e.preventDefault();const p=$('emo');p.hidden=!p.hidden});{const p=$('emo');['Му-у','👋','GG','🐄?','😂','😡'].forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();doEmote(i)});p.append(b)})}
 function setAuto(v){autoBeam=v;LS.set('ufo_auto',v);$('bAuto').classList.toggle('on',v);$('bAuto').textContent=_t(v?'АВТО ✓':'АВТО',v?'AUTO ✓':'AUTO');const o=$('optAuto');if(o)o.checked=v}
 $('bAuto').addEventListener('pointerdown',e=>{e.preventDefault();setAuto(!autoBeam)});
 function autoWant(){const Lv=L_(me),R2=Lv.R*.9;for(const e of ents){if(e.dead)continue;const d=hyp(e.x-me.x,e.z-me.z);if(d>R2+1)continue;if(e.y>.6)return true;if(T[e.t].m<=Lv.str&&me.cargo.length<Lv.cap)return true}return false}
@@ -660,7 +669,7 @@ function botCtl(u){const g=u.goal;u.ctl.beam=false;u.ctl.x=u.ctl.z=0;if(!g)retur
 
 // ============ GAME LOGIC ============
 function lvlUp(u){let l=0;for(let i=0;i<LV.length;i++)if(u.score>=LV[i].s)l=i;if(l>u.lvl){u.lvl=l;pev(u,'banner',L(`Уровень ${l+1}!`,`Level ${l+1}!`),l===3?L('Теперь тянешь тракторы!','Now you can lift tractors!'):L(`Луч шире, трюм на ${LV[l].cap} мест`,`Wider beam, hold fits ${LV[l].cap}`));pev(u,'sfx','lvl')}}
-function crash(u,by){if(kbHold(u))kbDrop(u,0,0);if(by&&by!==u)gx('dx',r1(u.x),r1(u.z),(by.cos||{}).drop||'none');pev(u,'slow',1.1);pev(by,'slow',1.1);u.alive=false;u.rt=3;u.beam=false;burst(u.x,UY,u.z,'#ffb347',50,14);burst(u.x,UY,u.z,'#'+new THREE.Color(u.c).getHexString(),30,10);
+function crash(u,by){if(kbHold(u))kbDrop(u,0,0);if(by&&by!==u){pev(u,'rcam',by.pid);if(u.bot&&Math.random()<.35)emote(u,5)}if(by&&by!==u)gx('dx',r1(u.x),r1(u.z),(by.cos||{}).drop||'none');pev(u,'slow',1.1);pev(by,'slow',1.1);u.alive=false;u.rt=3;u.beam=false;burst(u.x,UY,u.z,'#ffb347',50,14);burst(u.x,UY,u.z,'#'+new THREE.Color(u.c).getHexString(),30,10);
   for(const t of u.cargo){const e=drop(u,t,0,0);e.vx=rnd(-9,9);e.vz=rnd(-9,9);e.vy=rnd(2,9)}u.ul={n:0,pts:0,m:1};u.stun=0;
   if(by&&by!==u){pev(by,'feed',L(`Ты сбил ${u.name}!`,`You shot down ${u.name}!`),'#5cff8a');pev(u,'feed',L(`${by.name} сбил тебя`,`${by.name} shot you down`),'#ff6b6b');setRival(u,by)}
   const n=u.cargo.length;u.cargo=[];pev(u,'banner',L('Тарелку сбили!','Saucer down!'),n?L(`Груз (${n}) посыпался на ферму. Через 3 секунды — новая тарелка`,`Your cargo (${n}) spilled onto the farm. New saucer in 3 seconds`):L('Через 3 секунды — новая тарелка','New saucer in 3 seconds'));pev(u,'sfx','crash');gx('s',u.x,UY,u.z,L(`${u.name} сбит! Груз падает!`,`${u.name} is down! Cargo falling!`),'#ffb347',18,120,[u.pid])}
@@ -672,10 +681,10 @@ function runEvent(k){gx('n','ev');if(k==='gold'){const p=pick(pens);spawn('gold'
     else{gx('bn',L('Стампеда!','Stampede!'),L('Скот вырвался из загонов и несётся по полям','The herds broke out and are charging across the fields'));for(const e of ents)if(['cow','pig','sheep','chicken'].includes(e.t)&&!e.hold&&e.y<=0){const a=Math.atan2(MS.x-e.x,MS.z-e.z)+rnd(-.9,.9);e.stamp=rnd(7,10);e.sdx=Math.sin(a);e.sdz=Math.cos(a);e.stun=0}}}
   else if(k==='x2'){x2=true;gx('bn',L('Последние 30 секунд!','Final 30 seconds!'),L('Доставка приносит ×2 очков','Deliveries score ×2'))}}
 function feed(t,c='#fff'){const f=$('feed'),d=document.createElement('div');d.textContent=tx(t);d.style.color=c;f.prepend(d);while(f.children.length>4)f.lastChild.remove();setTimeout(()=>{d.style.opacity=0;setTimeout(()=>d.remove(),500)},4500)}
-function onSteal(w,v,t){w.stats.stole++;v.stats.lost++;pev(w,'mprog','stole');pev(w,'slow',.7);pev(v,'slow',.9);
+function onSteal(w,v,t){if(w.bot&&Math.random()<.3)emote(w,pick([0,4,1]));w.stats.stole++;v.stats.lost++;pev(w,'mprog','stole');pev(w,'slow',.7);pev(v,'slow',.9);
   setRival(v,w);pev(v,'feed',L(`${w.name} утащил твою ${T[t].n[0].toLowerCase()}!`,`${w.name} stole your ${T[t].n[1].toLowerCase()}!`),'#ff6b6b');pev(v,'sfx','steal');
   pev(w,'feed',L(`Ты увёл ${T[t].n[0].toLowerCase()} у ${v.name}`,`You snatched a ${T[t].n[1].toLowerCase()} from ${v.name}`),'#5cff8a')}
-function drop(v,t,nx,nz){const e=spawn(t,v.x+rnd(-2,2),v.z+rnd(-2,2));e.y=UY-3;e.vx=nx*rnd(5,13)+rnd(-4,4);e.vz=nz*rnd(5,13)+rnd(-4,4);e.vy=rnd(1,6);e.sx=rnd(-6,6);e.sz=rnd(-6,6);e.st='air';e.from=v;return e}
+function drop(v,t,nx,nz){const e=spawn(t,v.x+rnd(-2,2),v.z+rnd(-2,2));e.y=UY-3;e.vx=nx*rnd(5,13)+rnd(-4,4);e.vz=nz*rnd(5,13)+rnd(-4,4);e.vy=rnd(1,6);e.sx=rnd(-13,13);e.sz=rnd(-13,13);e.st='air';e.from=v;if(Math.random()<.5){gx('s',e.x,UY-1,e.z,pick(CRY[t]||CRY.cow),'#fff',22,90);gx('n',VOICE[t],e.x,e.z,80)}return e}
 function pulse(u){if(!u||!u.alive||u.cd>0||u.stun>0)return;u.cd=pcd();gx('r',u.x,u.z,u.c);burst(u.x,UY-1,u.z,hexc(u),18,10);if((u.cos||{}).skin==='glitch')gx('gl',u.pid);
   gx('n','pulse',u.x,u.z,110);pev(u,'shake',.35);let hit=0;
   for(const v of ufos){if(v===u||!v.alive||mate(u,v))continue;const dx=v.x-u.x,dz=v.z-u.z,d=hyp(dx,dz)||1;if(d>PR)continue;const nx=dx/d,nz=dz/d;v.vx+=nx*45;v.vz+=nz*45;if(v.remote)pev(v,'kick',nx*45,nz*45);
@@ -737,6 +746,14 @@ function zapFx(x,z){const p=boltG.attributes.position.array;let k=0;for(let o=0;
   boltG.attributes.position.needsUpdate=true;bolt.visible=true;boltT=.2;const d=me?hyp(me.x-x,me.z-z):200,v=Math.max(.2,1-d/420);flashK=Math.max(flashK,v);sfx.thunder(v);burstRaw(x,1,z,'#cfe0ff',30,14);dustRaw(x,z,10);if(d<60)shake=Math.max(shake,.7*(1-d/60)+.2);
   const fe=$('flash');fe.style.transition='none';fe.style.opacity=.5*v;requestAnimationFrame(()=>{fe.style.transition='opacity .5s';fe.style.opacity=0})}
 GX.lw=(x,z)=>strikes.push({x,z,t:1.4});
+// ---- смешное падение, эмодзи, Revenge Cam ----
+let cghosts=[],RCAM=null;
+GX.cg=(x,z)=>{if(cghosts.length<10)cghosts.push({x,z,y:.5,life:1.6,r:rnd(0,6.3)});if(nearMe(x,z,90))say(x,4,z,pick([L('Муу-у… ✝','Mooo… ✝'),L('Я вижу свет…','I see the light…'),L('Ой-ой-ой','Oh no no no')]),'#bfffd8',18)};
+function rcamStart(pid){const k=byPid(pid);if(!k)return;RCAM={pid,t:2.8};const el=$('rcam'),b=document.createElement('b'),s=document.createElement('small');b.textContent=k.name;s.textContent=_t('Отомсти импульсом — получишь +50','Pulse them back for +50 revenge');el.replaceChildren(document.createTextNode(_t('Тебя сбил ','Shot down by ')),b,s);clipPop(_t('МЕНЯ СБИЛИ 😭','I GOT SHOT DOWN 😭'),'#ff6b6b')}
+const EMO=[L('Му-у!','Moo!'),L('Пока-пока! 👋','Bye-bye! 👋'),'GG',L('Отдай корову!','Give back my cow!'),'😂','😡'];
+function emote(u,i){if(!u||!u.alive||(u.emT||0)>clock||!EMO[i])return;u.emT=clock+1.5;gx('em',u.pid,i)}
+GX.em=(pid,i)=>{const u=byPid(pid);if(!u||!EMO[i]||texts.length>26)return;const el=document.createElement('div');el.className='ft emo';el.textContent=tx(EMO[i]);$('labels').appendChild(el);texts.push({x:u.x,y:UY+6,z:u.z,el,life:2.2,u});if(u===me)clipPop(tx(EMO[i]),'#fff')};
+function doEmote(i){if(!me||state!=='play')return;$('emo').hidden=true;if(NET.on&&!NET.host){NET.eseq=(NET.eseq||0)+1;NET.ei=i}else emote(me,i)}
 GX.gl=pid=>{const u=byPid(pid);if(u)u.glT=.35};
 GX.ar=pid=>{const u=byPid(pid);if(!u)return;const k=(u.cos||{}).arr||'none',x=u.x,z=u.z;
   if(k==='portal'){rings.push({x,z,life:.45,c:new THREE.Color(1.6,.6,3)});for(let i=0;i<40;i++)glit.push({x:x+rnd(-3,3),y:rnd(0,8),z:z+rnd(-3,3),vy:rnd(15,30),life:rnd(.6,1.1),k:'tr',c:new THREE.Color(1.8,.7,3)})}
@@ -758,6 +775,7 @@ function renderModes(t,dt,f){
   if(mode==='team')for(const u of ufos)if(u.alive){const s=6.5*(1+u.lvl*.08);put(RING,u.x,UY-1.4,u.z,0,0,0,s,1,s,col.set(TEAMS[u.team|0].c).multiplyScalar(1.4))}
   for(const s of strikes){const k=.5+.5*Math.sin(t*(34-s.t*16));put(RING,s.x,.5,s.z,0,0,0,11,1,11,col.setRGB(2.6*k+.4,.3*k,.2*k))}
   if(TUT.on&&TUT.tg&&TUT.tg!==MS&&!TUT.tg.dead&&state==='play'){const g=TUT.tg,s=3.2+.5*Math.sin(t*6),c=col.setRGB(.5,3,1.2);put(RING,g.x,.4+g.y,g.z,0,0,0,s,1,s,c);put(PBEAC,g.x,0,g.z,0,0,0,1.1,1,1.1,c)}
+  for(const g of cghosts){g.y+=dt*5;g.life-=dt;put(GCOW,g.x,g.y,g.z,Math.sin(g.life*5)*.25,g.r+(1.6-g.life)*2,0,1.35)}cghosts=cghosts.filter(g=>g.life>0);
   if(Math.random()<.1)glitchT.offset.set(Math.random(),Math.random()*.2);if(PADM)PADM.opacity=.5+.35*Math.sin(t*6);if(sunM.visible){sunM.position.copy(camera.position).addScaledVector(SUNDIR,1000);sunM.lookAt(camera.position)}
   if(rain.visible)rainTick(t,f);if(bolt.visible&&(boltT-=dt)<=0)bolt.visible=false;flashK=Math.max(0,flashK-dt*3);HEMI.intensity=HEMI.userData.b+flashK*3}
 function teamHud(){const e=$('tsc');let h;if(mode==='team'){const s=[0,0];for(const u of ufos)s[u.team|0]+=u.score;h=`<b style="color:${TEAMS[0].c}">${tx(TEAMS[0].n)} ${s[0]}</b> : <b style="color:${TEAMS[1].c}">${s[1]} ${tx(TEAMS[1].n)}</b>`}
@@ -810,7 +828,7 @@ function hostUpdate(dt){clock+=dt;
           if(e.t!=='gold'&&e.t!=='cosmic')spawnQ.push({t:e.t,in:rnd(6,14)})}else{e.y=UY-3.2;e.vy=0;if(!u.bot&&Math.random()<dt*2)pev(u,'say',u.x,UY+3,u.z,L('ТРЮМ ПОЛОН! Вези на корабль','HOLD FULL! Take it to the mothership'),'#ffb347',18)}}
       continue}
     if(e.y>0||e.vy>0){e.vy-=26*dt;e.x+=e.vx*dt;e.z+=e.vz*dt;e.y+=e.vy*dt;e.rx+=e.sx*dt;e.rz+=e.sz*dt;
-      if(e.y<=0){const imp=-e.vy;e.y=0;if(imp>12){e.vy=imp*.32;e.vx*=.6;e.vz*=.6;dust(e.x,e.z,6);gx('n','thud',e.x,e.z,70);if(imp>16&&Math.random()<.7)gx('s',e.x,3,e.z,pick([L('БУМ!','BOOM!'),L('Шмяк!','Splat!'),L('Ой…','Oof…')]),'#fff',18,70)}else{e.vy=0;e.vx=e.vz=0;e.st='stun';e.stun=1.4;e.fromT=clock;e.rx=e.rz=0;e.sx=e.sz=0}}continue}
+      if(e.y<=0){const imp=-e.vy;e.y=0;if(imp>12){e.vy=imp*.32;e.vx*=.6;e.vz*=.6;dust(e.x,e.z,6);gx('n','thud',e.x,e.z,70);if(imp>16&&Math.random()<.7)gx('s',e.x,3,e.z,pick([L('БУМ!','BOOM!'),L('Шмяк!','Splat!'),L('Ой…','Oof…')]),'#fff',18,70);if(imp>16&&T[e.t].m<=4&&Math.random()<.6)gx('cg',r1(e.x),r1(e.z))}else{e.vy=0;e.vx=e.vz=0;e.st='stun';e.stun=1.4;e.fromT=clock;e.rx=e.rz=0;e.sx=e.sz=0}}continue}
     e.wt+=dt;if(e.from&&!e.hold&&e.y<=0&&clock-(e.fromT||clock)>12)e.from=null;if(e.stun>0){e.stun-=dt;continue}
     // farmers shoot
     if(e.t==='farmer'){e.cd-=dt;let tg=null,td=48;for(const u of ufos)if(u.alive){const d=hyp(u.x-e.x,u.z-e.z);if(d<td){td=d;tg=u}}
@@ -833,7 +851,7 @@ function hostUpdate(dt){clock+=dt;
   for(const s of dusts){s.x+=s.vx*dt;s.z+=s.vz*dt;s.y+=dt;s.s+=dt*1.2;s.life-=dt}dusts=dusts.filter(s=>s.life>0);
   for(const r of rings)r.life-=dt;rings=rings.filter(r=>r.life>0);
   for(const g of ghosts)g.y+=dt*40;ghosts=ghosts.filter(g=>g.y<82);
-  for(const t of texts){t.y+=2.5*dt;t.life-=dt;if(t.life<=0)t.el.remove()}texts=texts.filter(t=>t.life>0);
+  for(const t of texts){if(t.u){t.x=t.u.x;t.z=t.u.z}t.y+=2.5*dt;t.life-=dt;if(t.life<=0)t.el.remove()}texts=texts.filter(t=>t.life>0);
   if(me)humSet(me.alive&&me.beam&&state==='play')}
 
 // ============ RENDER ============
@@ -841,8 +859,8 @@ let vo=0;const PV=new THREE.Vector3(330,22,352);
 const col2=new THREE.Color(),WARM=new THREE.Color(1.6,1.15,.6);
 const cpos=new THREE.Vector3(),clook=new THREE.Vector3(),cbase=new THREE.Vector3(WS/2,80,WS/2+60);
 function render(dt){for(const m of cnt.keys())cnt.set(m,0);const t=clock;
-  const port=W<H,hk=port?1.4:1;const menu=state==='menu';const f=menu?{x:PV.x,z:PV.z,lvl:0}:me||ufos[0]||{x:MS.x,z:MS.z,lvl:0};
-  const ch=(state==='menu'?50:31+LV[f.lvl].R*1.6)*hk*(clip?.62:1);if(menu){const a=t*.12+.4,d=port?36:29;cpos.set(PV.x+Math.sin(a)*d,PV.y+11,PV.z+Math.cos(a)*d);cbase.copy(cpos);clook.set(PV.x,PV.y-2.5,PV.z);if(!vo){vo=1}camera.setViewOffset(W,H,port?0:-W*.2,port?H*.2:0,W,H)}
+  const port=W<H,hk=port?1.4:1;const menu=state==='menu';let f=menu?{x:PV.x,z:PV.z,lvl:0}:me||ufos[0]||{x:MS.x,z:MS.z,lvl:0},rc=false;if(!menu&&RCAM&&RCAM.t>0&&me&&!me.alive){const k=byPid(RCAM.pid);if(k&&k.alive){f=k;rc=true}}
+  const ch=(state==='menu'?50:31+LV[f.lvl].R*1.6)*hk*(clip||rc?.62:1);if(menu){const a=t*.12+.4,d=port?36:29;cpos.set(PV.x+Math.sin(a)*d,PV.y+11,PV.z+Math.cos(a)*d);cbase.copy(cpos);clook.set(PV.x,PV.y-2.5,PV.z);if(!vo){vo=1}camera.setViewOffset(W,H,port?0:-W*.2,port?H*.2:0,W,H)}
   else{if(vo){vo=0;camera.clearViewOffset();cbase.set(f.x,UY+ch,f.z+ch*.72)}cpos.set(f.x,UY+ch,f.z+ch*.72);cbase.lerp(cpos,1-Math.exp(-dt*4));clook.lerp(V.set(f.x,0,f.z-4),1-Math.exp(-dt*6))}shake=Math.max(0,shake-dt*1.6);const sk=shake*shake*3;camera.position.set(cbase.x+rnd(-sk,sk),cbase.y+rnd(-sk,sk),cbase.z+rnd(-sk,sk));camera.lookAt(clook);
   sky.position.copy(camera.position);moon.position.copy(camera.position).addScaledVector(MOONDIR,1100);
   mL.position.set(f.x+MOONDIR.x*250,MOONDIR.y*250+50,f.z+MOONDIR.z*250);mL.target.position.set(f.x,0,f.z);
@@ -901,13 +919,13 @@ function drawDaily(id){const w=$(id);if(!w||!daily)return;w.replaceChildren();co
 function readChallenge(){const m=/^#vs-(\d{1,6})$/.exec(location.hash||'');challenge=m?+m[1]:0;const v=$('vs');v.hidden=!challenge;if(challenge){v.replaceChildren(document.createTextNode(_t(`Тебе бросили вызов: ${challenge} очков`,`You've been challenged: ${challenge} points`)),Object.assign(document.createElement('small'),{textContent:_t('Набери больше за один раунд — и отправь ответный вызов','Beat it in one round — then send a challenge back')}))}}
 addEventListener('hashchange',readChallenge);
 function toggleClip(){if(state!=='play')return;clip=!clip;document.body.classList.toggle('clip',clip);$('bClip').textContent=clip?_t('Выйти из клипа','Exit clip'):_t('● Клип','● Clip');if(clip)banner(_t('Режим клипа','Clip mode'),_t('Интерфейс скрыт, камера ближе, яркие моменты замедляются. C — выйти','HUD hidden, camera closer, big moments slow down. C to exit'))}
-$('bClip').onclick=toggleClip;addEventListener('keydown',e=>{if(e.code==='KeyC'&&!e.repeat&&document.activeElement!==$('nm'))toggleClip()});
+$('bClip').onclick=()=>{if(REC.on)saveClip(false);else toggleClip()};$('bCine').onclick=toggleClip;addEventListener('keydown',e=>{if(e.code==='KeyC'&&!e.repeat&&document.activeElement!==$('nm'))toggleClip()});
 $('share').onclick=async()=>{const lnk=`${NET.ok?location.origin+'/':ART_URL}#vs-${me?me.score:0}`,txt=_t(`Я набрал ${me?me.score:0} очков в «Операции Корова» и утащил ${me?me.stats.all:0} голов скота. Обгонишь? ${lnk}`,`I scored ${me?me.score:0} in Operation Moo and abducted ${me?me.stats.all:0} animals. Can you beat me? ${lnk}`);const i=$('shareTxt');
   try{await navigator.clipboard.writeText(txt);$('share').textContent=_t('Скопировано — отправь другу','Copied — send it to a friend')}catch(e){i.hidden=false;i.value=txt;i.select();$('share').textContent=_t('Скопируй текст ниже','Copy the text below')}};
 loadDaily();readChallenge();
 
 let hudT=0;
-function hud(dt){edgeArrow();if(state==='play'){minimap(dt);const Lv=L_(me);$('score').textContent=me.score;$('lvl').textContent=_t(`Уровень ${me.lvl+1} · луч ${Lv.str>=12?'тянет тракторы':Lv.str>=6?'тянет всё, кроме тракторов':'коровы и мельче'}`,`Level ${me.lvl+1} · beam lifts ${Lv.str>=12?'tractors':Lv.str>=6?'all but tractors':'cows and smaller'}`);
+function hud(dt){if(RCAM){RCAM.t-=dt;$('rcam').hidden=!(RCAM.t>0&&me&&!me.alive&&state==='play');if(RCAM.t<=0)RCAM=null}edgeArrow();if(state==='play'){minimap(dt);const Lv=L_(me);$('score').textContent=me.score;$('lvl').textContent=_t(`Уровень ${me.lvl+1} · луч ${Lv.str>=12?'тянет тракторы':Lv.str>=6?'тянет всё, кроме тракторов':'коровы и мельче'}`,`Level ${me.lvl+1} · beam lifts ${Lv.str>=12?'tractors':Lv.str>=6?'all but tractors':'cows and smaller'}`);
   $('sh').style.width=Math.max(0,me.shield)+'%';$('sh').style.background=me.shield<35?'#ff5a4a':'#6fd3ff';$('cgi').style.width=(me.cargo.length/Lv.cap*100)+'%';
   const pc=$('pc');if(me.cd>0)pc.textContent=_t(`Импульс через ${Math.ceil(me.cd)} с`,`Pulse in ${Math.ceil(me.cd)}s`);else pc.innerHTML=_t('Импульс <b>готов</b>','Pulse <b>ready</b>');$('bPulse').style.setProperty('--r',me.cd>0?1-me.cd/pcd():1);{const g=GAD.find(q=>q.id===me.gad)||GAD[0],gn=tx(g.n);const sp=document.createElement('span');sp.textContent=' · '+(me.gcd>0?`${gn} ${Math.ceil(me.gcd)}${_t(' с','s')}`:gn+' ✓');pc.append(sp);const bg=$('bGad');if(bg.textContent!==gn.toUpperCase())bg.textContent=gn.toUpperCase();bg.style.setProperty('--r',me.gcd>0?1-me.gcd/gcdOf(g):1)}
   if(me.score!==hud.ls){if(hud.ls!=null&&me.score>hud.ls){const sc=$('score');sc.classList.remove('bump');void sc.offsetWidth;sc.classList.add('bump')}hud.ls=me.score}tutTick(dt);
@@ -946,10 +964,10 @@ const randCos=()=>({shape:pick(COS.shape).id,pilot:pick(COS.pilot).id,beam:pick(
 function resetWorld(ns){mines=[];for(const u of ufos){killMesh(u);u.el.remove()}for(const c of crates)c.el.remove();ufos=[];for(const e of ents)e.dead=1;ents=[];spawnQ=[];entMap.clear();crMap.clear();pells=[];for(const t of texts)t.el.remove();texts=[];if(!ns)for(const t of Object.keys(COUNT))for(let i=0;i<cntOf(t);i++)spawn(t);evIx=0;x2=false;secretT=Math.random()<.55?rnd(45,150)*MDef().t/180:-1;roundT=MDef().t;kb=null;strikes=[];stormT=5;if(mode==='kotb'&&!ns)kbReset();crates=[];crateT=12;crHint=0;rings=[];kingPrev=null;$('feed').replaceChildren();$('unl').hidden=true}
 function start(){if(NET.on)netLeave();const nm=myName();ac();pickRound();resetWorld();
   me=makeUfo(nm,SKINS[cos.color].c,false,0,cos,'L');pl.color.set(SKINS[cos.color].c);ufos.push(me);if(!LS.get('ufo_tut',0)&&totPts()===0){const p=pens[0];me.x=me.nx=(p.x0+p.x1)/2;me.z=me.nz=(p.z0+p.z1)/2}UNAMES.forEach((n,i)=>ufos.push(makeUfo(n,UCOL[i+1],true,i+1,randCos())));roundInit();for(const u of ufos)GX.ar(u.pid);state='play';playUI()}
-function playUI(){loadDaily();chBeat=false;$('chl').hidden=!challenge;$('bClip').hidden=false;$('share').textContent=_t('Бросить вызов другу','Challenge a friend');$('shareTxt').hidden=true;$('again').disabled=false;$('again').textContent=_t('Ещё раунд','One more round');$('bInv').hidden=!NET.on;$('wait').hidden=true;
-  $('menu').hidden=true;$('end').hidden=true;$('tl').hidden=false;$('timer').hidden=false;$('hint').hidden=false;setTimeout(()=>$('hint').hidden=true,9000);tutStart();{const M=MDef(),P=MAPS.find(m=>m.id===map)||MAPS[0];banner(`${tx(M.n)} · ${tx(P.n)}`,(mode==='team'&&me?_t(`Ты в команде «${tx(TEAMS[me.team|0].n)}». `,`You're on team ${tx(TEAMS[me.team|0].n)}. `):'')+tx(M.d))}$('tsc').hidden=false;sfx.ev();perf.n=0;perf.sum=0}
+function playUI(){loadDaily();chBeat=false;$('chl').hidden=!challenge;$('bClip').hidden=false;$('bCine').hidden=!REC.ok;$('emo').hidden=true;drawClipBtn();$('share').textContent=_t('Бросить вызов другу','Challenge a friend');$('shareTxt').hidden=true;$('again').disabled=false;$('again').textContent=_t('Ещё раунд','One more round');$('bInv').hidden=!NET.on;$('wait').hidden=true;
+  $('menu').hidden=true;$('end').hidden=true;$('tl').hidden=false;$('timer').hidden=false;$('hint').hidden=false;setTimeout(()=>$('hint').hidden=true,9000);recOn();tutStart();{const M=MDef(),P=MAPS.find(m=>m.id===map)||MAPS[0];banner(`${tx(M.n)} · ${tx(P.n)}`,(mode==='team'&&me?_t(`Ты в команде «${tx(TEAMS[me.team|0].n)}». `,`You're on team ${tx(TEAMS[me.team|0].n)}. `):'')+tx(M.d))}$('tsc').hidden=false;sfx.ev();perf.n=0;perf.sum=0}
 function myName(){const nm=($('nm').value.trim()||_t('Пилот','Pilot')).slice(0,14);try{localStorage.setItem('ufo_name',nm)}catch(e){}return nm}
-function endRound(){if(clip)toggleClip();$('bClip').hidden=true;$('bInv').hidden=true;if(NET.on&&NET.host){NET.ev.push(['end',ufos.map(u=>[u.pid,u.score,u.stats])]);NET.restart=12}if(NET.on){$('again').disabled=true;NET.restart=12}const pl1=[...ufos].sort((a,b)=>b.score-a.score)[0]===me;if(pl1)mprog('win');state='end';drawDaily('daily2');$('feed').replaceChildren();$('unl').hidden=true;humSet(false);me.ctl.x=me.ctl.z=0;me.ctl.beam=false;const all=[...ufos].sort((a,b)=>b.score-a.score);let place=all.indexOf(me)+1;const tsum=[0,0];for(const u of ufos)tsum[u.team|0]+=u.score;const tWin=tsum[0]===tsum[1]?-1:tsum[0]>tsum[1]?0:1;if(mode==='team')place=tWin<0?3:tWin===(me.team|0)?1:5;$('tsc').hidden=true;
+function endRound(){if(clip)toggleClip();if(REC.on){saveClip(true);recOff()}$('bClip').hidden=true;$('bInv').hidden=true;if(NET.on&&NET.host){NET.ev.push(['end',ufos.map(u=>[u.pid,u.score,u.stats])]);NET.restart=12}if(NET.on){$('again').disabled=true;NET.restart=12}const pl1=[...ufos].sort((a,b)=>b.score-a.score)[0]===me;if(pl1)mprog('win');state='end';drawDaily('daily2');$('feed').replaceChildren();$('unl').hidden=true;humSet(false);me.ctl.x=me.ctl.z=0;me.ctl.beam=false;const all=[...ufos].sort((a,b)=>b.score-a.score);let place=all.indexOf(me)+1;const tsum=[0,0];for(const u of ufos)tsum[u.team|0]+=u.score;const tWin=tsum[0]===tsum[1]?-1:tsum[0]>tsum[1]?0:1;if(mode==='team')place=tWin<0?3:tWin===(me.team|0)?1:5;$('tsc').hidden=true;
   $('et').textContent=mode==='team'?(tWin<0?_t('Ничья!','Draw!'):tWin===(me.team|0)?_t('Победа команды!','Your team wins!'):_t('Команда проиграла','Your team lost')):place===1?_t('Ты главный похититель!','You are the top abductor!'):_t(`${place}-е место`,`${place}${['st','nd','rd'][place-1]||'th'} place`);$('es').textContent=_t(`Коров: ${me.stats.cow} · фермеров: ${me.stats.farmer} · тракторов: ${me.stats.tractor} · украл: ${me.stats.stole} · у тебя украли: ${me.stats.lost}`,`Cows: ${me.stats.cow} · farmers: ${me.stats.farmer} · tractors: ${me.stats.tractor} · stolen: ${me.stats.stole} · lost: ${me.stats.lost}`);
   const th=[...ufos].sort((a,b)=>b.stats.stole-a.stats.stole)[0];if(challenge)$('es').textContent+=me.score>challenge?_t(` · Вызов побит: ${me.score} > ${challenge}!`,` · Challenge beaten: ${me.score} > ${challenge}!`):_t(` · Вызов не побит: нужно больше ${challenge}`,` · Challenge not beaten: need more than ${challenge}`);
   $('aw').textContent=th.stats.stole?_t(`Главный вор раунда: ${th===me?'ты':th.name} (${th.stats.stole})`,`Top thief of the round: ${th===me?'you':th.name} (${th.stats.stole})`):'';if(mode==='team')$('aw').textContent=`${tx(TEAMS[0].n)} ${tsum[0]} : ${tsum[1]} ${tx(TEAMS[1].n)}`;
@@ -1046,6 +1064,40 @@ $('go').onclick=start;$('again').onclick=start;$('nm').addEventListener('keydown
 addEventListener('resize',()=>{W=innerWidth;H=innerHeight;camera.aspect=W/H;camera.updateProjectionMatrix();R.setSize(W,H);composer.setSize(W,H)});
 const perf={n:0,sum:0,lvl:0};function adapt(dt){if(state!=='play'||perf.lvl>=2)return;perf.n++;perf.sum+=dt;if(perf.n<150)return;const a=perf.sum/perf.n;perf.n=0;perf.sum=0;if(a>.027){perf.lvl++;if(perf.lvl===1)useBloom=false;else{R.setPixelRatio(1);R.setSize(W,H)}}}
 UNAMES.forEach((n,i)=>ufos.push(makeUfo(n,UCOL[i+1],true,i+1,randCos())));ufos.push(makeUfo('Blorp',UCOL[0],true,0,randCos()));
+// ============ CLIP RECORDER ============
+// пишем игру непрерывно двумя пересекающимися рекордерами: в любой момент есть последние 10–20 секунд.
+// Кадр — вертикальный 9:16 с подписью сверху, всплывающими моментами и логотипом снизу; звук — музыка и эффекты игры
+const REC={ok:!!(window.MediaRecorder&&HTMLCanvasElement.prototype.captureStream),cv:null,cx:null,stream:null,recs:[],mime:'',dest:null,on:false,pop:null,hook:'',last:0},CLIPS=[];
+const HOOKS=[L('POV: ты НЛО, и тебе срочно нужны коровы','POV: you are a UFO and you need cows. Now.'),L('Когда сосед по тарелке крадёт твою корову…','When the saucer next door steals your cow…'),L('Фермер: «у меня всё под контролем»','Farmer: “everything is under control”'),L('Самая честная ферма во вселенной','The most honest farm in the universe'),L('Корова не понимает, что происходит','The cow has no idea what is going on')];
+function recMime(){for(const m of['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'])try{if(MediaRecorder.isTypeSupported(m))return m}catch(e){}return ''}
+function recInit(){if(REC.cv)return true;try{REC.cv=document.createElement('canvas');REC.cv.width=540;REC.cv.height=960;REC.cx=REC.cv.getContext('2d');REC.mime=recMime();const vs=REC.cv.captureStream(30);const a=ac();
+  if(a&&a.createMediaStreamDestination){REC.dest=a.createMediaStreamDestination();out().connect(REC.dest);for(const t of REC.dest.stream.getAudioTracks())vs.addTrack(t)}REC.stream=vs;return true}catch(e){REC.ok=false;return false}}
+function recStart(i){let r;try{r=new MediaRecorder(REC.stream,REC.mime?{mimeType:REC.mime,videoBitsPerSecond:2500000}:{videoBitsPerSecond:2500000})}catch(e){REC.ok=false;return null}
+  const o={r,ch:[],t0:performance.now(),want:false};r.ondataavailable=e=>{if(e.data&&e.data.size)o.ch.push(e.data)};r.onstop=()=>{if(o.want)clipReady(new Blob(o.ch,{type:(REC.mime||'video/webm').split(';')[0]}),o.dur,o.auto);if(REC.on)REC.recs[i]=recStart(i)};r.start(1000);return o}
+function recOn(){if(!REC.ok||REC.on||!LS.get('ufo_rec',true)||perf.lvl>=2||!recInit())return;REC.on=true;REC.hook=tx(pick(HOOKS));REC.recs=[recStart(0)];REC.t1=setTimeout(()=>{if(REC.on)REC.recs[1]=recStart(1)},10000);
+  REC.tick=setInterval(()=>{REC.recs.forEach(o=>{if(o&&!o.want&&o.r.state==='recording'&&performance.now()-o.t0>20500)o.r.stop()})},500)}
+function recOff(){REC.on=false;clearTimeout(REC.t1);clearInterval(REC.tick);for(const o of REC.recs)if(o&&!o.want&&o.r.state!=='inactive')o.r.stop();REC.recs=[]}
+function saveClip(auto){if(!REC.on)return;const now=performance.now();if(now-REC.last<4000&&!auto)return;let best=null;for(const o of REC.recs)if(o&&!o.want&&o.r.state==='recording'&&(!best||o.t0<best.t0))best=o;if(!best||now-best.t0<2500)return;
+  REC.last=now;best.want=true;best.auto=auto;best.dur=Math.round((now-best.t0)/1000);best.r.stop();if(!auto){feed(_t(`🎬 Клип сохранён (${best.dur} с) — смотри в конце раунда`,`🎬 Clip saved (${best.dur}s) — watch it after the round`),'#ff6b6b');sfx.pw();vibe(30)}}
+function clipReady(blob,dur,auto){if(!blob.size)return;const ext=blob.type.includes('mp4')?'mp4':'webm';CLIPS.push({blob,url:URL.createObjectURL(blob),dur,name:`operation-moo-${Date.now()}.${ext}`,auto});while(CLIPS.length>3){const c=CLIPS.shift();URL.revokeObjectURL(c.url)}drawClipBtn()}
+function drawClipBtn(){const b=$('clipBtn');b.hidden=!CLIPS.length;if(CLIPS.length){const c=CLIPS[CLIPS.length-1];b.textContent=c.auto?_t(`🎬 Клип последних ${c.dur} с раунда — смотреть`,`🎬 Clip of the last ${c.dur}s — watch`):_t(`🎬 Твой клип (${c.dur} с) — смотреть`,`🎬 Your clip (${c.dur}s) — watch`)}}
+function clipPop(txt,c){if(REC.on&&txt)REC.pop={txt:String(txt).slice(0,36),c:c||'#fff',t:performance.now()}}
+function wrapTxt(x,s,max){const w=s.split(' '),out=[];let l='';for(const p of w){const t=l?l+' '+p:p;if(x.measureText(t).width>max&&l){out.push(l);l=p}else l=t}if(l)out.push(l);return out}
+function recFrame(){if(!REC.on||state!=='play')return;const c=R.domElement,cw=c.width,ch=c.height,x=REC.cx,TW=540,TH=960;let sw,sh;if(cw/ch>TW/TH){sh=ch;sw=ch*TW/TH}else{sw=cw;sh=cw*TH/TW}
+  try{x.drawImage(c,(cw-sw)/2,(ch-sh)/2,sw,sh,0,0,TW,TH)}catch(e){return}
+  x.textAlign='center';x.lineJoin='round';const g=x.createLinearGradient(0,0,0,170);g.addColorStop(0,'rgba(0,0,0,.6)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,TW,170);
+  x.font="34px 'Russo One',sans-serif";x.lineWidth=7;x.strokeStyle='#000';x.fillStyle='#fff';wrapTxt(x,REC.hook,480).slice(0,2).forEach((l,i)=>{x.strokeText(l,TW/2,62+i*42);x.fillText(l,TW/2,62+i*42)});
+  const p=REC.pop,now=performance.now();if(p&&now-p.t<1900){const k=(now-p.t)/1900,sc=k<.12?.6+k/.12*.5:1.1-Math.min(.1,(k-.12));x.save();x.translate(TW/2,TH*.42);x.scale(sc,sc);x.globalAlpha=k>.8?(1-k)/.2:1;x.font="52px 'Russo One',sans-serif";x.lineWidth=10;x.strokeStyle='#000';x.fillStyle=p.c;x.strokeText(p.txt,0,0);x.fillText(p.txt,0,0);x.restore()}
+  const g2=x.createLinearGradient(0,TH-150,0,TH);g2.addColorStop(0,'rgba(0,0,0,0)');g2.addColorStop(1,'rgba(0,0,0,.7)');x.fillStyle=g2;x.fillRect(0,TH-150,TW,150);
+  x.font="40px 'Russo One',sans-serif";x.lineWidth=8;x.strokeStyle='#0a3a1a';x.fillStyle='#5cff8a';const ttl=_t('ОПЕРАЦИЯ «КОРОВА»','OPERATION MOO');x.strokeText(ttl,TW/2,TH-62);x.fillText(ttl,TW/2,TH-62);
+  x.font="600 20px Rubik,sans-serif";x.fillStyle='#fff';x.fillText(_t('играй бесплатно — ссылка в профиле','play free — link in bio'),TW/2,TH-28);
+  if(me){x.textAlign='left';x.font="30px 'Russo One',sans-serif";x.lineWidth=6;x.strokeStyle='#000';x.fillStyle='#ffd23f';x.strokeText('★ '+me.score,22,TH-110);x.fillText('★ '+me.score,22,TH-110)}}
+async function clipShare(){const c=CLIPS[CLIPS.length-1];if(!c)return;const f=new File([c.blob],c.name,{type:c.blob.type}),txt=_t('Операция «Корова» — играй бесплатно: ','Operation Moo — play free: ')+(NET.ok?location.origin:ART_URL);
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:txt});return}catch(e){if(e&&e.name==='AbortError')return}}clipSave();$('cinfo').textContent=_t('Видео скачано — загрузи его в TikTok или Reels из галереи','Video downloaded — upload it to TikTok or Reels from your gallery')}
+function clipSave(){const c=CLIPS[CLIPS.length-1];if(!c)return;const a=document.createElement('a');a.href=c.url;a.download=c.name;document.body.append(a);a.click();a.remove()}
+$('clipBtn').onclick=()=>{const c=CLIPS[CLIPS.length-1];if(!c)return;const v=$('cvid');v.src=c.url;v.play().catch(()=>{});$('cinfo').textContent=_t('Вертикальное видео 9:16 с подписью и музыкой — готово для TikTok, Reels и Shorts','Vertical 9:16 video with caption and music — ready for TikTok, Reels and Shorts');$('clipv').hidden=false};
+$('cShare').onclick=clipShare;$('cSave').onclick=clipSave;$('cClose').onclick=()=>{$('cvid').pause();$('clipv').hidden=true};
+if(!REC.ok)$('bClip').textContent=_t('● Кино','● Cinema');
 // ============ ONLINE ============
 const NET={on:false,host:false,ws:null,pid:null,code:null,peers:[],ev:[],sendT:0,inT:0,pseq:0,tseq:0,restart:0,rv:0,roKey:'',ok:/^https?:$/.test(location.protocol)&&!/claude\.ai|anthropic|claudeusercontent/.test(location.hostname)};
 const TK=Object.keys(T),STS=['idle','walk','go','flee','stun','air','aim'],TGT=6,BOTN=['Zorg','Glip-Glop','Kwazzar','Blorp','Mux','Tyrrr','Fnord'];
@@ -1063,7 +1115,7 @@ function netJoin(mode,code){ac();const nm=myName();NET.wantMode=mode;$('netst').
   ws.onmessage=m=>{let d;try{d=JSON.parse(m.data)}catch(e){return}netMsg(d)};
   ws.onclose=()=>{if(NET.ws!==ws)return;const was=NET.on;NET.ws=null;NET.on=false;NET.host=false;if(was){toMenu();$('netst').textContent=_t('Связь с сервером потеряна. Попробуй ещё раз.','Lost connection to the server. Try again.')}else $('netst').textContent=_t('Сервер недоступен. Можно сыграть одному.','Server unavailable. You can play solo.')}}
 function netLeave(){const ws=NET.ws;NET.ws=null;NET.on=false;NET.host=false;NET.code=null;if(ws){try{netSend({t:'leave'});ws.close()}catch(e){}}$('bInv').hidden=true;$('wait').hidden=true;history.replaceState(null,'',location.pathname+location.hash)}
-function toMenu(){if(clip)toggleClip();state='menu';mode='classic';resetWorld(true);me=null;humSet(false);for(const id of['end','tl','timer','tsc','hint','bClip','bInv','wait'])$(id).hidden=true;$('menu').hidden=false;drawDaily('daily');drawSkins();drawSel();if(selMap!=='random')applyMap(selMap)}
+function toMenu(){if(clip)toggleClip();recOff();state='menu';mode='classic';resetWorld(true);me=null;humSet(false);for(const id of['end','tl','timer','tsc','hint','bClip','bCine','bInv','wait','rcam'])$(id).hidden=true;$('menu').hidden=false;drawDaily('daily');drawSkins();drawSel();if(selMap!=='random')applyMap(selMap)}
 function netMsg(d){
   if(d.t==='welcome'){NET.pid=d.pid;NET.code=d.code;NET.on=true;NET.host=false;NET.rv=0;NET.placed=false;NET.roKey='';NET.pseq=0;NET.tseq=0;history.replaceState(null,'','?room='+d.code+location.hash);
     if(clip)toggleClip();resetWorld(true);me=null;state='wait';$('menu').hidden=true;$('end').hidden=true;$('wait').hidden=false;$('wait').textContent=_t('Подключаемся к комнате…','Joining the room…');$('bInv').hidden=false;
@@ -1100,7 +1152,7 @@ function becomeHost(){NET.host=true;NET.ev=[];NET.sendT=0;eid=Math.max(eid,...en
 function onInput(d){const u=byPid(d.pid);if(!u||!u.remote)return;
   if((d.s|0)>=(u.tseq|0)&&u.alive){u.nx=+d.x||u.nx;u.nz=+d.z||u.nz;u.vx=cl(+d.vx||0,-60,60);u.vz=cl(+d.vz||0,-60,60)}
   if(u.stun<=0)u.ctl.beam=!!d.b;if(u.pseq===undefined)u.pseq=d.p|0;else if((d.p|0)>u.pseq){u.pseq=d.p|0;u.wantPulse=true}
-  if(u.gseq===undefined)u.gseq=d.g|0;else if((d.g|0)>u.gseq){u.gseq=d.g|0;u.wantGad=true}}
+  if(u.gseq===undefined)u.gseq=d.g|0;else if((d.g|0)>u.gseq){u.gseq=d.g|0;u.wantGad=true}if(u.eseq===undefined)u.eseq=d.e|0;else if((d.e|0)>u.eseq){u.eseq=d.e|0;emote(u,d.ei|0)}}
 function netHostTick(dt){
   if(state==='end'&&(NET.restart-=dt)<=0){netNewRound();return}
   if(state==='end')$('again').textContent=_t(`Новый раунд через ${Math.max(0,Math.ceil(NET.restart))} с`,`Next round in ${Math.max(0,Math.ceil(NET.restart))}s`);
@@ -1149,7 +1201,7 @@ function clientUpdate(dt){clock+=dt;if(state==='play')roundT-=dt;
   if(state==='end'){NET.restart-=dt;$('again').textContent=_t(`Новый раунд через ${Math.max(0,Math.ceil(NET.restart))} с`,`Next round in ${Math.max(0,Math.ceil(NET.restart))}s`)}
   if(me){if(state==='play')playerCtl();else me.ctl.x=me.ctl.z=0,me.ctl.beam=false;me.cd-=dt;me.gcd-=dt;if(me.pw)me.pw.t-=dt;
     if(me.alive){if(me.stun>0){me.stun-=dt;me.ctl.x=me.ctl.z=0;me.ctl.beam=false}const Lv=L_(me),k=Math.min(1,dt*3);me.vx+=(me.ctl.x*Lv.spd-me.vx)*k;me.vz+=(me.ctl.z*Lv.spd-me.vz)*k;envTick(me,dt);me.x=cl(me.x+me.vx*dt,15,WS-15);me.z=cl(me.z+me.vz*dt,15,WS-15);me.beam=me.ctl.beam}else me.beam=false
-    if((NET.inT-=dt)<=0){NET.inT=.05;netSend({t:'in',x:r1(me.x),z:r1(me.z),vx:r1(me.vx),vz:r1(me.vz),b:me.beam?1:0,p:NET.pseq,g:NET.gseq|0,s:NET.tseq})}}
+    if((NET.inT-=dt)<=0){NET.inT=.05;netSend({t:'in',x:r1(me.x),z:r1(me.z),vx:r1(me.vx),vz:r1(me.vz),b:me.beam?1:0,p:NET.pseq,g:NET.gseq|0,e:NET.eseq|0,ei:NET.ei|0,s:NET.tseq})}}
   const k=Math.min(1,dt*10);
   for(const u of ufos){if(u===me||u.tx===undefined)continue;u.tx+=u.vx*dt;u.tz+=u.vz*dt;u.x+=(u.tx-u.x)*k;u.z+=(u.tz-u.z)*k}
   for(const e of ents){if(e._x===undefined)continue;e.x+=(e._x-e.x)*k;e.y+=(e._y-e.y)*k;e.z+=(e._z-e.z)*k;e.ry+=Math.atan2(Math.sin(e._ry-e.ry),Math.cos(e._ry-e.ry))*k;e.wt+=dt}
@@ -1159,15 +1211,15 @@ function clientUpdate(dt){clock+=dt;if(state==='play')roundT-=dt;
   for(const s of dusts){s.x+=s.vx*dt;s.z+=s.vz*dt;s.y+=dt;s.s+=dt*1.2;s.life-=dt}dusts=dusts.filter(s=>s.life>0);
   for(const r of rings)r.life-=dt;rings=rings.filter(r=>r.life>0);for(const s of strikes)s.t-=dt;strikes=strikes.filter(s=>s.t>0);
   for(const g of ghosts)g.y+=dt*40;ghosts=ghosts.filter(g=>g.y<82);
-  for(const t of texts){t.y+=2.5*dt;t.life-=dt;if(t.life<=0)t.el.remove()}texts=texts.filter(t=>t.life>0);
+  for(const t of texts){if(t.u){t.x=t.u.x;t.z=t.u.z}t.y+=2.5*dt;t.life-=dt;if(t.life<=0)t.el.remove()}texts=texts.filter(t=>t.life>0);
   humSet(!!(me&&me.alive&&me.beam&&state==='play'))}
 document.addEventListener('visibilitychange',()=>{if(NET.on)netSend({t:'vis',hidden:document.hidden})});
 $('goOn').onclick=()=>netJoin(roomCode?'code':'quick',roomCode);$('goFr').onclick=()=>netJoin('new');
 function netInit(){if(NET.ok){$('goOn').disabled=false;$('goFr').disabled=false;$('goOn').textContent=roomCode?_t(`Войти в комнату ${roomCode}`,`Join room ${roomCode}`):_t('Играть онлайн','Play online');if(roomCode){$('inv').hidden=false;$('inv').textContent=_t(`Друг зовёт тебя в комнату ${roomCode}. Жми «Войти» — полетите вместе.`,`A friend invited you to room ${roomCode}. Press «Join» to fly together.`)}}
   else{$('goOn').hidden=true;$('goFr').hidden=true;$('go').className='btn';$('go').textContent=_t('Начать похищение','Start abducting')}}
-if(location.hash==='#dbg')window.__g={me:()=>me,ufos:()=>ufos,mines:()=>mines,rt:v=>roundT=v,net:()=>NET,st:()=>state,mode:()=>mode,map:()=>map,kb:()=>kb,strikes:()=>strikes,MUS:()=>MUS,ev:(k,...a)=>gx(k,...a)};window.__ok=1;$('go').disabled=false;netInit();applyMap(selMap==='random'?'farm':selMap);drawSel();{const o=$('optMus');o.checked=MUS.on;o.onchange=()=>setMusic(o.checked)}
+if(location.hash==='#dbg')window.__g={me:()=>me,ufos:()=>ufos,mines:()=>mines,rt:v=>roundT=v,net:()=>NET,st:()=>state,mode:()=>mode,map:()=>map,kb:()=>kb,strikes:()=>strikes,MUS:()=>MUS,ev:(k,...a)=>gx(k,...a),cr:(a,b)=>crash(a,b),clips:()=>CLIPS.length};window.__ok=1;$('go').disabled=false;netInit();applyMap(selMap==='random'?'farm':selMap);drawSel();{const o=$('optMus');o.checked=MUS.on;o.onchange=()=>setMusic(o.checked)}
 let last=performance.now();
-R.setAnimationLoop(now=>{const raw=Math.min(.25,(now-last)/1000),dt=Math.min(.033,raw);last=now;const ts=slowT>0?.3:1;slowT-=dt;if(NET.on){if(NET.host){let r=raw;while(r>1e-4){const s=Math.min(.033,r);update(s);r-=s}}else update(raw)}else update(dt*ts);render(dt);hud(dt);adapt(dt)});
+R.setAnimationLoop(now=>{const raw=Math.min(.25,(now-last)/1000),dt=Math.min(.033,raw);last=now;const ts=slowT>0?.3:1;slowT-=dt;if(NET.on){if(NET.host){let r=raw;while(r>1e-4){const s=Math.min(.033,r);update(s);r-=s}}else update(raw)}else update(dt*ts);render(dt);recFrame();hud(dt);adapt(dt)});
 }
 </script>
 </body></html>
