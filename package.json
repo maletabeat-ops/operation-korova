@@ -1,0 +1,10 @@
+{
+  "name": "operation-korova",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Операция «Корова» — онлайн-игра про НЛО: комнаты до 8 игроков, боты, приглашение друга",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": { "ws": "^8.18.0" }
+}
