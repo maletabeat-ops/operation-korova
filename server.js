@@ -36,11 +36,13 @@ function newCode() { let c; do { c = ''; for (let i = 0; i < 5; i++) c += ALPH[M
 const cleanCode = s => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
 const cleanName = s => (String(s || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 14)) || 'Pilot';
 
-function makeRoom(code, pub) { const r = { code, pub, members: new Map(), host: null, lastSnap: Date.now() }; rooms.set(code, r); return r; }
+const GMS = ['classic', 'chaos', 'kotb', 'team', 'sudden'];
+const cleanGm = g => GMS.includes(g) ? g : 'classic';
+function makeRoom(code, pub, gm) { const r = { code, pub, gm: cleanGm(gm), members: new Map(), host: null, lastSnap: Date.now() }; rooms.set(code, r); return r; }
 
 function peers(r) {
   const list = [...r.members.values()].map(m => ({ pid: m.pid, name: m.name, cos: m.cos }));
-  const msg = JSON.stringify({ t: 'peers', host: r.host, code: r.code, pub: r.pub, list });
+  const msg = JSON.stringify({ t: 'peers', host: r.host, code: r.code, pub: r.pub, gm: r.gm, list });
   for (const m of r.members.values()) send(m.ws, msg);
 }
 function send(ws, s) { if (ws.readyState === 1) ws.send(s); }
@@ -66,25 +68,28 @@ function leave(m) {
 const wss = new WebSocketServer({ server, maxPayload: 256 * 1024 });
 wss.on('connection', ws => {
   const m = { ws, pid: 'p' + (nextPid++), name: 'Pilot', cos: {}, room: null, lastIn: Date.now(), hidden: false };
-  ws.isAlive = true; ws.on('pong', () => ws.isAlive = true);
+  ws.isAlive = true; ws.on('pong', () => ws.isAlive = true); ws.on('error', () => {});
+  let win = 0, winT = Date.now();
   ws.on('message', raw => {
+    // защита от спама: не больше 90 сообщений в секунду с одного игрока
+    const now = Date.now(); if (now - winT > 1000) { winT = now; win = 0 } if (++win > 90) return;
     let d; try { d = JSON.parse(raw); } catch (e) { return; }
     const r = m.room;
     if (d.t === 'join') {
       if (r) leave(m);
       m.name = cleanName(d.name);
       const c = d.cos || {};
-      m.cos = { shape: String(c.shape || 'classic').slice(0, 12), pilot: String(c.pilot || 'green').slice(0, 12), beam: String(c.beam || 'normal').slice(0, 12), color: Math.max(0, Math.min(9, c.color | 0)), gad: String(c.gad || 'dash').slice(0, 12), up: [0, 1, 2].map(i => Math.max(0, Math.min(3, (Array.isArray(c.up) ? c.up[i] : 0) | 0))) };
-      let room = null;
+      m.cos = { shape: String(c.shape || 'classic').slice(0, 12), pilot: String(c.pilot || 'green').slice(0, 12), beam: String(c.beam || 'normal').slice(0, 12), color: Math.max(0, Math.min(19, c.color | 0)), trail: String(c.trail || 'none').slice(0, 12), arr: String(c.arr || 'none').slice(0, 12), drop: String(c.drop || 'none').slice(0, 12), gad: String(c.gad || 'dash').slice(0, 12), up: [0, 1, 2].map(i => Math.max(0, Math.min(3, (Array.isArray(c.up) ? c.up[i] : 0) | 0))) };
+      let room = null; const gm = cleanGm(d.gm);
       if (d.mode === 'quick') {
-        for (const x of rooms.values()) if (x.pub && x.members.size < MAX && (!room || x.members.size > room.members.size)) room = x;
-        if (!room) room = makeRoom(newCode(), true);
+        for (const x of rooms.values()) if (x.pub && x.gm === gm && x.members.size < MAX && (!room || x.members.size > room.members.size)) room = x;
+        if (!room) room = makeRoom(newCode(), true, gm);
       } else if (d.mode === 'code') {
         const code = cleanCode(d.code);
         room = rooms.get(code);
         if (room && room.members.size >= MAX) { send(ws, JSON.stringify({ t: 'full' })); return; }
-        if (!room) room = makeRoom(code.length >= 4 ? code : newCode(), false);
-      } else room = makeRoom(newCode(), false);
+        if (!room) room = makeRoom(code.length >= 4 ? code : newCode(), false, gm);
+      } else room = makeRoom(newCode(), false, gm);
       m.room = room; room.members.set(m.pid, m);
       if (!room.host) { room.host = m.pid; room.lastSnap = Date.now(); }
       send(ws, JSON.stringify({ t: 'welcome', pid: m.pid, code: room.code }));
@@ -117,4 +122,6 @@ setInterval(() => {
 }, 1000);
 setInterval(() => { for (const ws of wss.clients) { if (!ws.isAlive) { ws.terminate(); continue; } ws.isAlive = false; ws.ping(); } }, 15000);
 
+server.on('error', e => { console.error(e); process.exit(1); });
+process.on('uncaughtException', e => console.error('uncaught', e));
 server.listen(PORT, () => console.log('Операция «Корова» онлайн: http://localhost:' + PORT));
