@@ -63,8 +63,8 @@ body.tlock #bPulse,body.tlock #bGad{opacity:.2;pointer-events:none}body.tch.tloc
 body.clip #tut{display:none}
 @media (max-width:640px){#tut{top:auto;bottom:296px;font-size:19px;padding:8px 12px}}
 #score.bump{animation:bump .25s}@keyframes bump{50%{transform:scale(1.25);color:#5cff8a}}
-.coin{display:inline-block;width:.68em;height:1em;border-radius:.2em .2em .26em .26em;background:linear-gradient(#4fb0ff 0 24%,#cfe6ff 24% 30%,#fff 30%);box-shadow:0 0 6px #ffffff88,inset -2px 0 0 #d8e4f4;vertical-align:-.14em;margin-right:5px}
-.xen{display:inline-block;width:.8em;height:.8em;transform:rotate(45deg);border-radius:2px;background:linear-gradient(135deg,#f0d0ff,#8a4dff 50%,#3ad8ff);box-shadow:0 0 8px #b07cff;vertical-align:-.06em;margin:0 7px 0 4px}
+.coin{display:inline-block;width:1.2em;height:1.2em;background:url(assets/ui/milk.webp) center/contain no-repeat;vertical-align:-.25em;margin-right:4px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+.xen{display:inline-block;width:1.2em;height:1.2em;background:url(assets/ui/xen.webp) center/contain no-repeat;vertical-align:-.25em;margin:0 4px 0 2px;filter:drop-shadow(0 0 4px rgba(176,124,255,.6))}
 #prof .xn{margin-left:14px;color:#d6b3ff}.it .pr.xp{color:#d6b3ff}.it.set{grid-column:1/-1;align-items:flex-start;text-align:left;padding:8px 12px}
 #tabs button{font-size:13px;min-height:34px}
 #prof{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;margin:0 0 12px;padding:10px 12px;border-radius:14px;background:#0a0e22;border:1px solid #2a3570;text-align:left}
@@ -283,14 +283,14 @@ body:has(#menu:not([hidden])) #hud,body:has(#menu:not([hidden])) #touch{visibili
 .mapnote{margin-top:8px;padding:8px 12px;border-radius:10px;background:rgba(255,210,63,.12);border:1px solid rgba(255,210,63,.45);font:500 13px/1.35 Rubik,sans-serif;color:#ffe8a0;text-align:left}.mapnote[hidden]{display:none}
 @media (max-aspect-ratio:1/1){.mrule ul{grid-template-columns:1fr}.mrule li{font-size:12px}}
 @media (max-height:620px) and (min-aspect-ratio:1/1){.mrule{margin-top:6px;padding:6px 10px}.mrule b{font-size:12px;margin-bottom:2px}.mrule li{font-size:11px}}
-#menu .chips.pics button[data-id=classic] .pic{background-image:url(assets/cards/m-classic.svg)}
-#menu .chips.pics button[data-id=chaos] .pic{background-image:url(assets/cards/m-chaos.svg)}
-#menu .chips.pics button[data-id=kotb] .pic{background-image:url(assets/cards/m-kotb.svg)}
-#menu .chips.pics button[data-id=team] .pic{background-image:url(assets/cards/m-team.svg)}
-#menu .chips.pics button[data-id=sudden] .pic{background-image:url(assets/cards/m-sudden.svg)}
+#menu .chips.pics button[data-id=classic] .pic{background-image:url(assets/cards/m-classic.webp)}
+#menu .chips.pics button[data-id=chaos] .pic{background-image:url(assets/cards/m-chaos.webp)}
+#menu .chips.pics button[data-id=kotb] .pic{background-image:url(assets/cards/m-kotb.webp)}
+#menu .chips.pics button[data-id=team] .pic{background-image:url(assets/cards/m-team.webp)}
+#menu .chips.pics button[data-id=sudden] .pic{background-image:url(assets/cards/m-sudden.webp)}
 #menu .chips.pics button[data-id=farm] .pic{background-image:url(assets/cards/farm.webp)}
-#menu .chips.pics button[data-id=ice] .pic{background-image:url(assets/cards/map-ice.svg)}
-#menu .chips.pics button[data-id=desert] .pic{background-image:url(assets/cards/map-desert.svg)}
+#menu .chips.pics button[data-id=ice] .pic{background-image:url(assets/cards/map-ice.webp)}
+#menu .chips.pics button[data-id=desert] .pic{background-image:url(assets/cards/map-desert.webp)}
 .ola .chips.srv{grid-template-columns:1fr;gap:6px}#menu .ola .chips.srv button{min-height:46px;padding:7px 12px}
 #menu.wide #olFind{position:relative;bottom:auto;margin-top:auto;min-height:84px}
 .ola .row2{margin-top:10px}
@@ -486,7 +486,7 @@ body.tch #tut{top:auto;bottom:190px;font-size:15px;padding:6px 10px;width:min(42
 #vShop .it:hover{transform:translateY(-3px)}
 #vShop .it::before{content:attr(data-e);font-size:40px;line-height:1;margin:2px 0 auto;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
 #vShop .it.r0{--rc:#7c86b8}#vShop .it.r1{--rc:#3aa0ff}#vShop .it.r2{--rc:#b36bff}#vShop .it.r3{--rc:#ffb020}#vShop .it.r4{--rc:#ff4fd8}
-#vShop .it small i.coin{width:.68em;height:1em;border:0;border-radius:.2em .2em .26em .26em;box-shadow:0 0 6px #ffffff88}#vShop .it small i.xen{width:.8em;height:.8em;border:0;border-radius:2px;box-shadow:0 0 8px #b07cff}
+#vShop .it small i.coin,#vShop .it small i.xen{width:1.2em;height:1.2em;border:0;border-radius:0;box-shadow:none}
 #vShop .it>i{order:-1;width:46px;height:46px;margin:2px 0 auto;border:3px solid rgba(255,255,255,.25)}
 #vShop .it small.pr{margin-top:4px;padding:3px 10px;border-radius:12px;background:rgba(0,0,0,.45);font:400 13px 'Russo One',sans-serif;color:#fff}#vShop .it small.pr.xp{color:#e2c8ff}
 #vShop .it.on{border-color:#5cff8a;box-shadow:0 0 0 1px #5cff8a,0 0 22px rgba(92,255,138,.35)}
@@ -518,7 +518,7 @@ body.tch #tut{top:auto;bottom:190px;font-size:15px;padding:6px 10px;width:min(42
   .pcard{flex:1;padding-right:10px}.av{width:42px;height:42px}.av b{width:35px;height:35px;font-size:16px}.pn input{font-size:14px;width:100%}.pn small{font-size:10.5px}
   .lgb{display:none}.pn #tRank{display:none}.pn .lgm{display:block;font-family:'Russo One',sans-serif;font-weight:400}
   .tsp{display:none}.cur{height:36px;font-size:15px;padding-left:9px}.cur em{width:22px;height:22px;font-size:15px;margin-left:6px}.cur .coin{font-size:18px}.cur .xen{font-size:15px}
-  #mFs{display:none}.tic{width:36px;height:36px;border-radius:11px}.tic svg{width:20px;height:20px}
+  .cur em{display:none}.cur{padding-right:10px}#mFs{display:none}.tic{width:36px;height:36px;border-radius:11px}.tic svg{width:20px;height:20px}
   #menu>.mst{top:64px;font-size:13px}
   #menu.home .stage{position:absolute;inset:0;height:auto}
   .view.hub{grid-template-columns:1fr;grid-template-rows:1fr auto auto;padding:64px 12px 12px;gap:10px}
@@ -537,6 +537,16 @@ body.tch #tut{top:auto;bottom:190px;font-size:15px;padding:6px 10px;width:min(42
   #vShop .items{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#vShop .it{min-height:112px}#vShop .it::before{font-size:32px}
   .swal span{font-size:13px;padding:4px 9px}#vShop .vh h2.shopT{font-size:20px}
   .side{padding-top:60px}#menu.see .side{padding-top:0}}
+
+/* картинки от автора: значки лиг, валюты, сумка магазина, фон лобби */
+.lgi{flex:none;width:40px;height:40px;margin:-6px 0 -6px -4px;background:center/contain no-repeat;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
+.lgbig{display:block;width:120px;height:120px;margin:4px auto 8px;background:center/contain no-repeat;filter:drop-shadow(0 4px 14px rgba(0,0,0,.6))}
+.sbag{flex:none;width:76px;height:76px;margin:-14px -4px -14px -8px;background:url(assets/ui/shop.webp) center/contain no-repeat;filter:drop-shadow(0 4px 6px rgba(120,40,0,.55));animation:bagb 2.4s ease-in-out infinite}
+@keyframes bagb{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg) scale(1.06)}}
+.cur .coin,.cur .xen{font-size:24px!important;margin-right:4px}
+#menu.wide .side::before{background:linear-gradient(180deg,rgba(6,8,24,.72),rgba(6,8,24,.9)),url(assets/lobby-bg.webp) center/cover no-repeat}
+@media (max-height:620px) and (min-aspect-ratio:1/1){.lgi{width:32px;height:32px}.sbag{width:54px;height:54px;margin:-8px -2px -8px -6px}.cur .coin,.cur .xen{font-size:20px!important}}
+@media (max-aspect-ratio:1/1){#tbar .lgb{display:flex;padding:0;border:0;background:none}.lgb span{display:none}.lgi{width:40px;height:40px;margin:0}.sbag{width:52px;height:52px;margin:0}.cur .coin,.cur .xen{font-size:19px!important}}
 </style></head><body>
 <div id="flash"></div><div id="hud"><div id="labels"></div>
 <div id="tl" hidden><div id="score">0</div><div id="lvl"></div>
@@ -561,7 +571,7 @@ body.tch #tut{top:auto;bottom:190px;font-size:15px;padding:6px 10px;width:min(42
 </defs></svg>
 <div id="tbar">
 <div class="pcard"><div class="av" id="tAv"><b id="tLv">1</b></div><div class="pn"><input id="nm" maxlength="14" placeholder="Pilot call sign" autocomplete="off" aria-label="Call sign"><small id="tRank"></small><small class="lgm" id="tLgM"></small></div></div>
-<button class="lgb" id="tLg"><svg class="shd" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z"/><path class="ck" d="M8.5 12l2.5 2.5 4.5-5"/></svg><span><b id="tLgN"></b><small id="tLgR"></small></span></button>
+<button class="lgb" id="tLg"><i class="lgi" id="tLgI"></i><span><b id="tLgN"></b><small id="tLgR"></small></span></button>
 <div class="tsp"></div>
 <button class="cur milk" id="tMilk"><i class="coin"></i><b id="tCoins">0</b><em>+</em></button>
 <button class="cur xenc" id="tXen"><i class="xen"></i><b id="tXenV">0</b><em>+</em></button>
@@ -582,7 +592,7 @@ body.tch #tut{top:auto;bottom:190px;font-size:15px;padding:6px 10px;width:min(42
 <section class="view hub" id="vMain">
 <div class="hlogo logo"><span class="l1" data-t="logo1">OPERATION</span><span class="l2" data-t="logo2">MOO</span></div>
 <div class="hleft">
-<button class="tile tshop" data-v="vShop"><svg class="ic"><use href="#i-shop"/></svg><span><b data-t="hShop">Shop</b><small data-t="hShopS">Saucers, beams, gadgets</small></span><em class="bdg" id="shopBdg" hidden>!</em></button>
+<button class="tile tshop" data-v="vShop"><i class="sbag"></i><span><b data-t="hShop">Shop</b><small data-t="hShopS">Saucers, beams, gadgets</small></span><em class="bdg" id="shopBdg" hidden>!</em></button>
 <button class="tile tmis" data-v="vMis"><svg class="ic"><use href="#i-list"/></svg><span><b data-t="hMis">Contracts</b><small id="misSub"></small></span><em class="bdg" id="misBdg" hidden></em></button>
 <button class="tile thow" data-v="vHow"><svg class="ic"><use href="#i-how"/></svg><span><b data-t="how">How to play</b><small data-t="nHowS">Rules and points</small></span></button>
 </div>
@@ -1300,7 +1310,7 @@ function drawSel(){const chip=(it,on,fn)=>{const b=document.createElement('butto
   for(const id of['modes','modes2'])$(id).replaceChildren(...MODES.map(m=>chip(m,m.id===selMode,()=>{selMode=m.id;LS.set('ufo_mode',m.id);drawSel();sfx.tick(3)})));
   for(const id of['maps','maps2'])$(id).replaceChildren(...[...MAPS,...SOON].map(m=>chip(m,m.id===selMap,()=>{if(m.soon){const n=$('mapNote');n.hidden=false;n.textContent=_t(`«${tx(m.n)}» ещё строится: свои животные, своя раскладка и механика. Появится в одном из следующих обновлений. Пока играем на Ночной ферме.`,`"${tx(m.n)}" is still being built: its own animals, layout and mechanics. Coming in a future update. For now we play on Night Farm.`);sfx.tick(1);return}$('mapNote').hidden=true;selMap=m.id;LS.set('ufo_map',m.id);if(m.id!=='random')applyMap(m.id);drawSel();sfx.tick(5)})));
   const M=MODES.find(m=>m.id===selMode),P=MAPS.find(m=>m.id===selMap);{const r=$('mRule'),h=document.createElement('b'),ul=document.createElement('ul');h.textContent=tx(M.n)+' · '+(M.t>=120?M.t/60+' '+_t('мин','min'):M.t+' '+_t('с','s'));for(const x of RULES[M.id]||[]){const li=document.createElement('li');li.textContent=tx(x);ul.append(li)}r.replaceChildren(h,ul)}$('mdesc').textContent=tx(M.d)+(P?'. '+tx(P.n)+': '+tx(P.d):'');
-  const sub=tx(M.n)+' · '+(P?tx(P.n):_t('случайная карта','random map'));$('selSub').textContent=sub;$('mSel').style.setProperty('--pm',`url(assets/cards/m-${M.id}.svg)`);if(NET.ok&&!roomCode&&!$('goOn').disabled)setPlay(_t('Играть онлайн','Play online'),sub);if(!NET.ok)setPlay(_t('Начать похищение','Start abducting'),sub,$('go'))}
+  const sub=tx(M.n)+' · '+(P?tx(P.n):_t('случайная карта','random map'));$('selSub').textContent=sub;$('mSel').style.setProperty('--pm',`url(assets/cards/m-${M.id}.webp)`);if(NET.ok&&!roomCode&&!$('goOn').disabled)setPlay(_t('Играть онлайн','Play online'),sub);if(!NET.ok)setPlay(_t('Начать похищение','Start abducting'),sub,$('go'))}
 function setPlay(a,b,el=$('goOn')){const x=document.createElement('b'),y=document.createElement('small');x.textContent=a;y.textContent=b;el.replaceChildren(x,y)}
 function pickRound(){const fresh=!LS.get('ufo_tut',0)&&totPts()===0;mode=fresh?'classic':selMode;applyMap(fresh?'farm':selMap==='random'?pick(MAPS).id:selMap)}
 function update(dt){if(NET.on&&!NET.host){clientUpdate(dt);return}LOG=NET.on?NET.ev:null;hostUpdate(dt);LOG=null;if(NET.on)netHostTick(dt)}
@@ -1383,8 +1393,8 @@ function srTex(){const c=document.createElement('canvas');c.width=1024;c.height=
   const hg=g.createLinearGradient(0,hy-46,0,hy+34);hg.addColorStop(0,'rgba(255,120,240,0)');hg.addColorStop(.6,'rgba(255,150,240,.5)');hg.addColorStop(1,'rgba(255,120,240,0)');g.fillStyle=hg;g.fillRect(0,hy-46,1024,80);
   g.globalCompositeOperation='source-over';const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
 function buildSR(){SRG=new THREE.Group();SRG.position.copy(SR);
-  const bd=new THREE.Mesh(new THREE.PlaneGeometry(560,315),new THREE.MeshBasicMaterial({map:srTex(),fog:false,color:0xb0b0c0}));bd.position.set(0,12,-150);SRG.add(bd);
-  new THREE.TextureLoader().load('assets/shop-bg.webp',t=>{t.colorSpace=THREE.SRGBColorSpace;bd.material.map=t;bd.material.needsUpdate=true},undefined,()=>{});
+  const bd=new THREE.Mesh(new THREE.PlaneGeometry(560,315),new THREE.MeshBasicMaterial({map:srTex(),fog:false,color:0xb0b0c0}));bd.position.set(0,12,-150);SRG.add(bd);SRG.userData.bd=bd;
+  new THREE.TextureLoader().load('assets/shop-bg.webp',t=>{t.colorSpace=THREE.SRGBColorSpace;bd.material.map=t;bd.material.color.set(0xc8c8d0);bd.material.needsUpdate=true},undefined,()=>{});
   const add=(geo,m,y)=>{const o=new THREE.Mesh(geo,m);o.position.y=y;SRG.add(o);return o};
   add(new THREE.CylinderGeometry(5.4,6,1.8,48),SM(0x2a2e52,{metalness:.6,roughness:.45}),-SRH-.9);
   add(new THREE.CylinderGeometry(7,7.5,1.2,48),SM(0x181a32,{metalness:.6,roughness:.55}),-SRH-2.4);
@@ -1410,7 +1420,7 @@ function render(dt){for(const m of cnt.keys())cnt.set(m,0);const t=clock;
     if(u.alive){u.g.position.set(u.x,UY+Math.sin(t*2+u.c)*.4,u.z);if(u.glT>0){u.glT-=dt;u.g.visible=Math.random()>.3;u.g.position.x+=rnd(-1.5,1.5);u.g.position.z+=rnd(-1.5,1.5)}const wb=u.stun>0?Math.sin(t*32)*.25:0;u.g.rotation.set(u.vz*.018+wb,0,-u.vx*.018-wb);if(shielded(u))put(BUB,u.x,UY,u.z,0,0,0,1+u.lvl*.08);u.g.scale.setScalar(1+u.lvl*.08)}
     if(u.alive){ufoFx(u,t,dt,UY,Lv.R,u.beam);trailFx(u,dt)}else{u.beam_k=0;u.beamM.visible=u.spot.visible=false}
     if(u.alive&&u!==me){const lc=mode==='team'?TEAMS[u.team|0].c:hexc(u);if(u._lc!==lc){u._lc=lc;u.el.style.color=lc}const rv=me&&me.rival===u&&state==='play';const tx=u.name+(rv?_t(' · обидчик',' · nemesis'):'')+(u.stun>0?_t(' · оглушён',' · stunned'):'');if(u.el.textContent!==tx)u.el.textContent=tx;u.el.classList.toggle('rv',rv);proj(u.x,UY+4,u.z,u.el)}else u.el.style.display='none'}
-  if(SRG){SRG.visible=menu&&SHOP;if(SRG.visible){SRG.userData.r[0].rotation.y+=dt*.4;SRG.userData.r[1].rotation.y-=dt*.25}}
+  if(SRG){SRG.visible=menu&&SHOP;if(SRG.visible){const bd=SRG.userData.bd,d=port?50:33,D=d+150,vh=2*D*Math.tan(.4887),vw=vh*W/H,ox=port?0:.28,oy=port?.25:0,h=Math.max(vh,vw/1.792)*1.3;bd.scale.set(h*1.792/560,h/315,1);bd.position.set(ox*vw,5-8/d*D-oy*vh,-150);SRG.userData.r[0].rotation.y+=dt*.4;SRG.userData.r[1].rotation.y-=dt*.25}}
   if(pv&&menu&&SHOP){pv.g.visible=true;pv.g.position.set(SR.x,SR.y+Math.sin(t*1.5)*.4,SR.z);pv.g.rotation.set(Math.sin(t*.7)*.05,t*.45,Math.cos(t*.9)*.05);const n0=glit.length,dy=SR.y-SRH;ufoFx(pv,t,dt,SRH,5.5,tab==='beam'||tab==='set');pv.beamM.position.y+=dy;pv.spot.position.y+=dy;for(let i=n0;i<glit.length;i++)glit[i].y+=dy}
   else if(pv){pv.g.visible=menu;if(menu){pv.g.position.set(PV.x,PV.y+Math.sin(t*1.5)*.5,PV.z);pv.g.rotation.set(Math.sin(t*.7)*.06,t*.25,Math.cos(t*.9)*.06);ufoFx(pv,t,dt,PV.y,6,true);
       const cy=4+((t*.3)%1)*12;put(IM.cow,PV.x+Math.sin(t)*.6,cy,PV.z,t*1.3,t*.8,t*.5,1.35)}else{pv.beamM.visible=pv.spot.visible=false}}
@@ -1555,7 +1565,7 @@ const coinHTML=v=>`<i class="coin"></i>${v}`;
 const IEMO={shape:'🛸',beam:'✨',trail:'💨',pilot:'👽',arr:'🌀',drop:'💥'},rar=k=>{if(k.x||k.star)return 4;const p=PRICE(k);return p<=0?0:p<=1000?1:p<=3000?2:3};
 function drawProf(){const pl=pilotLv(totPts()),lg=league(rp),rk=[...RANKS].reverse().find(r=>pl.n>=r[0]);
   $('tLv').textContent=pl.n;$('tAv').style.setProperty('--p',Math.round(pl.cur/pl.need*100)+'%');$('tAv').title=`${pl.cur} / ${pl.need} XP`;$('tRank').textContent=tx(rk[1])+' · '+_t('ур.','lvl')+' '+pl.n;
-  $('tLgN').textContent=$('tLgM').textContent=lg.name;$('tLgM').style.color=lg.col;$('tLg').style.setProperty('--lc',lg.col);$('tLgR').textContent=rp+' RP'+(lg.next?_t(` · ещё ${lg.next-rp}`,` · ${lg.next-rp} to go`):'');
+  $('tLgN').textContent=$('tLgM').textContent=lg.name;$('tLgI').style.backgroundImage=`url(assets/ui/lg${lg.i}.webp)`;$('tLgM').style.color=lg.col;$('tLg').style.setProperty('--lc',lg.col);$('tLgR').textContent=rp+' RP'+(lg.next?_t(` · ещё ${lg.next-rp}`,` · ${lg.next-rp} to go`):'');
   $('tCoins').textContent=$('sCoins').textContent=coins;$('tXenV').textContent=$('sXen').textContent=xen;
   $('shopBdg').hidden=!allItems().some(k=>!owned(k)&&!k.x&&PRICE(k)>0&&PRICE(k)<=coins)}
 function drawSkins(){for(const c of['shape','pilot','beam','trail','arr','drop']){const k=COS[c].find(k=>k.id===cos[c]);if(!k||!owned({...k,cat:c}))cos[c]=COS[c][0].id}if(!SKINS[cos.color]||!owned({...SKINS[cos.color],cat:'color',id:cos.color}))cos.color=0;
@@ -1582,7 +1592,7 @@ function drawSkins(){for(const c of['shape','pilot','beam','trail','arr','drop']
     const d=document.createElement('small');d.textContent=tx(u.d);const r=document.createElement('b');if(lv>=3)r.textContent=_t('МАКС','MAX');else r.innerHTML=coinHTML(u.price[lv]);b.append(n,r,d);
     b.onclick=()=>{if(lv>=3)return;if(!spend(u.price[lv]))return noMoney(b,u.price[lv]);cos.up[i]=lv+1;saveCos();$('netst').textContent=_t(`«${tx(u.n)}» — уровень ${lv+1}!`,`«${tx(u.n)}» — level ${lv+1}!`);drawSkins()};return b}));
   // missions / league
-  drawDaily('daily');const lg=league(rp);$('lgi').innerHTML=`${_t('Лига','League')}: <b style="color:${lg.col}">${lg.name}</b> · ${rp} RP${lg.next?_t(` · до следующей ${lg.next-rp}`,` · ${lg.next-rp} to the next`):''}<br>${_t('За раунд: 1-е +30, 2-е +18, 3-е +8, 4-е 0, ниже — минус. 600+ очков — ещё +5.','Per round: 1st +30, 2nd +18, 3rd +8, 4th 0, lower loses RP. 600+ score — another +5.')}`;
+  drawDaily('daily');const lg=league(rp);$('lgi').innerHTML=`<i class="lgbig" style="background-image:url(assets/ui/lg${lg.i}.webp)"></i>${_t('Лига','League')}: <b style="color:${lg.col}">${lg.name}</b> · ${rp} RP${lg.next?_t(` · до следующей ${lg.next-rp}`,` · ${lg.next-rp} to the next`):''}<br>${_t('За раунд: 1-е +30, 2-е +18, 3-е +8, 4-е 0, ниже — минус. 600+ очков — ещё +5.','Per round: 1st +30, 2nd +18, 3rd +8, 4th 0, lower loses RP. 600+ score — another +5.')}`;
   $('optAuto').checked=autoBeam}
 const GIFT=[50,75,100,150,200,300,500];
 function giftState(){const g=LS.get('ufo_gift',{last:'',streak:0}),today=dkey(new Date()),y=new Date();y.setDate(y.getDate()-1);return{g,today,can:g.last!==today,next:g.last===dkey(y)?(g.streak%7)+1:1}}
