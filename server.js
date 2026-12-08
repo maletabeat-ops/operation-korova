@@ -38,7 +38,7 @@ const cleanName = s => (String(s || '').replace(/[\u0000-\u001f<>]/g, '').trim()
 
 const GMS = ['classic', 'chaos', 'kotb', 'team', 'sudden'];
 const cleanGm = g => GMS.includes(g) ? g : 'classic';
-const MPS = ['random', 'farm', 'neon', 'storm'];
+const MPS = ['random', 'farm'];
 const cleanMp = m => MPS.includes(m) ? m : 'random';
 function makeRoom(code, pub, gm, mp) { const r = { code, pub, gm: cleanGm(gm), mp: cleanMp(mp), members: new Map(), host: null, lastSnap: Date.now() }; rooms.set(code, r); return r; }
 
