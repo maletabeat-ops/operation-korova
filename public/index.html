@@ -14,6 +14,8 @@
    LAYOUT: канвас на весь экран, счёт и трюм слева, таймер по центру, соперники справа, джойстик и кнопка луча внизу */
 :root{--acc:#5cff8a;--card:rgba(14,18,40,.9)}
 *{box-sizing:border-box;min-width:0}
+*{touch-action:manipulation}canvas{touch-action:none}
+body.tch [data-t=pKeys]{display:none}
 html,body{margin:0;height:100%;background:#0b1026;color:#fff;font:16px/1.5 Rubik,system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 #hud{position:fixed;inset:0;pointer-events:none;font-family:'Russo One',sans-serif;text-shadow:0 2px 4px rgba(0,0,0,.7)}
@@ -414,7 +416,7 @@ body.tch #tut{top:auto;bottom:190px;font-size:15px;padding:6px 10px;width:min(42
 .mhead,.mtop,.fsb{display:none}
 #tbar{position:absolute;left:0;right:0;top:0;z-index:6;display:flex;align-items:center;gap:10px;padding:12px 18px 20px;background:linear-gradient(180deg,rgba(3,5,18,.82),rgba(3,5,18,0));pointer-events:none}
 #tbar>*{pointer-events:auto}
-.pcard{display:flex;align-items:center;gap:10px;padding:4px 16px 4px 4px;border-radius:40px;background:rgba(10,14,40,.82);border:1px solid rgba(120,140,220,.35);min-width:0}
+.ppl{display:flex;align-items:center;gap:10px;padding:4px 16px 4px 4px;border-radius:40px;background:rgba(10,14,40,.82);border:1px solid rgba(120,140,220,.35);min-width:0}
 .av{--p:0%;flex:none;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#5cff8a var(--p),#1c2450 0)}
 .av b{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#4a5ad0,#141a4a);font:400 19px 'Russo One',sans-serif;color:#fff}
 .pn{min-width:0}
@@ -515,7 +517,7 @@ body.tch #tut{top:auto;bottom:190px;font-size:15px;padding:6px 10px;width:min(42
   #vShop .tabs button{min-height:32px;font-size:11.5px}#vShop .vh h2.shopT{font-size:20px}}
 @media (max-aspect-ratio:1/1){
   #tbar{padding:8px 10px 14px;gap:6px}
-  .pcard{flex:1;padding-right:10px}.av{width:42px;height:42px}.av b{width:35px;height:35px;font-size:16px}.pn input{font-size:14px;width:100%}.pn small{font-size:10.5px}
+  .ppl{flex:1;padding-right:10px}.av{width:42px;height:42px}.av b{width:35px;height:35px;font-size:16px}.pn input{font-size:14px;width:100%}.pn small{font-size:10.5px}
   .lgb{display:none}.pn #tRank{display:none}.pn .lgm{display:block;font-family:'Russo One',sans-serif;font-weight:400}
   .tsp{display:none}.cur{height:36px;font-size:15px;padding-left:9px}.cur em{width:22px;height:22px;font-size:15px;margin-left:6px}.cur .coin{font-size:18px}.cur .xen{font-size:15px}
   .cur em{display:none}.cur{padding-right:10px}#mFs{display:none}.tic{width:36px;height:36px;border-radius:11px}.tic svg{width:20px;height:20px}
@@ -570,7 +572,7 @@ body.tch #tut{top:auto;bottom:190px;font-size:15px;padding:6px 10px;width:min(42
 <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
 </defs></svg>
 <div id="tbar">
-<div class="pcard"><div class="av" id="tAv"><b id="tLv">1</b></div><div class="pn"><input id="nm" maxlength="14" placeholder="Pilot call sign" autocomplete="off" aria-label="Call sign"><small id="tRank"></small><small class="lgm" id="tLgM"></small></div></div>
+<div class="ppl"><div class="av" id="tAv"><b id="tLv">1</b></div><div class="pn"><input id="nm" maxlength="14" placeholder="Pilot call sign" autocomplete="off" aria-label="Call sign"><small id="tRank"></small><small class="lgm" id="tLgM"></small></div></div>
 <button class="lgb" id="tLg"><i class="lgi" id="tLgI"></i><span><b id="tLgN"></b><small id="tLgR"></small></span></button>
 <div class="tsp"></div>
 <button class="cur milk" id="tMilk"><i class="coin"></i><b id="tCoins">0</b><em>+</em></button>
@@ -1825,5 +1827,10 @@ if(location.hash==='#dbg')window.__g={me:()=>me,ufos:()=>ufos,mines:()=>mines,rt
 let last=performance.now();
 R.setAnimationLoop(now=>{const raw=Math.min(.25,(now-last)/1000),dt=Math.min(.033,raw);last=now;const ts=slowT>0?.3:1;slowT-=dt;if(NET.on){if(NET.host){let r=raw;while(r>1e-4){const s=Math.min(.033,r);update(s);r-=s}}else update(raw)}else if(!PAUSED)update(dt*ts);render(dt);recFrame();hud(dt);adapt(dt)});
 }
+</script>
+<script>
+// iPhone: двойной тап и щипок не должны увеличивать страницу — иначе играть невозможно
+(function(){var lt=0;document.addEventListener('touchend',function(e){var n=Date.now(),t=e.target;if(n-lt<350&&!(t.closest&&t.closest('button,input,label,a,select,textarea,#touch')))e.preventDefault();lt=n},{passive:false});
+['gesturestart','gesturechange','gestureend','dblclick'].forEach(function(ev){document.addEventListener(ev,function(e){e.preventDefault()},{passive:false})})})();
 </script>
 </body></html>
