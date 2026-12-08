@@ -38,11 +38,13 @@ const cleanName = s => (String(s || '').replace(/[\u0000-\u001f<>]/g, '').trim()
 
 const GMS = ['classic', 'chaos', 'kotb', 'team', 'sudden'];
 const cleanGm = g => GMS.includes(g) ? g : 'classic';
-function makeRoom(code, pub, gm) { const r = { code, pub, gm: cleanGm(gm), members: new Map(), host: null, lastSnap: Date.now() }; rooms.set(code, r); return r; }
+const MPS = ['random', 'farm', 'neon', 'storm'];
+const cleanMp = m => MPS.includes(m) ? m : 'random';
+function makeRoom(code, pub, gm, mp) { const r = { code, pub, gm: cleanGm(gm), mp: cleanMp(mp), members: new Map(), host: null, lastSnap: Date.now() }; rooms.set(code, r); return r; }
 
 function peers(r) {
   const list = [...r.members.values()].map(m => ({ pid: m.pid, name: m.name, cos: m.cos }));
-  const msg = JSON.stringify({ t: 'peers', host: r.host, code: r.code, pub: r.pub, gm: r.gm, list });
+  const msg = JSON.stringify({ t: 'peers', host: r.host, code: r.code, pub: r.pub, gm: r.gm, mp: r.mp, list });
   for (const m of r.members.values()) send(m.ws, msg);
 }
 function send(ws, s) { if (ws.readyState === 1) ws.send(s); }
@@ -80,16 +82,16 @@ wss.on('connection', ws => {
       m.name = cleanName(d.name);
       const c = d.cos || {};
       m.cos = { shape: String(c.shape || 'classic').slice(0, 12), pilot: String(c.pilot || 'green').slice(0, 12), beam: String(c.beam || 'normal').slice(0, 12), color: Math.max(0, Math.min(19, c.color | 0)), trail: String(c.trail || 'none').slice(0, 12), arr: String(c.arr || 'none').slice(0, 12), drop: String(c.drop || 'none').slice(0, 12), gad: String(c.gad || 'dash').slice(0, 12), up: [0, 1, 2].map(i => Math.max(0, Math.min(3, (Array.isArray(c.up) ? c.up[i] : 0) | 0))) };
-      let room = null; const gm = cleanGm(d.gm);
+      let room = null; const gm = cleanGm(d.gm), mp = cleanMp(d.mp);
       if (d.mode === 'quick') {
-        for (const x of rooms.values()) if (x.pub && x.gm === gm && x.members.size < MAX && (!room || x.members.size > room.members.size)) room = x;
-        if (!room) room = makeRoom(newCode(), true, gm);
+        for (const x of rooms.values()) if (x.pub && x.gm === gm && (x.mp === mp || mp === 'random') && x.members.size < MAX && (!room || x.members.size > room.members.size)) room = x;
+        if (!room) room = makeRoom(newCode(), true, gm, mp);
       } else if (d.mode === 'code') {
         const code = cleanCode(d.code);
         room = rooms.get(code);
         if (room && room.members.size >= MAX) { send(ws, JSON.stringify({ t: 'full' })); return; }
-        if (!room) room = makeRoom(code.length >= 4 ? code : newCode(), false, gm);
-      } else room = makeRoom(newCode(), false, gm);
+        if (!room) room = makeRoom(code.length >= 4 ? code : newCode(), false, gm, mp);
+      } else room = makeRoom(newCode(), false, gm, mp);
       m.room = room; room.members.set(m.pid, m);
       if (!room.host) { room.host = m.pid; room.lastSnap = Date.now(); }
       send(ws, JSON.stringify({ t: 'welcome', pid: m.pid, code: room.code }));

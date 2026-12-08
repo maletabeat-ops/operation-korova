@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#05071a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Operation Moo"><link rel="apple-touch-icon" href="assets/icon-180.png">
 <title>Operation Moo</title>
 <meta name="claude:search" content="Браузерная 3D-аркада про летающую тарелку: ночью над фермой лучом похищаешь коров, свиней, овец, кур, фермеров и тракторы и отвозишь их на корабль-матку. Коровы болтаются в луче, соперники-НЛО перетягивают добычу и вышибают её импульсом из чужих трюмов, фермеры стреляют, есть бонусы, месть обидчику, ежедневные задания, вызов другу по ссылке, режим записи клипа, ангар с корпусами (ретро, бублик, сигара, треугольник), пилотами и радужными лучами, мини-карта с мельницами, прудами и дорогами к кораблю. Раунд три минуты, неоновое свечение, работает на телефоне и компьютере.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -170,8 +171,8 @@ body:has(#menu:not([hidden])) #hud,body:has(#menu:not([hidden])) #touch{visibili
 .side1,.side2{width:7%;height:16%;border-radius:50%;background:radial-gradient(closest-side,rgba(160,255,190,.8),transparent);animation:memit 1.6s ease-in-out infinite}
 .side1{left:16%;top:28%}.side2{left:46.5%;top:28.5%;animation-delay:-.8s}
 .moonfx{left:79.5%;top:19%;width:8.5%;height:14%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,250,220,.35),transparent);animation:mbeam 6s ease-in-out infinite}
-.sl{position:absolute;width:.9%;aspect-ratio:1;border-radius:50%;translate:-50% -50%;mix-blend-mode:screen;animation:mslt 1.3s steps(2,jump-none) infinite}
-.sl.g{background:radial-gradient(closest-side,#d8ffe0,#5cff8a 50%,transparent)}.sl.o{background:radial-gradient(closest-side,#fff2c8,#ffb03a 50%,transparent)}.sl.c{background:radial-gradient(closest-side,#e0ffff,#4ce8ff 50%,transparent)}
+.slt{position:absolute;width:.9%;aspect-ratio:1;border-radius:50%;translate:-50% -50%;mix-blend-mode:screen;animation:mslt 1.3s steps(2,jump-none) infinite}
+.slt.g{background:radial-gradient(closest-side,#d8ffe0,#5cff8a 50%,transparent)}.slt.o{background:radial-gradient(closest-side,#fff2c8,#ffb03a 50%,transparent)}.slt.c{background:radial-gradient(closest-side,#e0ffff,#4ce8ff 50%,transparent)}
 @keyframes mslt{0%{opacity:.15}100%{opacity:1}}
 .parts .pt{position:absolute;left:0;top:0;animation:mpart var(--d) linear infinite;animation-delay:var(--dl);opacity:0}
 .parts .sp{width:var(--s);height:var(--s);border-radius:50%;background:#dfffe6;box-shadow:0 0 8px 2px rgba(92,255,138,.85)}
@@ -243,16 +244,41 @@ body:has(#menu:not([hidden])) #hud,body:has(#menu:not([hidden])) #touch{visibili
 .vh .back{flex:none;min-height:38px;padding:0 14px 0 12px;border:0;background:rgba(62,76,156,.6);color:#e6ebff;font:400 13px 'Russo One',sans-serif;text-transform:uppercase;cursor:pointer}
 .vh .back::before{content:'‹ ';font-size:16px}
 .vh .back:hover{background:rgba(92,255,138,.35)}
-#vSel .chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;overflow:visible}
-#vSel .chips button{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:4px;min-height:76px;padding:10px 12px;border-radius:12px;white-space:normal;text-align:left;background:rgba(18,26,64,.75)}
-#vSel .chips button b{font:400 14px 'Russo One',sans-serif;color:#fff}
-#vSel .chips button small{font:500 11.5px/1.3 Rubik,sans-serif;color:#aab3d8}
-#vSel .chips button.on{box-shadow:0 0 0 1px var(--acc),0 0 18px rgba(92,255,138,.25)}
-#maps button[data-id=farm]{background:linear-gradient(135deg,#1c3b2b,#101a3c)}
-#maps button[data-id=neon]{background:linear-gradient(135deg,#3d1060,#0c2a4e)}
-#maps button[data-id=storm]{background:linear-gradient(135deg,#2c3548,#0f1424)}
-#maps button[data-id=random]{background:linear-gradient(135deg,#2a2350,#121a40)}
+#menu .chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;overflow:visible}
+#menu .chips button{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:4px;min-height:76px;padding:10px 12px;border-radius:12px;white-space:normal;text-align:left;background:rgba(18,26,64,.75)}
+#menu .chips button b{font:400 14px 'Russo One',sans-serif;color:#fff}
+#menu .chips button small{font:500 11.5px/1.3 Rubik,sans-serif;color:#aab3d8}
+#menu .chips button.on{box-shadow:0 0 0 1px var(--acc),0 0 18px rgba(92,255,138,.25)}
+#menu .chips button[data-id=farm]{background:linear-gradient(135deg,#1c3b2b,#101a3c)}
+#menu .chips button[data-id=neon]{background:linear-gradient(135deg,#3d1060,#0c2a4e)}
+#menu .chips button[data-id=storm]{background:linear-gradient(135deg,#2c3548,#0f1424)}
+#menu .chips button[data-id=random]{background:linear-gradient(135deg,#2a2350,#121a40)}
 #mdesc{display:none}
+.fsb{position:absolute;left:16px;top:16px;z-index:3;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;border:1px solid rgba(255,255,255,.28);background:rgba(8,12,34,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);cursor:pointer}
+.fsb svg,#bPause svg{width:22px;height:22px;fill:none;stroke:#e6ebff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fsb:hover{border-color:#5cff8a}.fsb:hover svg{stroke:#5cff8a}
+#menu.see .fsb{display:none}
+.mst{margin:0;padding:6px 26px 0;color:#ffd23f}
+.olstat{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 4px}
+.olstat span{padding:5px 10px;border-radius:20px;background:rgba(18,26,64,.75);font:600 12px Rubik,sans-serif;color:#cfd6f5}
+.olstat span b{color:#5cff8a}
+#menu .chips.srv button{min-height:58px}
+#menu .chips button:disabled{opacity:.45;cursor:not-allowed}
+#menu .row2{display:flex;gap:8px;margin-top:8px}
+#menu .row2 .btn2,.codein .btn2{margin-top:0;min-height:46px;border-radius:10px;font:400 13px 'Russo One',sans-serif;text-transform:uppercase}
+.codein{display:flex;gap:8px;margin-top:8px}
+.codein input{flex:1;min-width:0;min-height:46px;margin:0;border-radius:10px;border:2px solid #2f3b78;background:rgba(10,14,40,.7);color:#fff;font:400 16px 'Russo One',sans-serif;text-align:center;letter-spacing:.15em;text-transform:uppercase}
+.codein .btn2{flex:none;width:auto;padding:0 18px}
+#bPause{position:absolute;right:12px;top:10px;width:42px;height:42px;display:grid;place-items:center;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(10,14,34,.6);pointer-events:auto;cursor:pointer}
+#hud #lb{top:60px}
+#menu #olFind{position:sticky;bottom:8px;z-index:2;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+body.clip #bPause{display:none}
+#pause{z-index:6;background:rgba(3,5,16,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.pcard h2{margin:0 0 4px;font:400 30px 'Russo One',sans-serif;color:var(--acc);text-transform:uppercase;letter-spacing:.06em}
+.pcard .opt{justify-content:flex-start;padding:8px 12px;background:rgba(18,24,60,.7);border-radius:10px}
+.pcard .opt input{width:22px;height:22px;margin:0;accent-color:#5cff8a}
+.pcard .danger{border-color:#ff5a4a;color:#ffb3aa;margin-top:14px}
+.pcard .danger:hover{background:rgba(255,90,74,.15)}
 #vSet .lang{position:static;display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #vSet .lang button{min-height:44px;font:400 14px 'Russo One',sans-serif;border-radius:10px}
 #vSet .opt{display:flex;justify-content:flex-start;align-items:center;gap:12px;cursor:pointer;padding:10px 12px;background:rgba(18,24,60,.7);border-radius:10px;margin-top:8px}
@@ -272,6 +298,7 @@ body:has(#menu:not([hidden])) #hud,body:has(#menu:not([hidden])) #touch{visibili
   .logo{transform:rotate(-2deg);transform-origin:center}
   .logo .l1{font-size:11px}.logo .l2{font-size:clamp(26px,8vw,40px)}.logo .tg{display:none}
   #menu.see .mhead{display:none}
+  #menu.sub .stage{height:24vh;height:24dvh}#menu.sub .mhead{margin-top:-40px}#menu.sub .logo .l1{display:none}#menu.sub .logo .l2{font-size:26px}#menu.sub .mtop{display:none}
   .mtop{padding:4px 16px 0}
   #prof{padding:8px 12px}#prof .cn{font-size:19px}
   #gift{min-height:40px;font-size:14px;margin-bottom:8px}
@@ -290,7 +317,7 @@ body:has(#menu:not([hidden])) #hud,body:has(#menu:not([hidden])) #touch{visibili
 <div id="tl" hidden><div id="score">0</div><div id="lvl"></div>
 <div class="bar"><span data-t="shield">Shield</span><div class="meter"><i id="sh"></i></div></div>
 <div class="bar"><span data-t="hold">Hold</span><div class="meter" id="cg"><i id="cgi"></i></div></div><div id="pc"></div><div id="chl" hidden></div><div id="pw" hidden></div><canvas id="mm" width="300" height="300"></canvas><button id="bInv" hidden>+ Invite a friend</button></div><div id="arr"><i></i><span></span></div>
-<div id="timer" hidden>3:00</div><div id="tsc" hidden></div><button id="bClip" hidden data-t="clip">● Clip 20s</button><button id="bCine" hidden>🎬</button><div id="rcam" hidden></div><div id="wait" hidden></div><div id="wm" data-t="wm">OPERATION MOO<small>play free — link in bio</small></div><div id="lb"></div><div id="feed"></div><div id="unl" hidden></div>
+<div id="timer" hidden>3:00</div><div id="tsc" hidden></div><button id="bClip" hidden data-t="clip">● Clip 20s</button><button id="bCine" hidden>🎬</button><div id="rcam" hidden></div><div id="wait" hidden></div><div id="wm" data-t="wm">OPERATION MOO<small>play free — link in bio</small></div><div id="lb"></div><button id="bPause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button><div id="feed"></div><div id="unl" hidden></div>
 <div id="ev" hidden><b id="evt"></b><small id="evd"></small></div>
 <div id="hint" hidden data-t="hint">WASD — fly · Space — beam · E — pulse · Q — gadget · 1–6 — emotes · M — music</div>
 <div id="touch"><div id="jzone"></div><div id="joy"><i></i></div><button id="bGad">DASH</button><button id="bAuto">AUTO</button><button id="bPulse" data-t="pulse">PULSE</button><button id="bBeam" data-t="beam">BEAM</button><button id="bEmo">😀</button><div id="emo" hidden></div></div><div id="tut" hidden></div>
@@ -306,10 +333,11 @@ body:has(#menu:not([hidden])) #hud,body:has(#menu:not([hidden])) #touch{visibili
 <symbol id="i-solo" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol><symbol id="i-fr" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 13.5a6.5 6.5 0 0 1 3.5 6.5"/></symbol>
 <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
 </defs></svg>
+<button id="mFs" class="fsb" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
 <div class="stage" aria-hidden="true"><div class="art">
 <img class="abg" src="assets/menu-bg.webp" srcset="assets/menu-bg-s.webp 1200w, assets/menu-bg.webp 2000w" sizes="(max-aspect-ratio:1/1) 90vh, 100vw" alt="" decoding="async">
 <i class="fx rays"></i><i class="fx beamfx"></i><i class="fx dust"></i><i class="fx side1"></i><i class="fx side2"></i><i class="fx moonfx"></i>
-<i class="sl g" style="left:32.25%;top:35.84%;animation-delay:-1.48s"></i><i class="sl g" style="left:37.35%;top:35.13%;animation-delay:-0.96s"></i><i class="sl g" style="left:42.1%;top:36.0%;animation-delay:-1.38s"></i><i class="sl o" style="left:30.75%;top:32.4%;animation-delay:-1.03s"></i><i class="sl o" style="left:37.85%;top:31.4%;animation-delay:-0.41s"></i><i class="sl c" style="left:35%;top:32%;animation-delay:-1.90s"></i><i class="sl c" style="left:40.25%;top:32.3%;animation-delay:-0.72s"></i>
+<i class="slt g" style="left:32.25%;top:35.84%;animation-delay:-1.48s"></i><i class="slt g" style="left:37.35%;top:35.13%;animation-delay:-0.96s"></i><i class="slt g" style="left:42.1%;top:36.0%;animation-delay:-1.38s"></i><i class="slt o" style="left:30.75%;top:32.4%;animation-delay:-1.03s"></i><i class="slt o" style="left:37.85%;top:31.4%;animation-delay:-0.41s"></i><i class="slt c" style="left:35%;top:32%;animation-delay:-1.90s"></i><i class="slt c" style="left:40.25%;top:32.3%;animation-delay:-0.72s"></i>
 <div class="parts"><i class="pt lf" style="--x:31.1;--d:3.7s;--dl:-4.2s;--r:-326deg"></i><i class="pt sp" style="--x:45.0;--d:3.5s;--dl:-3.8s;--s:4.7px"></i><i class="pt sp" style="--x:28.0;--d:3.5s;--dl:-2.7s;--s:2.7px"></i><i class="pt lf" style="--x:37.4;--d:3.4s;--dl:-3.7s;--r:-172deg"></i><i class="pt sp" style="--x:39.7;--d:5.1s;--dl:-0.4s;--s:3.8px"></i><i class="pt sp" style="--x:23.4;--d:3.9s;--dl:-3.6s;--s:2.4px"></i><i class="pt lf" style="--x:33.7;--d:5.0s;--dl:-3.7s;--r:173deg"></i><i class="pt sp" style="--x:44.9;--d:3.8s;--dl:-3.8s;--s:3.9px"></i><i class="pt sp" style="--x:32.4;--d:5.0s;--dl:-0.4s;--s:2.2px"></i><i class="pt lf" style="--x:27.8;--d:5.4s;--dl:-2.8s;--r:-79deg"></i><i class="pt sp" style="--x:35.0;--d:6.2s;--dl:-2.4s;--s:2.7px"></i><i class="pt sp" style="--x:27.0;--d:5.8s;--dl:-0.5s;--s:2.9px"></i><i class="pt lf" style="--x:35.9;--d:4.3s;--dl:-2.9s;--r:223deg"></i><i class="pt sp" style="--x:49.4;--d:3.6s;--dl:-2.7s;--s:4.3px"></i><i class="pt sp" style="--x:26.3;--d:4.8s;--dl:-0.3s;--s:4.0px"></i><i class="pt lf" style="--x:43.4;--d:5.1s;--dl:-5.7s;--r:-79deg"></i><i class="pt sp" style="--x:31.5;--d:4.4s;--dl:-3.2s;--s:4.4px"></i><i class="pt sp" style="--x:23.9;--d:3.5s;--dl:-1.8s;--s:4.1px"></i><i class="pt lf" style="--x:23.8;--d:5.6s;--dl:-2.0s;--r:191deg"></i><i class="pt sp" style="--x:49.8;--d:5.9s;--dl:-1.8s;--s:3.2px"></i><i class="pt sp" style="--x:40.7;--d:3.3s;--dl:-3.0s;--s:2.5px"></i><i class="pt lf" style="--x:25.3;--d:3.4s;--dl:-5.0s;--r:-268deg"></i></div>
 <div class="cowwrap"><img class="acow" src="assets/cow.webp" alt=""><span class="moo" data-t="moo">MOO?!</span></div>
 <i class="fx emit"></i><i class="fx flash"></i>
@@ -317,7 +345,7 @@ body:has(#menu:not([hidden])) #hud,body:has(#menu:not([hidden])) #touch{visibili
 </div><div class="vig"></div></div>
 <div class="side">
 <div class="mhead"><div class="logo"><span class="l1" data-t="logo1">OPERATION</span><span class="l2" data-t="logo2">MOO</span><span class="tg" data-t="tagl">Abduct. Steal. Deliver.</span></div></div>
-<div class="mtop"><div id="prof"></div></div>
+<div class="mtop"><div id="prof"></div></div><p class="small mst" id="netst"></p>
 <section class="view" id="vMain">
 <button id="gift" hidden></button>
 <div id="vs" hidden></div>
@@ -325,7 +353,6 @@ body:has(#menu:not([hidden])) #hud,body:has(#menu:not([hidden])) #touch{visibili
 <div id="inv" hidden></div>
 <button class="btn play" id="goOn" disabled data-t="loading">Loading…</button>
 
-<p class="small" id="netst"></p>
 <nav class="mnav">
 <button id="go" disabled><svg class="ic"><use href="#i-solo"/></svg><span><b data-t="go">Solo game</b><small data-t="goS">Against bots, works offline</small></span><svg class="chev"><use href="#i-chev"/></svg></button>
 <button id="goFr" disabled><svg class="ic"><use href="#i-fr"/></svg><span><b data-t="goFr">Invite a friend</b><small data-t="goFrS">Your own room with an invite link</small></span><svg class="chev"><use href="#i-chev"/></svg></button>
@@ -337,6 +364,15 @@ body:has(#menu:not([hidden])) #hud,body:has(#menu:not([hidden])) #touch{visibili
 <button data-v="vSet"><svg class="ic"><use href="#i-set"/></svg><span><b data-t="nSet">Settings</b><small data-t="nSetS">Sound, controls, language</small></span><svg class="chev"><use href="#i-chev"/></svg></button>
 <button data-v="vHow"><svg class="ic"><use href="#i-how"/></svg><span><b data-t="how">How to play</b><small data-t="nHowS">Rules and points</small></span><svg class="chev"><use href="#i-chev"/></svg></button>
 </nav>
+</section>
+<section class="view" id="vPlay" hidden><div class="vh"><button class="back" data-t="back">Back</button><h2 data-t="olT">Online game</h2></div>
+<div class="olstat" id="olstat"></div>
+<div class="sl" data-t="sMode">Mode</div><div class="chips" id="modes2"></div>
+<div class="sl" data-t="sMap">Map</div><div class="chips" id="maps2"></div>
+<div class="sl" data-t="sSrv">Server</div><div class="chips srv" id="srvs"></div>
+<button class="btn play" id="olFind"><b data-t="olFind">Find a game</b><small data-t="olFindS">Quick match with players on this mode</small></button>
+<div class="row2"><button class="btn2" id="olNew" data-t="olNew">Room for friends</button><button class="btn2" id="olSolo" data-t="go">Solo game</button></div>
+<div class="codein"><input id="olCode" maxlength="8" placeholder="ROOM CODE" autocomplete="off" autocapitalize="characters"><button class="btn2" id="olJoin" data-t="olJoin">Join</button></div>
 </section>
 <section class="view" id="vSel" hidden><div class="vh"><button class="back" data-t="back">Back</button><h2 data-t="nSel">Map &amp; mode</h2></div>
 <div class="sl" data-t="sMode">Mode</div><div class="chips" id="modes"></div><div class="sl" data-t="sMap">Map</div><div class="chips" id="maps"></div><p class="small" id="mdesc"></p>
@@ -350,6 +386,7 @@ body:has(#menu:not([hidden])) #hud,body:has(#menu:not([hidden])) #touch{visibili
 <div id="pMis"><div class="daily" id="daily"></div><div id="lgi" class="small"></div></div></section>
 <section class="view" id="vSet" hidden><div class="vh"><button class="back" data-t="back">Back</button><h2 data-t="nSet">Settings</h2></div>
 <div class="sl" data-t="sLang">Language</div><div class="lang"><button data-l="ru">Русский</button><button data-l="en">English</button></div>
+<div class="sl" data-t="sScr">Screen</div><button class="btn2 fsbtn" id="sFs">Full screen</button><p class="small" id="fsHint" hidden></p>
 <div class="sl" data-t="sCtl">Controls and sound</div>
 <label class="opt"><input type="checkbox" id="optAuto"><span data-t="optAuto">Auto-beam: the beam turns on by itself when you hover over an animal</span></label>
 <label class="opt"><input type="checkbox" id="optMus"><span data-t="optMus">Music (M key)</span></label>
@@ -375,16 +412,25 @@ body:has(#menu:not([hidden])) #hud,body:has(#menu:not([hidden])) #touch{visibili
 <p id="aw"></p><ol id="res"></ol><div id="rew"></div><button class="btn2" id="nudge" hidden></button><button class="btn2" id="clipBtn" hidden></button><p class="small" id="rec"></p>
 <p id="unlk"></p><div class="daily" id="daily2"></div><button class="btn" id="again">One more round</button><button class="btn2" id="share">Challenge a friend</button><input id="shareTxt" readonly hidden><button class="btn2" id="toHangar" data-t="toHangar">Main menu</button>
 </div></div>
+<div class="ov" id="pause" hidden><div class="card pcard">
+<h2 data-t="pTitle">Pause</h2><p class="small" id="pnote"></p>
+<button class="btn" id="pRes" data-t="pRes">Resume</button>
+<button class="btn2 fsbtn" id="pFs">Full screen</button>
+<label class="opt"><input type="checkbox" id="pMus"><span data-t="optMus">Music (M key)</span></label>
+<label class="opt"><input type="checkbox" id="pAuto"><span data-t="pAuto">Auto-beam</span></label>
+<button class="btn2 danger" id="pExit" data-t="pExit">Exit to main menu</button>
+<p class="small" data-t="pKeys">Esc or P — pause · F — full screen</p>
+</div></div>
 <div class="ov" id="clipv" hidden><div class="card"><h2 data-t="clipT">Your clip</h2><video id="cvid" playsinline loop muted controls></video><p class="small" id="cinfo"></p><button class="btn" id="cShare" data-t="cShare">Share</button><button class="btn2" id="cSave" data-t="cSave">Download</button><button class="btn2" id="cClose" data-t="cClose">Close</button></div></div>
 <script>
 (function(){var l=null;try{l=localStorage.getItem('ufo_lang')}catch(e){}if(!l)l=/^ru\b|^ru-/i.test(navigator.language||'')?'ru':'en';window.LANG=l==='ru'?0:1;
 document.documentElement.lang=l;if(l!=='ru')return;
 var R={shield:'Щит',hold:'Трюм',clip:'● Клип 20 с',clipT:'Твой клип',cShare:'Поделиться',cSave:'Скачать',cClose:'Закрыть',wm:'ОПЕРАЦИЯ «КОРОВА»<small>играй бесплатно — ссылка в профиле</small>',hint:'WASD — полёт · Пробел — луч · E — импульс · Q — гаджет · 1–6 — эмодзи · M — музыка',pulse:'ИМПУЛЬС',beam:'ЛУЧ',
-title:'Операция «Корова»',tag:'Ангар пилота. Собери тарелку и утащи с фермы всё, что мычит.',tShape:'Корпус',tColor:'Окраска',tPilot:'Пилот',tBeam:'Луч',tTrail:'След',tArr:'Появление',tDrop:'Падение',tSet:'★ Наборы',xinfo:'★ — премиум-предметы за Ксенонит. Он даётся за новую лигу (+10), каждый 5-й уровень пилота (+5), 7-й день подарков (+10), космическую корову (+5) и первую победу дня (+2). Покупка Ксенонита за деньги — скоро.',loading:'Загрузка…',goFr:'Позвать друга',go:'Одиночная игра',how:'Как играть',toHangar:'В меню',goS:'Против ботов, работает без интернета',goFrS:'Своя комната и ссылка-приглашение',logo1:'ОПЕРАЦИЯ',logo2:'«КОРОВА»',tagl:'Похищай. Кради. Доставляй.',moo:'МУУ?!',callsign:'Позывной',nSel:'Карта и режим',nHangarS:'Корпус, окраска, луч, пилот, эффекты',nGearS:'Гаджеты и улучшения',nMis:'Заказы и лига',nSet:'Настройки',nSetS:'Звук, управление, язык',nHowS:'Правила и очки',back:'Назад',selOk:'Готово',sLang:'Язык',sCtl:'Управление и звук',optRec:'Запись клипов (кнопка «Клип 20 с»)',mHangar:'Ангар',mGear:'Снаряжение',mMis:'Задания',gGad:'Гаджет — клавиша Q или кнопка рядом с ЛУЧОМ',gUp:'Улучшения — работают всегда',optAuto:'Автолуч: луч включается сам, когда зависаешь над животным',sMode:'Режим',sMap:'Карта',optMus:'Музыка (клавиша M)',
+title:'Операция «Корова»',tag:'Ангар пилота. Собери тарелку и утащи с фермы всё, что мычит.',tShape:'Корпус',tColor:'Окраска',tPilot:'Пилот',tBeam:'Луч',tTrail:'След',tArr:'Появление',tDrop:'Падение',tSet:'★ Наборы',xinfo:'★ — премиум-предметы за Ксенонит. Он даётся за новую лигу (+10), каждый 5-й уровень пилота (+5), 7-й день подарков (+10), космическую корову (+5) и первую победу дня (+2). Покупка Ксенонита за деньги — скоро.',loading:'Загрузка…',goFr:'Позвать друга',go:'Одиночная игра',how:'Как играть',toHangar:'В меню',pTitle:'Пауза',pRes:'Продолжить',pAuto:'Автолуч',pExit:'Выйти в главное меню',pKeys:'Esc или P — пауза · F — весь экран',olT:'Онлайн-игра',sSrv:'Сервер',olFind:'Найти игру',olFindS:'Быстрый подбор игроков на этот режим',olNew:'Комната для друзей',olJoin:'Войти',sScr:'Экран',goS:'Против ботов, работает без интернета',goFrS:'Своя комната и ссылка-приглашение',logo1:'ОПЕРАЦИЯ',logo2:'«КОРОВА»',tagl:'Похищай. Кради. Доставляй.',moo:'МУУ?!',callsign:'Позывной',nSel:'Карта и режим',nHangarS:'Корпус, окраска, луч, пилот, эффекты',nGearS:'Гаджеты и улучшения',nMis:'Заказы и лига',nSet:'Настройки',nSetS:'Звук, управление, язык',nHowS:'Правила и очки',back:'Назад',selOk:'Готово',sLang:'Язык',sCtl:'Управление и звук',optRec:'Запись клипов (кнопка «Клип 20 с»)',mHangar:'Ангар',mGear:'Снаряжение',mMis:'Задания',gGad:'Гаджет — клавиша Q или кнопка рядом с ЛУЧОМ',gUp:'Улучшения — работают всегда',optAuto:'Автолуч: луч включается сам, когда зависаешь над животным',sMode:'Режим',sMap:'Карта',optMus:'Музыка (клавиша M)',
 pts:'<span>Курица <b>5</b></span><span>Овца <b>10</b></span><span>Свинья <b>15</b></span><span>Корова <b>25</b></span><span>Фермер <b>40</b></span><span>Трактор <b>80</b></span>',
 rules:'<li>Держи луч над животным — оно взлетит и будет болтаться. Отпустишь — упадёт.</li><li>Полный трюм вези под корабль-матку в центре (на карте — «Б»). Разгрузка идёт по одному: чем дольше стоишь, тем выше множитель.</li><li><b>Импульс</b> (E, Shift или кнопка) оглушает тарелки рядом и вытряхивает груз из их трюма. Подбирай чужое!</li><li>Кто тебя обокрал — <b>обидчик</b>. Ударь его импульсом — бонус за месть.</li><li><b>Бонусы</b> — светящиеся кристаллы, которые корабль-матка сбрасывает над полями. Просто пролети сквозь кристалл: магнит, турбо или пузырь-щит. Их видно на карте ромбиками.</li><li>Очки за все раунды открывают корпуса, цвета, пилотов и лучи в ангаре.</li><li>Каждый день — три новых задания. Выполнил все — серия дней растёт.</li><li><b>Клип</b> (кнопка вверху или C) прячет интерфейс и замедляет яркие моменты — удобно записывать видео.</li><li>Говорят, иногда где-то в глуши бродит космическая корова…</li>'};
 document.querySelectorAll('[data-t]').forEach(function(e){var v=R[e.dataset.t];if(v!=null)e.innerHTML=v});
-document.title='Операция «Корова»';document.getElementById('nm').placeholder='впиши свой ник';document.getElementById('et').textContent='Раунд окончен';document.getElementById('again').textContent='Ещё раунд';document.getElementById('share').textContent='Бросить вызов другу';document.getElementById('bInv').textContent='+ Позвать друга';})();
+document.title='Операция «Корова»';document.getElementById('nm').placeholder='впиши свой ник';document.getElementById('olCode').placeholder='КОД КОМНАТЫ';document.getElementById('et').textContent='Раунд окончен';document.getElementById('again').textContent='Ещё раунд';document.getElementById('share').textContent='Бросить вызов другу';document.getElementById('bInv').textContent='+ Позвать друга';})();
 document.querySelectorAll('.lang button').forEach(function(b){b.classList.toggle('on',(b.dataset.l==='ru')===(window.LANG===0));b.onclick=function(){try{localStorage.setItem('ufo_lang',b.dataset.l)}catch(e){}location.reload()}});
 setTimeout(()=>{if(!window.__ok)document.getElementById('go').textContent=window.LANG?'Failed to load — refresh the page':'Не загрузилось — обнови страницу'},20000)</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
@@ -967,8 +1013,8 @@ function teamHud(){const e=$('tsc');let h;if(mode==='team'){const s=[0,0];for(co
   else h=tx(MDef().n)+' · '+tx((MAPS.find(m=>m.id===map)||MAPS[0]).n);if(e._h!==h){e._h=h;e.innerHTML=h}}
 let selMode=LS.get('ufo_mode','classic'),selMap=LS.get('ufo_map','random');if(!MODES.some(m=>m.id===selMode))selMode='classic';
 function drawSel(){const chip=(it,on,fn)=>{const b=document.createElement('button'),nb=document.createElement('b');nb.textContent=tx(it.n);b.append(nb);if(it.d){const sm=document.createElement('small');sm.textContent=tx(it.d);b.append(sm)}b.dataset.id=it.id;b.classList.toggle('on',on);b.onclick=fn;return b};
-  $('modes').replaceChildren(...MODES.map(m=>chip(m,m.id===selMode,()=>{selMode=m.id;LS.set('ufo_mode',m.id);drawSel();sfx.tick(3)})));
-  $('maps').replaceChildren(...[{id:'random',n:L('Случайная','Random'),d:L('Каждый раунд — новая карта','A different map every round')},...MAPS].map(m=>chip(m,m.id===selMap,()=>{selMap=m.id;LS.set('ufo_map',m.id);if(m.id!=='random')applyMap(m.id);drawSel();sfx.tick(5)})));
+  for(const id of['modes','modes2'])$(id).replaceChildren(...MODES.map(m=>chip(m,m.id===selMode,()=>{selMode=m.id;LS.set('ufo_mode',m.id);drawSel();sfx.tick(3)})));
+  for(const id of['maps','maps2'])$(id).replaceChildren(...[{id:'random',n:L('Случайная','Random'),d:L('Каждый раунд — новая карта','A different map every round')},...MAPS].map(m=>chip(m,m.id===selMap,()=>{selMap=m.id;LS.set('ufo_map',m.id);if(m.id!=='random')applyMap(m.id);drawSel();sfx.tick(5)})));
   const M=MODES.find(m=>m.id===selMode),P=MAPS.find(m=>m.id===selMap);$('mdesc').textContent=tx(M.d)+(P?'. '+tx(P.n)+': '+tx(P.d):'');
   const sub=tx(M.n)+' · '+(P?tx(P.n):_t('случайная карта','random map'));$('selSub').textContent=sub;if(NET.ok&&!roomCode&&!$('goOn').disabled)setPlay(_t('Играть онлайн','Play online'),sub);if(!NET.ok)setPlay(_t('Начать похищение','Start abducting'),sub,$('go'))}
 function setPlay(a,b,el=$('goOn')){const x=document.createElement('b'),y=document.createElement('small');x.textContent=a;y.textContent=b;el.replaceChildren(x,y)}
@@ -1159,7 +1205,7 @@ function start(){if(NET.on)netLeave();const nm=myName();ac();pickRound();resetWo
 function playUI(){loadDaily();chBeat=false;$('chl').hidden=!challenge;$('bClip').hidden=false;$('bCine').hidden=!REC.ok;$('emo').hidden=true;drawClipBtn();$('share').textContent=_t('Бросить вызов другу','Challenge a friend');$('shareTxt').hidden=true;$('again').disabled=false;$('again').textContent=_t('Ещё раунд','One more round');$('bInv').hidden=!NET.on;$('wait').hidden=true;
   $('menu').hidden=true;$('end').hidden=true;$('tl').hidden=false;$('timer').hidden=false;$('hint').hidden=false;setTimeout(()=>$('hint').hidden=true,9000);recOn();tutStart();{const M=MDef(),P=MAPS.find(m=>m.id===map)||MAPS[0];banner(`${tx(M.n)} · ${tx(P.n)}`,(mode==='team'&&me?_t(`Ты в команде «${tx(TEAMS[me.team|0].n)}». `,`You're on team ${tx(TEAMS[me.team|0].n)}. `):'')+tx(M.d))}$('tsc').hidden=false;sfx.ev();perf.n=0;perf.sum=0}
 function myName(){const nm=($('nm').value.trim()||_t('Пилот','Pilot')).slice(0,14);try{localStorage.setItem('ufo_name',nm)}catch(e){}return nm}
-function endRound(){if(clip)toggleClip();if(REC.on){saveClip(true);recOff()}$('bClip').hidden=true;$('bInv').hidden=true;if(NET.on&&NET.host){NET.ev.push(['end',ufos.map(u=>[u.pid,u.score,u.stats])]);NET.restart=12}if(NET.on){$('again').disabled=true;NET.restart=12}const pl1=[...ufos].sort((a,b)=>b.score-a.score)[0]===me;if(pl1)mprog('win');state='end';drawDaily('daily2');$('feed').replaceChildren();$('unl').hidden=true;humSet(false);me.ctl.x=me.ctl.z=0;me.ctl.beam=false;const all=[...ufos].sort((a,b)=>b.score-a.score);let place=all.indexOf(me)+1;const tsum=[0,0];for(const u of ufos)tsum[u.team|0]+=u.score;const tWin=tsum[0]===tsum[1]?-1:tsum[0]>tsum[1]?0:1;if(mode==='team')place=tWin<0?3:tWin===(me.team|0)?1:5;$('tsc').hidden=true;
+function endRound(){pauseClose();if(clip)toggleClip();if(REC.on){saveClip(true);recOff()}$('bClip').hidden=true;$('bInv').hidden=true;if(NET.on&&NET.host){NET.ev.push(['end',ufos.map(u=>[u.pid,u.score,u.stats])]);NET.restart=12}if(NET.on){$('again').disabled=true;NET.restart=12}const pl1=[...ufos].sort((a,b)=>b.score-a.score)[0]===me;if(pl1)mprog('win');state='end';drawDaily('daily2');$('feed').replaceChildren();$('unl').hidden=true;humSet(false);me.ctl.x=me.ctl.z=0;me.ctl.beam=false;const all=[...ufos].sort((a,b)=>b.score-a.score);let place=all.indexOf(me)+1;const tsum=[0,0];for(const u of ufos)tsum[u.team|0]+=u.score;const tWin=tsum[0]===tsum[1]?-1:tsum[0]>tsum[1]?0:1;if(mode==='team')place=tWin<0?3:tWin===(me.team|0)?1:5;$('tsc').hidden=true;
   $('et').textContent=mode==='team'?(tWin<0?_t('Ничья!','Draw!'):tWin===(me.team|0)?_t('Победа команды!','Your team wins!'):_t('Команда проиграла','Your team lost')):place===1?_t('Ты главный похититель!','You are the top abductor!'):_t(`${place}-е место`,`${place}${['st','nd','rd'][place-1]||'th'} place`);$('es').textContent=_t(`Коров: ${me.stats.cow} · фермеров: ${me.stats.farmer} · тракторов: ${me.stats.tractor} · украл: ${me.stats.stole} · у тебя украли: ${me.stats.lost}`,`Cows: ${me.stats.cow} · farmers: ${me.stats.farmer} · tractors: ${me.stats.tractor} · stolen: ${me.stats.stole} · lost: ${me.stats.lost}`);
   const th=[...ufos].sort((a,b)=>b.stats.stole-a.stats.stole)[0];if(challenge)$('es').textContent+=me.score>challenge?_t(` · Вызов побит: ${me.score} > ${challenge}!`,` · Challenge beaten: ${me.score} > ${challenge}!`):_t(` · Вызов не побит: нужно больше ${challenge}`,` · Challenge not beaten: need more than ${challenge}`);
   $('aw').textContent=th.stats.stole?_t(`Главный вор раунда: ${th===me?'ты':th.name} (${th.stats.stole})`,`Top thief of the round: ${th===me?'you':th.name} (${th.stats.stole})`):'';if(mode==='team')$('aw').textContent=`${tx(TEAMS[0].n)} ${tsum[0]} : ${tsum[1]} ${tx(TEAMS[1].n)}`;
@@ -1226,9 +1272,36 @@ function giftState(){const g=LS.get('ufo_gift',{last:'',streak:0}),today=dkey(ne
 function drawGift(){const st=giftState(),b=$('gift');b.hidden=!st.can;if(st.can)b.innerHTML=_t(`🎁 Подарок дня ${st.next}/7: ${coinHTML('+'+GIFT[st.next-1])} — забрать`,`🎁 Daily gift ${st.next}/7: ${coinHTML('+'+GIFT[st.next-1])} — claim`)}
 $('gift').onclick=()=>{const st=giftState();if(!st.can)return;ac();addCoins(GIFT[st.next-1]);if(st.next===7)addXen(10);LS.set('ufo_gift',{last:st.today,streak:st.next});sfx.deliver();vibe(40);$('netst').textContent=_t(`+${GIFT[st.next-1]} молока! Завтра — ещё больше. День 7: 500 молока.`,`+${GIFT[st.next-1]} milk! More tomorrow. Day 7: 500 milk.`);drawSkins()};
 $('optAuto').onchange=e=>setAuto(e.target.checked);
+// ---- полный экран ----
+const FSEL=document.documentElement,FSOK=!!(FSEL.requestFullscreen||FSEL.webkitRequestFullscreen);
+const isFs=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+function fsLabels(){for(const b of document.querySelectorAll('.fsbtn'))b.textContent=isFs()?_t('Выйти из полноэкранного режима','Exit full screen'):_t('⛶ На весь экран','⛶ Full screen')}
+function fsHint(){const t=_t('На iPhone браузер не даёт сайтам включать весь экран. Открой меню «Поделиться» → «На экран «Домой»» — игра запустится как приложение, на весь экран.','On iPhone the browser does not let websites go full screen. Tap Share → «Add to Home Screen» — the game will open like an app, full screen.');for(const id of['fsHint','pnote2'])if($(id)){$(id).hidden=false;$(id).textContent=t}$('netst').textContent=t}
+function toggleFS(){ac();if(!FSOK)return fsHint();try{if(isFs())(document.exitFullscreen||document.webkitExitFullscreen).call(document);else{const r=(FSEL.requestFullscreen||FSEL.webkitRequestFullscreen).call(FSEL,{navigationUI:'hide'});if(r&&r.catch)r.catch(()=>{})}}catch(e){}}
+document.addEventListener('fullscreenchange',fsLabels);document.addEventListener('webkitfullscreenchange',fsLabels);
+for(const b of document.querySelectorAll('.fsbtn,#mFs'))b.onclick=toggleFS;fsLabels();
+// ---- пауза: Esc / P / кнопка ⏸ ----
+let PAUSED=false;
+function pauseOpen(){if(!(state==='play'||state==='wait')||PAUSED)return;PAUSED=true;for(const k in keys)keys[k]=0;$('pause').hidden=false;$('pnote').textContent=NET.on?_t('Онлайн-игра не останавливается: соперники продолжают играть.','Online games keep running: your rivals are still playing.'):_t('Игра остановлена.','The game is paused.');$('pMus').checked=MUS.on;$('pAuto').checked=autoBeam;fsLabels();sfx.tick(3)}
+function pauseClose(){PAUSED=false;$('pause').hidden=true}
+$('bPause').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();pauseOpen()});
+$('pRes').onclick=pauseClose;$('pMus').onchange=e=>setMusic(e.target.checked);$('pAuto').onchange=e=>setAuto(e.target.checked);
+$('pExit').onclick=()=>{pauseClose();if(NET.on)netLeave();toMenu();$('netst').textContent=''};
+addEventListener('keydown',e=>{const typing=document.activeElement&&document.activeElement.tagName==='INPUT';if(typing)return;
+  if((e.code==='Escape'||e.code==='KeyP')&&!e.repeat&&(state==='play'||state==='wait')){e.preventDefault();PAUSED?pauseClose():pauseOpen()}
+  if(e.code==='KeyF'&&!e.repeat)toggleFS()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&!NET.on&&state==='play')pauseOpen()});
+// ---- онлайн-лобби ----
+function drawSrv(ping){const list=[{id:'auto',n:L('Авто','Auto'),d:ping?L(`Лучший сервер · пинг ${ping} мс`,`Best server · ping ${ping} ms`):L('Лучший сервер для тебя','The best server for you')},{id:'eu',n:L('Европа','Europe'),d:L('скоро','soon')},{id:'us',n:L('Америка','Americas'),d:L('скоро','soon')},{id:'as',n:L('Азия','Asia'),d:L('скоро','soon')}];
+  $('srvs').replaceChildren(...list.map(s=>{const b=document.createElement('button'),x=document.createElement('b'),y=document.createElement('small');x.textContent=tx(s.n);y.textContent=tx(s.d);b.append(x,y);b.classList.toggle('on',s.id==='auto');b.disabled=s.id!=='auto';return b}))}
+async function olStat(){drawSrv(0);const el=$('olstat');el.replaceChildren();if(!NET.ok)return;try{const t0=performance.now();await fetch('/healthz',{cache:'no-store'});const ping=Math.round(performance.now()-t0);drawSrv(ping);
+  const st=await (await fetch('/stats',{cache:'no-store'})).json();const a=document.createElement('span'),b=document.createElement('span');a.innerHTML=_t(`Онлайн: <b>${st.players|0}</b>`,`Online: <b>${st.players|0}</b>`);b.innerHTML=_t(`Комнат: <b>${st.rooms|0}</b>`,`Rooms: <b>${st.rooms|0}</b>`);el.append(a,b)}catch(e){}}
+$('olFind').onclick=()=>netJoin('quick');$('olNew').onclick=()=>netJoin('new');$('olSolo').onclick=()=>start();
+$('olJoin').onclick=()=>{const c=$('olCode').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length<4){$('netst').textContent=_t('Введи код комнаты от друга (4–8 символов)','Enter your friend\'s room code (4–8 characters)');return}netJoin('code',c)};
+$('olCode').addEventListener('keydown',e=>{if(e.key==='Enter')$('olJoin').onclick()});
 // ---- экраны главного меню ----
 let mview='vMain';
-function showView(v){mview=v;for(const s of document.querySelectorAll('#menu .view'))s.hidden=s.id!==v;$('menu').classList.toggle('see',v==='vHangar'||v==='vGear');if(v==='vMis')drawDaily('daily');const el=$(v);if(el)el.scrollTop=0}
+function showView(v){mview=v;for(const s of document.querySelectorAll('#menu .view'))s.hidden=s.id!==v;$('menu').classList.toggle('see',v==='vHangar'||v==='vGear');$('menu').classList.toggle('sub',v!=='vMain');if(v==='vMis')drawDaily('daily');const el=$(v);if(el)el.scrollTop=0}
 function menuSubs(){if(daily){const n=daily.m.filter(m=>m.done).length,el=$('misSub');el.textContent=daily.all?_t('Все заказы выполнены ✓','All contracts done ✓'):_t(`Выполнено ${n} из ${daily.m.length} · +${MREW} молока за каждый`,`${n} of ${daily.m.length} done · +${MREW} milk each`);el.classList.toggle('hot',!daily.all)}}
 for(const b of document.querySelectorAll('.mnav button[data-v]'))b.onclick=()=>{ac();sfx.tick(4);showView(b.dataset.v)};
 for(const b of document.querySelectorAll('#menu .back,#menu [data-go]'))b.onclick=()=>{sfx.tick(3);showView('vMain')};
@@ -1310,17 +1383,17 @@ function doPulse(){if(!me||(TUT.on&&TUT.step<2))return;if(NET.on&&!NET.host){if(
 function netSend(o){if(NET.ws&&NET.ws.readyState===1)NET.ws.send(JSON.stringify(o))}
 function netJoin(mode,code){ac();const nm=myName();NET.wantMode=mode;$('netst').textContent=_t('Подключаемся…','Connecting…');
   let ws;try{ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws')}catch(e){$('netst').textContent=_t('Сервер недоступен','Server unavailable');return}
-  NET.ws=ws;ws.onopen=()=>netSend({t:'join',mode,code,gm:selMode,name:nm,cos:{...cos}});
+  NET.ws=ws;ws.onopen=()=>netSend({t:'join',mode,code,gm:selMode,mp:selMap,name:nm,cos:{...cos}});
   ws.onmessage=m=>{let d;try{d=JSON.parse(m.data)}catch(e){return}netMsg(d)};
   ws.onclose=()=>{if(NET.ws!==ws)return;const was=NET.on;NET.ws=null;NET.on=false;NET.host=false;if(was){toMenu();$('netst').textContent=_t('Связь с сервером потеряна. Попробуй ещё раз.','Lost connection to the server. Try again.')}else $('netst').textContent=_t('Сервер недоступен. Можно сыграть одному.','Server unavailable. You can play solo.')}}
 function netLeave(){const ws=NET.ws;NET.ws=null;NET.on=false;NET.host=false;NET.code=null;if(ws){try{netSend({t:'leave'});ws.close()}catch(e){}}$('bInv').hidden=true;$('wait').hidden=true;history.replaceState(null,'',location.pathname+location.hash)}
-function toMenu(){if(clip)toggleClip();recOff();state='menu';mode='classic';resetWorld(true);me=null;humSet(false);for(const id of['end','tl','timer','tsc','hint','bClip','bCine','bInv','wait','rcam'])$(id).hidden=true;$('menu').hidden=false;showView('vMain');drawDaily('daily');drawSkins();drawSel();if(selMap!=='random')applyMap(selMap)}
+function toMenu(){pauseClose();if(clip)toggleClip();recOff();state='menu';mode='classic';resetWorld(true);me=null;humSet(false);for(const id of['end','tl','timer','tsc','hint','bClip','bCine','bInv','wait','rcam'])$(id).hidden=true;$('menu').hidden=false;showView('vMain');drawDaily('daily');drawSkins();drawSel();if(selMap!=='random')applyMap(selMap)}
 function netMsg(d){
   if(d.t==='welcome'){NET.pid=d.pid;NET.code=d.code;NET.on=true;NET.host=false;NET.rv=0;NET.placed=false;NET.roKey='';NET.pseq=0;NET.tseq=0;history.replaceState(null,'','?room='+d.code+location.hash);
     if(clip)toggleClip();resetWorld(true);me=null;state='wait';$('menu').hidden=true;$('end').hidden=true;$('wait').hidden=false;$('wait').textContent=_t('Подключаемся к комнате…','Joining the room…');$('bInv').hidden=false;
     if(NET.wantMode==='new')copyInvite(true);return}
   if(d.t==='full'){$('netst').textContent=_t('Комната заполнена (8 из 8). Попробуй «Играть онлайн».','Room is full (8 of 8). Try «Play online».');netLeave();return}
-  if(d.t==='peers'){NET.peers=d.list;NET.gm=d.gm||'classic';$('bInv').textContent=_t(`+ Друг · ${d.code} · ${d.list.length}/8`,`+ Friend · ${d.code} · ${d.list.length}/8`);
+  if(d.t==='peers'){NET.peers=d.list;NET.gm=d.gm||'classic';NET.mp=d.mp||'random';$('bInv').textContent=_t(`+ Друг · ${d.code} · ${d.list.length}/8`,`+ Friend · ${d.code} · ${d.list.length}/8`);
     if(d.host===NET.pid&&!NET.host)becomeHost();else if(d.host!==NET.pid&&NET.host){NET.host=false;NET.ev=[];entMap.clear();for(const e of ents)entMap.set(e.id,e);crMap.clear();for(const c of crates)crMap.set(c.id,c)}
     if(NET.host)syncHumans();return}
   if(d.t==='in'){if(NET.host)onInput(d);return}
@@ -1339,7 +1412,7 @@ function syncHumans(){let ch=false;const ids=new Set(NET.peers.map(p=>p.pid));
   while(bots.length&&hum+bots.length>Math.max(TGT,hum)){const b=bots.sort((a,b)=>a.score-b.score).shift();killMesh(b);b.el.remove();ufos=ufos.filter(x=>x!==b);ch=true}
   bots=ufos.filter(u=>u.bot);let n=0;while(hum+bots.length<TGT){const used=new Set(ufos.map(u=>u.pid));let k=1;while(used.has('b'+k))k++;const b=makeUfo(BOTN[(k-1)%BOTN.length],BOTC[(k-1)%BOTC.length],true,k,randCos(),'b'+k);bots.push(b);ufos.push(b);ch=true;if(++n>8)break}
   if(ch){NET.rv++;assignTeams()}}
-function netNewRound(){mode=NET.gm||'classic';applyMap(pick(MAPS).id);resetWorld();me=null;NET.peers.forEach((p,i)=>ufos.push(mkHuman(p,i)));syncHumans();roundInit();NET.rv++;state=me?'play':'wait';NET.ev.push(['start']);for(const u of ufos){GX.ar(u.pid);NET.ev.push(['ar',u.pid])}if(me)playUI()}
+function netNewRound(){mode=NET.gm||'classic';applyMap(MAPS.some(m=>m.id===NET.mp)?NET.mp:pick(MAPS).id);resetWorld();me=null;NET.peers.forEach((p,i)=>ufos.push(mkHuman(p,i)));syncHumans();roundInit();NET.rv++;state=me?'play':'wait';NET.ev.push(['start']);for(const u of ufos){GX.ar(u.pid);NET.ev.push(['ar',u.pid])}if(me)playUI()}
 function becomeHost(){NET.host=true;NET.ev=[];NET.sendT=0;eid=Math.max(eid,...ents.map(e=>e.id),...crates.map(c=>c.id))+1000;
   if(state==='wait'&&!ufos.length){netNewRound();return}
   for(const u of ufos){u.remote=!u.bot&&u.pid!==NET.pid;u.goal=null;u.th=0;u.nx=u.x;u.nz=u.z;u.pseq=undefined;u.gseq=undefined}for(const m of mines){m.o=byPid(m.p);m.life=15}
@@ -1413,12 +1486,12 @@ function clientUpdate(dt){clock+=dt;if(state==='play')roundT-=dt;
   for(const t of texts){if(t.u){t.x=t.u.x;t.z=t.u.z}t.y+=2.5*dt;t.life-=dt;if(t.life<=0)t.el.remove()}texts=texts.filter(t=>t.life>0);
   humSet(!!(me&&me.alive&&me.beam&&state==='play'))}
 document.addEventListener('visibilitychange',()=>{if(NET.on)netSend({t:'vis',hidden:document.hidden})});
-$('goOn').onclick=()=>netJoin(roomCode?'code':'quick',roomCode);$('goFr').onclick=()=>netJoin('new');
+$('goOn').onclick=()=>{if(roomCode)netJoin('code',roomCode);else{ac();sfx.tick(4);showView('vPlay');olStat()}};$('goFr').onclick=()=>netJoin('new');
 function netInit(){if(NET.ok){$('goOn').disabled=false;$('goFr').disabled=false;if(roomCode)setPlay(_t(`Войти в комнату ${roomCode}`,`Join room ${roomCode}`),_t('тебя позвал друг','a friend invited you'));else drawSel();if(roomCode){$('inv').hidden=false;$('inv').textContent=_t(`Друг зовёт тебя в комнату ${roomCode}. Жми «Войти» — полетите вместе.`,`A friend invited you to room ${roomCode}. Press «Join» to fly together.`)}}
   else{$('goOn').hidden=true;$('goFr').hidden=true;$('go').className='btn play';$('go').replaceChildren();$('goOn').after($('go'));drawSel()}}
 if(location.hash==='#dbg')window.__g={me:()=>me,ufos:()=>ufos,mines:()=>mines,rt:v=>roundT=v,net:()=>NET,st:()=>state,mode:()=>mode,map:()=>map,kb:()=>kb,strikes:()=>strikes,MUS:()=>MUS,ev:(k,...a)=>gx(k,...a),cr:(a,b)=>crash(a,b),clips:()=>CLIPS.length};window.__ok=1;$('go').disabled=false;netInit();applyMap(selMap==='random'?'farm':selMap);drawSel();{const o=$('optMus');o.checked=MUS.on;o.onchange=()=>setMusic(o.checked)}
 let last=performance.now();
-R.setAnimationLoop(now=>{const raw=Math.min(.25,(now-last)/1000),dt=Math.min(.033,raw);last=now;const ts=slowT>0?.3:1;slowT-=dt;if(NET.on){if(NET.host){let r=raw;while(r>1e-4){const s=Math.min(.033,r);update(s);r-=s}}else update(raw)}else update(dt*ts);render(dt);recFrame();hud(dt);adapt(dt)});
+R.setAnimationLoop(now=>{const raw=Math.min(.25,(now-last)/1000),dt=Math.min(.033,raw);last=now;const ts=slowT>0?.3:1;slowT-=dt;if(NET.on){if(NET.host){let r=raw;while(r>1e-4){const s=Math.min(.033,r);update(s);r-=s}}else update(raw)}else if(!PAUSED)update(dt*ts);render(dt);recFrame();hud(dt);adapt(dt)});
 }
 </script>
 </body></html>
