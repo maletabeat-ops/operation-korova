@@ -409,6 +409,134 @@ body.tch #tut{top:auto;bottom:190px;font-size:15px;padding:6px 10px;width:min(42
   .mnav small{font-size:10.5px}
   #menu .play{min-height:66px}
 }
+
+/* ===== Главное меню v4: верхняя панель, крупные плитки, магазин-витрина ===== */
+.mhead,.mtop,.fsb{display:none}
+#tbar{position:absolute;left:0;right:0;top:0;z-index:6;display:flex;align-items:center;gap:10px;padding:12px 18px 20px;background:linear-gradient(180deg,rgba(3,5,18,.82),rgba(3,5,18,0));pointer-events:none}
+#tbar>*{pointer-events:auto}
+.pcard{display:flex;align-items:center;gap:10px;padding:4px 16px 4px 4px;border-radius:40px;background:rgba(10,14,40,.82);border:1px solid rgba(120,140,220,.35);min-width:0}
+.av{--p:0%;flex:none;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#5cff8a var(--p),#1c2450 0)}
+.av b{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#4a5ad0,#141a4a);font:400 19px 'Russo One',sans-serif;color:#fff}
+.pn{min-width:0}
+.pn input{display:block;width:150px;max-width:100%;margin:0;padding:0;min-height:0;border:0;background:transparent;text-align:left;font:400 17px 'Russo One',sans-serif;color:#fff;outline:none;border-bottom:1px dashed rgba(255,255,255,.25)}
+.pn input::placeholder{color:#8f98c4}.pn input:focus{border-bottom-color:#5cff8a}
+.pn .lgm{display:none}.pn small{display:block;margin-top:2px;font:600 12px Rubik,sans-serif;color:#ffd23f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lgb{--lc:#cd7f32;display:flex;align-items:center;gap:8px;min-height:0;margin:0;padding:5px 16px 5px 8px;border-radius:40px;background:rgba(10,14,40,.82);border:1px solid var(--lc);color:#fff;cursor:pointer;text-align:left}
+.lgb .shd{width:34px;height:34px;flex:none;fill:var(--lc);stroke:rgba(0,0,0,.45);stroke-width:1.2;filter:drop-shadow(0 0 7px var(--lc))}.lgb .shd .ck{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.lgb b{display:block;font:400 15px 'Russo One',sans-serif;color:var(--lc);white-space:nowrap}.lgb small{display:block;font:600 11px Rubik,sans-serif;color:#aab3d8;white-space:nowrap}
+.tsp{flex:1}
+.cur{display:flex;align-items:center;min-height:0;height:42px;margin:0;padding:0 4px 0 14px;border-radius:22px;background:rgba(5,8,26,.88);border:1px solid rgba(255,255,255,.2);color:#fff;font:400 19px 'Russo One',sans-serif;cursor:pointer;white-space:nowrap}
+.cur .coin{font-size:22px}.cur .xen{font-size:19px;margin-left:0}
+.cur em{font-style:normal;width:32px;height:32px;margin-left:10px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#9bffbb,#2fc764);color:#05210f;font:700 20px/1 Rubik,sans-serif}
+.cur.xenc b{color:#e2c8ff}.cur.xenc em{background:linear-gradient(180deg,#d6b3ff,#8a4dff);color:#fff}
+.cur:hover{border-color:#5cff8a}
+.tic{width:44px;height:44px;min-height:0;margin:0;padding:0;border-radius:13px;display:grid;place-items:center;background:rgba(5,8,26,.88);border:1px solid rgba(255,255,255,.2);cursor:pointer}
+.tic svg{width:23px;height:23px;fill:none;stroke:#e6ebff;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}.tic:hover{border-color:#5cff8a}
+#menu>.mst{position:absolute;top:84px;left:50%;translate:-50% 0;z-index:7;width:max-content;max-width:min(560px,92vw);margin:0;padding:10px 16px;border-radius:12px;background:rgba(8,12,34,.94);border:1px solid #ffd23f;color:#ffe9a0;font:600 14px Rubik,sans-serif;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.5);cursor:pointer;animation:mview .2s ease-out}
+#menu>.mst:empty{display:none}
+.side{padding-top:76px}
+#menu.home .side{display:none}
+#menu.home .stage{--side:0px}
+#menu.home .vig{background:radial-gradient(120% 90% at 50% 45%,transparent 50%,rgba(2,4,14,.6) 100%),linear-gradient(180deg,transparent 60%,rgba(3,5,16,.75) 100%)}
+.view.hub{position:absolute;inset:0;z-index:2;display:grid;grid-template-columns:minmax(230px,290px) 1fr minmax(330px,410px);grid-template-rows:1fr auto;gap:14px;padding:88px 22px 20px;overflow:visible;pointer-events:none}
+.view.hub[hidden]{display:none}
+.hub>*{pointer-events:auto}
+.hlogo{grid-column:3;grid-row:1;align-self:start;justify-self:end;text-align:right;transform:rotate(-3deg);transform-origin:right center}
+.hleft{grid-column:1;grid-row:1/3;align-self:end;display:flex;flex-direction:column;gap:12px}
+.hright{grid-column:3;grid-row:2;align-self:end;display:flex;flex-direction:column}
+.hright #gift{margin:0 0 10px}
+.tile{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:72px;margin:0;padding:12px 16px;border:0;border-radius:18px;cursor:pointer;text-align:left;color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.35);transition:transform .15s,filter .15s}
+.tile:hover{transform:translateY(-2px);filter:brightness(1.08)}.tile:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.35)}
+.tile .ic{flex:none;width:36px;height:36px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tile span{min-width:0}
+.tile b{display:block;font:400 19px 'Russo One',sans-serif;text-transform:uppercase;letter-spacing:.03em}
+.tile small{display:block;margin-top:2px;font:600 12px Rubik,sans-serif;opacity:.88;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile small.hot{color:inherit}
+.tshop{min-height:118px;overflow:hidden;background:linear-gradient(160deg,#ffe36a,#ffa51f 50%,#ff6a00);color:#3a1400;animation:shopg 2.4s ease-in-out infinite}
+.tshop .ic{width:50px;height:50px;stroke-width:2.2}.tshop b{font-size:28px}
+.tshop::after{content:'';position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:mshine 3.4s ease-in-out infinite}
+@keyframes shopg{0%,100%{box-shadow:0 6px 0 #8a3a00,0 0 0 rgba(255,170,40,0),inset 0 2px 0 rgba(255,255,255,.5)}50%{box-shadow:0 6px 0 #8a3a00,0 0 30px rgba(255,170,40,.55),inset 0 2px 0 rgba(255,255,255,.5)}}
+.tmis{background:linear-gradient(160deg,#b48cff,#6b3cf0);box-shadow:0 6px 0 #34168a,inset 0 2px 0 rgba(255,255,255,.35)}
+.thow{min-height:58px;background:linear-gradient(160deg,#4fd8ff,#2a72e8);box-shadow:0 6px 0 #133a8a,inset 0 2px 0 rgba(255,255,255,.35)}.thow .ic{width:28px;height:28px}.thow b{font-size:15px}
+.bdg{position:absolute;right:10px;top:10px;min-width:26px;height:26px;padding:0 8px;border-radius:13px;background:#ff3b5c;color:#fff;font:700 14px/26px Rubik,sans-serif;font-style:normal;text-align:center;box-shadow:0 0 0 3px rgba(0,0,0,.25);animation:bdgp 1.4s ease-in-out infinite}
+.bdg[hidden]{display:none}@keyframes bdgp{50%{transform:scale(1.15)}}
+.msel{display:flex;align-items:center;gap:12px;width:100%;min-height:0;margin:0;padding:8px 10px 8px 8px;border-radius:16px;background:rgba(8,12,34,.88);border:1px solid rgba(120,140,220,.4);color:#fff;cursor:pointer;text-align:left}
+.msel:hover{border-color:#5cff8a}
+.msel .pm{flex:none;width:92px;aspect-ratio:16/9;border-radius:10px;background:#0b1030 var(--pm) center/cover no-repeat}
+.msel span{flex:1;min-width:0}.msel small{display:block;font:600 11px Rubik,sans-serif;color:#9aa3c8;text-transform:uppercase;letter-spacing:.06em}
+.msel b{display:block;margin-top:2px;font:400 15px 'Russo One',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msel em{flex:none;font-style:normal;padding:7px 11px;border-radius:10px;background:#2a3570;font:600 12px Rubik,sans-serif}
+.hright #goOn,.hright #go.play{min-height:84px;margin-top:10px}
+.hright #goOn b,.hright #go.play b{font-size:clamp(24px,2.2vw,32px)}
+.hrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.hb{display:flex;align-items:center;gap:9px;min-height:56px;margin:0;padding:8px 12px;border-radius:14px;border:1px solid rgba(120,140,220,.4);background:rgba(14,20,54,.9);color:#fff;cursor:pointer;text-align:left}
+.hb[hidden]{display:none}.hb:disabled{opacity:.5;cursor:wait}.hb:hover{border-color:#5cff8a}
+.hb .ic{flex:none;width:26px;height:26px;stroke:#5cff8a;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.hb span{min-width:0}.hb b{display:block;font:400 14px 'Russo One',sans-serif;text-transform:uppercase}.hb small{display:block;font:500 11px Rubik,sans-serif;color:#9aa3c8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* магазин */
+#menu.shopv .side{width:min(58vw,800px);--side:min(58vw,800px)}
+#menu.shopv .side::before{background:linear-gradient(90deg,rgba(12,5,30,0),rgba(12,5,30,.86) 70px,rgba(10,5,26,.95))}
+#vShop .vh h2.shopT{color:#ffc93a;font-size:26px;text-shadow:0 0 18px rgba(255,170,40,.55)}
+.swal{display:flex;gap:8px;margin-left:auto}.swal span{display:flex;align-items:center;padding:6px 12px;border-radius:18px;background:rgba(0,0,0,.35);font:400 16px 'Russo One',sans-serif;color:#fff}.swal .xen{margin-left:0}
+#vShop .tabs{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;background:rgba(0,0,0,.3)}
+#vShop .tabs button{min-height:40px;font-size:13px}
+#vShop .tabs button.on{background:linear-gradient(180deg,#ffd24a,#ff9a1f);color:#3a1400}
+#vShop .items{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+#vShop .it{--rc:#6b74a8;min-height:132px;justify-content:flex-end;gap:4px;padding:10px 6px 10px;border-radius:16px;border:2px solid color-mix(in srgb,var(--rc) 55%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--rc) 30%,#0e1430),#0c1130 70%);font:400 13px 'Russo One',sans-serif;line-height:1.15;text-align:center;transition:transform .15s}
+#vShop .it:hover{transform:translateY(-3px)}
+#vShop .it::before{content:attr(data-e);font-size:40px;line-height:1;margin:2px 0 auto;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
+#vShop .it.r0{--rc:#7c86b8}#vShop .it.r1{--rc:#3aa0ff}#vShop .it.r2{--rc:#b36bff}#vShop .it.r3{--rc:#ffb020}#vShop .it.r4{--rc:#ff4fd8}
+#vShop .it small i.coin{width:.68em;height:1em;border:0;border-radius:.2em .2em .26em .26em;box-shadow:0 0 6px #ffffff88}#vShop .it small i.xen{width:.8em;height:.8em;border:0;border-radius:2px;box-shadow:0 0 8px #b07cff}
+#vShop .it>i{order:-1;width:46px;height:46px;margin:2px 0 auto;border:3px solid rgba(255,255,255,.25)}
+#vShop .it small.pr{margin-top:4px;padding:3px 10px;border-radius:12px;background:rgba(0,0,0,.45);font:400 13px 'Russo One',sans-serif;color:#fff}#vShop .it small.pr.xp{color:#e2c8ff}
+#vShop .it.on{border-color:#5cff8a;box-shadow:0 0 0 1px #5cff8a,0 0 22px rgba(92,255,138,.35)}
+#vShop .it.on::after{content:'✓';position:absolute;right:7px;top:7px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#5cff8a;color:#06210f;font:700 14px Rubik,sans-serif}
+#vShop .it.lk{opacity:1}#vShop .it.lk::before{opacity:.75}
+#vShop .it.set{min-height:0;justify-content:flex-start;align-items:flex-start;text-align:left;padding:12px 14px;font-size:15px}#vShop .it.set::before{display:none}
+#vShop .it.set small{font:500 12px Rubik,sans-serif;color:#d8c8ff}
+#vShop #gadW[hidden],#vShop #upW[hidden],#vShop .items[hidden]{display:none}
+#vShop .gd{border-radius:14px;background:rgba(14,20,54,.9);padding:12px 14px}#vShop .gd b{padding:6px 12px;border-radius:12px;background:rgba(0,0,0,.4);font:400 13px 'Russo One',sans-serif}
+#vShop .sh{margin:6px 0 10px;font:600 13px Rubik,sans-serif;color:#d8c8ff}
+@media (max-height:620px) and (min-aspect-ratio:1/1){
+  #tbar{padding:8px 12px 14px;gap:8px}.av{width:40px;height:40px}.av b{width:33px;height:33px;font-size:15px}.pn input{font-size:14px;width:120px}.pn small{font-size:10.5px}
+  .lgb{padding:3px 12px 3px 6px}.lgb .shd{width:26px;height:26px}.lgb b{font-size:13px}.lgb small{font-size:10px}
+  .cur{height:36px;font-size:16px;padding-left:10px}.cur em{width:26px;height:26px;font-size:17px;margin-left:7px}.tic{width:38px;height:38px}
+  #menu>.mst{top:62px;font-size:12.5px}
+  .view.hub{padding:64px 14px 10px;gap:8px;grid-template-columns:minmax(190px,230px) 1fr minmax(270px,330px)}
+  .hlogo .l1{font-size:11px}.hlogo .l2{font-size:30px}
+  .hleft{gap:8px}.tile{min-height:52px;padding:8px 12px;border-radius:14px}.tile .ic{width:28px;height:28px}.tile b{font-size:15px}.tile small{font-size:10.5px}
+  .tshop{min-height:76px}.tshop .ic{width:36px;height:36px}.tshop b{font-size:21px}.thow{min-height:44px}.thow small{display:none}
+  .msel{padding:5px 8px 5px 5px}.msel .pm{width:64px}.msel b{font-size:13px}.msel small{font-size:9.5px}.msel em{padding:5px 8px;font-size:11px}
+  .hright #goOn,.hright #go.play{min-height:58px;margin-top:6px}.hright #goOn b,.hright #go.play b{font-size:21px}.hright #goOn small{font-size:11px}
+  .hrow{margin-top:6px;gap:6px}.hb{min-height:42px;padding:5px 10px}.hb small{display:none}.hb b{font-size:12.5px}.hb .ic{width:22px;height:22px}
+  .hright #gift{min-height:34px;font-size:12.5px;margin-bottom:6px}
+  .side{padding-top:58px}
+  #vShop .items{grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}#vShop .it{min-height:104px}#vShop .it::before{font-size:30px}#vShop .it i{width:36px;height:36px}
+  #vShop .tabs button{min-height:32px;font-size:11.5px}#vShop .vh h2.shopT{font-size:20px}}
+@media (max-aspect-ratio:1/1){
+  #tbar{padding:8px 10px 14px;gap:6px}
+  .pcard{flex:1;padding-right:10px}.av{width:42px;height:42px}.av b{width:35px;height:35px;font-size:16px}.pn input{font-size:14px;width:100%}.pn small{font-size:10.5px}
+  .lgb{display:none}.pn #tRank{display:none}.pn .lgm{display:block;font-family:'Russo One',sans-serif;font-weight:400}
+  .tsp{display:none}.cur{height:36px;font-size:15px;padding-left:9px}.cur em{width:22px;height:22px;font-size:15px;margin-left:6px}.cur .coin{font-size:18px}.cur .xen{font-size:15px}
+  #mFs{display:none}.tic{width:36px;height:36px;border-radius:11px}.tic svg{width:20px;height:20px}
+  #menu>.mst{top:64px;font-size:13px}
+  #menu.home .stage{position:absolute;inset:0;height:auto}
+  .view.hub{grid-template-columns:1fr;grid-template-rows:1fr auto auto;padding:64px 12px 12px;gap:10px}
+  .hlogo{grid-column:1;grid-row:1;align-self:end;justify-self:center;text-align:center;transform:rotate(-2deg);transform-origin:center}
+  .hlogo .l1{font-size:12px}.hlogo .l2{font-size:clamp(30px,10vw,44px)}
+  .hleft{grid-column:1;grid-row:2;display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:8px}
+  .tile{flex-direction:column;justify-content:center;align-items:center;gap:4px;min-height:86px;padding:8px 6px;text-align:center;border-radius:16px}
+  .tile .ic{width:28px;height:28px}.tile b{font-size:13px}.tile small{display:none}
+  .tshop{min-height:86px}.tshop .ic{width:34px;height:34px}.tshop b{font-size:17px}.thow{min-height:86px}.thow b{font-size:11.5px}
+  .bdg{right:6px;top:6px;min-width:22px;height:22px;font-size:12px;line-height:22px;padding:0 6px}
+  .hright{grid-column:1;grid-row:3}
+  .msel .pm{width:72px}
+  .hright #goOn,.hright #go.play{min-height:70px}
+  #menu.shopv .side{width:100%;height:55dvh}
+  #vShop .tabs{display:flex;overflow-x:auto;scrollbar-width:none}#vShop .tabs button{flex:none;padding:0 12px}
+  #vShop .items{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#vShop .it{min-height:112px}#vShop .it::before{font-size:32px}
+  .swal span{font-size:13px;padding:4px 9px}#vShop .vh h2.shopT{font-size:20px}
+  .side{padding-top:60px}#menu.see .side{padding-top:0}}
 </style></head><body>
 <div id="flash"></div><div id="hud"><div id="labels"></div>
 <div id="tl" hidden><div id="score">0</div><div id="lvl"></div>
@@ -428,9 +556,20 @@ body.tch #tut{top:auto;bottom:190px;font-size:15px;padding:6px 10px;width:min(42
 <symbol id="i-set" viewBox="0 0 24 24"><path d="M4 6h9M18 6h2M4 12h3M12 12h8M4 18h11M20 18h0"/><circle cx="15.5" cy="6" r="2.2"/><circle cx="9.5" cy="12" r="2.2"/><circle cx="17.5" cy="18" r="2.2"/></symbol>
 <symbol id="i-how" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.4 9.3a2.7 2.7 0 0 1 5.2.9c0 1.9-2.6 2.2-2.6 4.1"/><path d="M12 17.4v.2"/></symbol>
 <symbol id="i-solo" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol><symbol id="i-fr" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 13.5a6.5 6.5 0 0 1 3.5 6.5"/></symbol>
+<symbol id="i-shop" viewBox="0 0 24 24"><path d="M4 8h16l-1.3 11.2a2 2 0 0 1-2 1.8H7.3a2 2 0 0 1-2-1.8z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></symbol>
 <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
 </defs></svg>
-<button id="mFs" class="fsb" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+<div id="tbar">
+<div class="pcard"><div class="av" id="tAv"><b id="tLv">1</b></div><div class="pn"><input id="nm" maxlength="14" placeholder="Pilot call sign" autocomplete="off" aria-label="Call sign"><small id="tRank"></small><small class="lgm" id="tLgM"></small></div></div>
+<button class="lgb" id="tLg"><svg class="shd" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z"/><path class="ck" d="M8.5 12l2.5 2.5 4.5-5"/></svg><span><b id="tLgN"></b><small id="tLgR"></small></span></button>
+<div class="tsp"></div>
+<button class="cur milk" id="tMilk"><i class="coin"></i><b id="tCoins">0</b><em>+</em></button>
+<button class="cur xenc" id="tXen"><i class="xen"></i><b id="tXenV">0</b><em>+</em></button>
+<button class="tic" id="tSet" aria-label="Settings"><svg><use href="#i-set"/></svg></button>
+<button id="mFs" class="tic" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+</div>
+<p class="small mst" id="netst"></p>
+
 <div class="stage" aria-hidden="true"><div class="art">
 <img class="abg" src="assets/menu-bg.webp" srcset="assets/menu-bg-s.webp 1200w, assets/menu-bg.webp 2000w" sizes="(max-aspect-ratio:1/1) 90vh, 100vw" alt="" decoding="async">
 <i class="fx rays"></i><i class="fx beamfx"></i><i class="fx dust"></i><i class="fx side1"></i><i class="fx side2"></i><i class="fx moonfx"></i>
@@ -440,28 +579,23 @@ body.tch #tut{top:auto;bottom:190px;font-size:15px;padding:6px 10px;width:min(42
 <i class="fx emit"></i><i class="fx flash"></i>
 <div class="tw"><i style="left:86.7%;top:19.1%;animation-delay:-3.7s;animation-duration:3.2s"></i><i style="left:59.8%;top:19.3%;animation-delay:-1.1s;animation-duration:2.3s"></i><i style="left:72.2%;top:25.7%;animation-delay:-2.8s;animation-duration:4.5s"></i><i style="left:84.1%;top:18.4%;animation-delay:-0.9s;animation-duration:2.2s"></i><i style="left:59.1%;top:30.3%;animation-delay:-0.0s;animation-duration:4.1s"></i><i style="left:60.6%;top:14.1%;animation-delay:-0.6s;animation-duration:3.3s"></i><i style="left:80.7%;top:15.7%;animation-delay:-0.5s;animation-duration:4.1s"></i><i style="left:96.7%;top:30.2%;animation-delay:-3.0s;animation-duration:3.1s"></i><i style="left:92.9%;top:42.9%;animation-delay:-2.7s;animation-duration:3.4s"></i><i style="left:70.7%;top:18.9%;animation-delay:-1.9s;animation-duration:3.0s"></i><i style="left:61.0%;top:44.3%;animation-delay:-1.8s;animation-duration:2.3s"></i><i style="left:80.2%;top:6.4%;animation-delay:-2.3s;animation-duration:3.3s"></i><i style="left:96.6%;top:28.4%;animation-delay:-0.3s;animation-duration:2.5s"></i><i style="left:69.7%;top:29.3%;animation-delay:-3.8s;animation-duration:3.5s"></i><i style="left:74.3%;top:7.0%;animation-delay:-2.0s;animation-duration:4.4s"></i><i style="left:74.6%;top:15.4%;animation-delay:-0.6s;animation-duration:3.9s"></i></div><i class="shoot"></i>
 </div><div class="vig"></div></div>
-<div class="side">
-<div class="mhead"><div class="logo"><span class="l1" data-t="logo1">OPERATION</span><span class="l2" data-t="logo2">MOO</span><span class="tg" data-t="tagl">Abduct. Steal. Deliver.</span></div></div>
-<div class="mtop"><div id="prof"></div></div><p class="small mst" id="netst"></p>
-<section class="view" id="vMain">
+<section class="view hub" id="vMain">
+<div class="hlogo logo"><span class="l1" data-t="logo1">OPERATION</span><span class="l2" data-t="logo2">MOO</span></div>
+<div class="hleft">
+<button class="tile tshop" data-v="vShop"><svg class="ic"><use href="#i-shop"/></svg><span><b data-t="hShop">Shop</b><small data-t="hShopS">Saucers, beams, gadgets</small></span><em class="bdg" id="shopBdg" hidden>!</em></button>
+<button class="tile tmis" data-v="vMis"><svg class="ic"><use href="#i-list"/></svg><span><b data-t="hMis">Contracts</b><small id="misSub"></small></span><em class="bdg" id="misBdg" hidden></em></button>
+<button class="tile thow" data-v="vHow"><svg class="ic"><use href="#i-how"/></svg><span><b data-t="how">How to play</b><small data-t="nHowS">Rules and points</small></span></button>
+</div>
+<div class="hright">
 <button id="gift" hidden></button>
-<div id="vs" hidden></div>
-<label class="pname"><span data-t="callsign">Call sign</span><input id="nm" maxlength="14" placeholder="Pilot call sign" autocomplete="off"></label>
-<div id="inv" hidden></div>
+<div id="vs" hidden></div><div id="inv" hidden></div>
+<button class="msel" id="mSel"><i class="pm"></i><span><small data-t="selL">Mode &amp; map</small><b id="selSub"></b></span><em data-t="selCh">Change</em></button>
 <button class="btn play" id="goOn" disabled data-t="loading">Loading…</button>
-
-<nav class="mnav">
-<button id="go" disabled><svg class="ic"><use href="#i-solo"/></svg><span><b data-t="go">Solo game</b><small data-t="goS">Against bots, works offline</small></span><svg class="chev"><use href="#i-chev"/></svg></button>
-<button id="goFr" disabled><svg class="ic"><use href="#i-fr"/></svg><span><b data-t="goFr">Invite a friend</b><small data-t="goFrS">Your own room with an invite link</small></span><svg class="chev"><use href="#i-chev"/></svg></button>
-<hr>
-<button data-v="vSel"><svg class="ic"><use href="#i-map"/></svg><span><b data-t="nSel">Map &amp; mode</b><small id="selSub"></small></span><svg class="chev"><use href="#i-chev"/></svg></button>
-<button data-v="vHangar"><svg class="ic"><use href="#i-ufo"/></svg><span><b data-t="mHangar">Hangar</b><small data-t="nHangarS">Hull, skin, beam, pilot, effects</small></span><svg class="chev"><use href="#i-chev"/></svg></button>
-<button data-v="vGear"><svg class="ic"><use href="#i-bolt"/></svg><span><b data-t="mGear">Gear</b><small data-t="nGearS">Gadgets and upgrades</small></span><svg class="chev"><use href="#i-chev"/></svg></button>
-<button data-v="vMis"><svg class="ic"><use href="#i-list"/></svg><span><b data-t="nMis">Contracts</b><small id="misSub"></small></span><svg class="chev"><use href="#i-chev"/></svg></button>
-<button data-v="vSet"><svg class="ic"><use href="#i-set"/></svg><span><b data-t="nSet">Settings</b><small data-t="nSetS">Sound, controls, language</small></span><svg class="chev"><use href="#i-chev"/></svg></button>
-<button data-v="vHow"><svg class="ic"><use href="#i-how"/></svg><span><b data-t="how">How to play</b><small data-t="nHowS">Rules and points</small></span><svg class="chev"><use href="#i-chev"/></svg></button>
-</nav>
+<div class="hrow"><button id="go" class="hb" disabled><svg class="ic"><use href="#i-solo"/></svg><span><b data-t="goSh">Solo</b><small data-t="goShS">vs bots, offline</small></span></button><button id="goFr" class="hb" disabled><svg class="ic"><use href="#i-fr"/></svg><span><b data-t="frSh">With a friend</b><small data-t="frShS">your own room</small></span></button></div>
+</div>
 </section>
+<div class="side">
+
 <section class="view" id="vPlay" hidden><div class="vh"><button class="back" data-t="back">Back</button><h2 data-t="olT">Online game</h2><div class="olstat" id="olstat"></div></div>
 <div class="olg"><div class="olc olm"><div class="sl"><em>1</em><span data-t="sMode">Mode</span></div><div class="chips pics" id="modes2"></div><div class="mrule" id="mRule"></div></div>
 <div class="olc olp"><div class="sl"><em>2</em><span data-t="sMap">Map</span></div><div class="chips pics mapc" id="maps2"></div><div class="mapnote" id="mapNote" hidden></div></div>
@@ -473,11 +607,11 @@ body.tch #tut{top:auto;bottom:190px;font-size:15px;padding:6px 10px;width:min(42
 <section class="view" id="vSel" hidden><div class="vh"><button class="back" data-t="back">Back</button><h2 data-t="nSel">Map &amp; mode</h2></div>
 <div class="sl" data-t="sMode">Mode</div><div class="chips" id="modes"></div><div class="sl" data-t="sMap">Map</div><div class="chips" id="maps"></div><p class="small" id="mdesc"></p>
 <button class="btn play sm" data-go="1" data-t="selOk">Ready</button></section>
-<section class="view" id="vHangar" hidden><div class="vh"><button class="back" data-t="back">Back</button><h2 data-t="mHangar">Hangar</h2></div>
-<div id="pHangar"><div class="tabs" role="tablist" id="tabs"><button data-k="shape" class="on" data-t="tShape">Hull</button><button data-k="color" data-t="tColor">Skin</button><button data-k="beam" data-t="tBeam">Beam</button><button data-k="trail" data-t="tTrail">Trail</button><button data-k="pilot" data-t="tPilot">Pilot</button><button data-k="arr" data-t="tArr">Arrival</button><button data-k="drop" data-t="tDrop">Knockout</button><button data-k="set" data-t="tSet">★ Sets</button></div>
-<div class="items" id="items"></div><p class="small" data-t="xinfo">★ — premium items for Xenonite. You get it for a new league (+10), every 5th pilot level (+5), day 7 of gifts (+10), the cosmic cow (+5) and your first win of the day (+2). Buying Xenonite for money — coming soon.</p></div></section>
-<section class="view" id="vGear" hidden><div class="vh"><button class="back" data-t="back">Back</button><h2 data-t="mGear">Gear</h2></div>
-<div id="pGear"><h3 class="sh" data-t="gGad">Gadget — Q key or the button next to BEAM</h3><div id="gads"></div><h3 class="sh" data-t="gUp">Upgrades — always active</h3><div id="ups"></div></div></section>
+<section class="view" id="vShop" hidden><div class="vh"><button class="back" data-t="back">Back</button><h2 class="shopT" data-t="hShop">Shop</h2><div class="swal"><span><i class="coin"></i><b id="sCoins">0</b></span><span><i class="xen"></i><b id="sXen">0</b></span></div></div>
+<div id="pHangar"><div class="tabs" role="tablist" id="tabs"><button data-k="shape" class="on" data-t="tShape">Hull</button><button data-k="color" data-t="tColor">Skin</button><button data-k="beam" data-t="tBeam">Beam</button><button data-k="trail" data-t="tTrail">Trail</button><button data-k="pilot" data-t="tPilot">Pilot</button><button data-k="arr" data-t="tArr">Arrival</button><button data-k="drop" data-t="tDrop">Knockout</button><button data-k="set" data-t="tSet">★ Sets</button><button data-k="gad" data-t="tGad">Gadgets</button><button data-k="up" data-t="tUp">Upgrades</button></div>
+<div class="items" id="items"></div>
+<div id="gadW" hidden><h3 class="sh" data-t="gGad">Gadget — Q key or the button next to BEAM</h3><div id="gads"></div></div><div id="upW" hidden><h3 class="sh" data-t="gUp">Upgrades — always active</h3><div id="ups"></div></div>
+<p class="small" data-t="xinfo">★ — premium items for Xenonite. You get it for a new league (+10), every 5th pilot level (+5), day 7 of gifts (+10), the cosmic cow (+5) and your first win of the day (+2). Buying Xenonite for money — coming soon.</p></div></section>
 <section class="view" id="vMis" hidden><div class="vh"><button class="back" data-t="back">Back</button><h2 data-t="nMis">Contracts</h2></div>
 <div id="pMis"><div class="daily" id="daily"></div><div id="lgi" class="small"></div></div></section>
 <section class="view" id="vSet" hidden><div class="vh"><button class="back" data-t="back">Back</button><h2 data-t="nSet">Settings</h2></div>
@@ -486,6 +620,7 @@ body.tch #tut{top:auto;bottom:190px;font-size:15px;padding:6px 10px;width:min(42
 <div class="sl" data-t="sCtl">Controls and sound</div>
 <label class="opt"><input type="checkbox" id="optAuto"><span data-t="optAuto">Auto-beam: the beam turns on by itself when you hover over an animal</span></label>
 <label class="opt"><input type="checkbox" id="optMus"><span data-t="optMus">Music (M key)</span></label>
+<label class="opt"><input type="checkbox" id="optBs"><span data-t="optBs">Beam sound</span></label>
 <label class="opt" id="optRecL"><input type="checkbox" id="optRec"><span data-t="optRec">Record clips (the «Clip 20s» button)</span></label></section>
 <section class="view" id="vHow" hidden><div class="vh"><button class="back" data-t="back">Back</button><h2 data-t="how">How to play</h2></div>
 <div class="how">
@@ -521,12 +656,12 @@ body.tch #tut{top:auto;bottom:190px;font-size:15px;padding:6px 10px;width:min(42
 <script>
 (function(){var l=null;try{l=localStorage.getItem('ufo_lang')}catch(e){}if(!l)l=/^ru\b|^ru-/i.test(navigator.language||'')?'ru':'en';window.LANG=l==='ru'?0:1;
 document.documentElement.lang=l;if(l!=='ru')return;
-var R={shield:'Щит',hold:'Трюм',clip:'● Клип 20 с',clipT:'Твой клип',cShare:'Поделиться',cSave:'Скачать',cClose:'Закрыть',wm:'ОПЕРАЦИЯ «КОРОВА»<small>играй бесплатно — ссылка в профиле</small>',hint:'WASD — полёт · Пробел — луч · E — импульс · Q — гаджет · 1–6 — эмодзи · Z, колесо — отдалить · M — музыка',pulse:'ИМПУЛЬС',beam:'ЛУЧ',
+var R={hShop:'Магазин',hShopS:'Тарелки, лучи, гаджеты',hMis:'Задания',selL:'Режим и карта',selCh:'Изменить',goSh:'Одиночная',goShS:'против ботов, без сети',frSh:'С другом',frShS:'своя комната',tGad:'Гаджеты',tUp:'Улучшения',optBs:'Звук луча',shield:'Щит',hold:'Трюм',clip:'● Клип 20 с',clipT:'Твой клип',cShare:'Поделиться',cSave:'Скачать',cClose:'Закрыть',wm:'ОПЕРАЦИЯ «КОРОВА»<small>играй бесплатно — ссылка в профиле</small>',hint:'WASD — полёт · Пробел — луч · E — импульс · Q — гаджет · 1–6 — эмодзи · Z, колесо — отдалить · M — музыка',pulse:'ИМПУЛЬС',beam:'ЛУЧ',
 title:'Операция «Корова»',tag:'Ангар пилота. Собери тарелку и утащи с фермы всё, что мычит.',tShape:'Корпус',tColor:'Окраска',tPilot:'Пилот',tBeam:'Луч',tTrail:'След',tArr:'Появление',tDrop:'Падение',tSet:'★ Наборы',xinfo:'★ — премиум-предметы за Ксенонит. Он даётся за новую лигу (+10), каждый 5-й уровень пилота (+5), 7-й день подарков (+10), космическую корову (+5) и первую победу дня (+2). Покупка Ксенонита за деньги — скоро.',loading:'Загрузка…',goFr:'Позвать друга',go:'Одиночная игра',how:'Как играть',toHangar:'В меню',pTitle:'Пауза',pRes:'Продолжить',pAuto:'Автолуч',pExit:'Выйти в главное меню',pKeys:'Esc или P — пауза · F — весь экран',olT:'Онлайн-игра',sSrv:'Сервер',olFind:'Найти игру',olFindS:'Быстрый подбор игроков на этот режим',olNew:'Комната для друзей',olJoin:'Войти',sScr:'Экран',goS:'Против ботов, работает без интернета',goFrS:'Своя комната и ссылка-приглашение',logo1:'ОПЕРАЦИЯ',logo2:'«КОРОВА»',tagl:'Похищай. Кради. Доставляй.',moo:'МУУ?!',callsign:'Позывной',nSel:'Карта и режим',nHangarS:'Корпус, окраска, луч, пилот, эффекты',nGearS:'Гаджеты и улучшения',nMis:'Заказы и лига',nSet:'Настройки',nSetS:'Звук, управление, язык',nHowS:'Правила и очки',back:'Назад',selOk:'Готово',sLang:'Язык',sCtl:'Управление и звук',optRec:'Запись клипов (кнопка «Клип 20 с»)',mHangar:'Ангар',mGear:'Снаряжение',mMis:'Задания',gGad:'Гаджет — клавиша Q или кнопка рядом с ЛУЧОМ',gUp:'Улучшения — работают всегда',optAuto:'Автолуч: луч включается сам, когда зависаешь над животным',sMode:'Режим',sMap:'Карта',optMus:'Музыка (клавиша M)',
 pts:'<span>Курица <b>5</b></span><span>Овца <b>10</b></span><span>Свинья <b>15</b></span><span>Корова <b>25</b></span><span>Фермер <b>40</b></span><span>Трактор <b>80</b></span>',
 rules:'<li>Держи луч над животным — оно взлетит и будет болтаться. Отпустишь — упадёт.</li><li>Полный трюм вези под корабль-матку в центре (на карте — «Б»). Разгрузка идёт по одному: чем дольше стоишь, тем выше множитель.</li><li><b>Импульс</b> (E, Shift или кнопка) оглушает тарелки рядом и вытряхивает груз из их трюма. Подбирай чужое!</li><li>Кто тебя обокрал — <b>обидчик</b>. Ударь его импульсом — бонус за месть.</li><li><b>Бонусы</b> — светящиеся кристаллы, которые корабль-матка сбрасывает над полями. Просто пролети сквозь кристалл: магнит, турбо или пузырь-щит. Их видно на карте ромбиками.</li><li>Очки за все раунды открывают корпуса, цвета, пилотов и лучи в ангаре.</li><li>Каждый день — три новых задания. Выполнил все — серия дней растёт.</li><li><b>Клип</b> (кнопка вверху или C) прячет интерфейс и замедляет яркие моменты — удобно записывать видео.</li><li>Говорят, иногда где-то в глуши бродит космическая корова…</li>'};
 document.querySelectorAll('[data-t]').forEach(function(e){var v=R[e.dataset.t];if(v!=null)e.innerHTML=v});
-document.title='Операция «Корова»';document.getElementById('nm').placeholder='впиши свой ник';document.getElementById('olCode').placeholder='КОД КОМНАТЫ';document.getElementById('et').textContent='Раунд окончен';document.getElementById('again').textContent='Ещё раунд';document.getElementById('share').textContent='Бросить вызов другу';document.getElementById('bInv').textContent='+ Позвать друга';})();
+document.title='Операция «Корова»';document.getElementById('nm').placeholder='твой ник';document.getElementById('olCode').placeholder='КОД КОМНАТЫ';document.getElementById('et').textContent='Раунд окончен';document.getElementById('again').textContent='Ещё раунд';document.getElementById('share').textContent='Бросить вызов другу';document.getElementById('bInv').textContent='+ Позвать друга';})();
 document.querySelectorAll('.lang button').forEach(function(b){b.classList.toggle('on',(b.dataset.l==='ru')===(window.LANG===0));b.onclick=function(){try{localStorage.setItem('ufo_lang',b.dataset.l)}catch(e){}location.reload()}});
 setTimeout(()=>{if(!window.__ok)document.getElementById('go').textContent=window.LANG?'Failed to load — refresh the page':'Не загрузилось — обнови страницу'},20000)</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
@@ -802,7 +937,7 @@ function skinMat(cs){const m=(SKINS[(cs||{}).color]||{}).mat;
   if(m==='glitch')return SM(0x9aa0a8,{map:glitchT,metalness:.6,roughness:.3,emissive:0xffffff,emissiveMap:glitchT,emissiveIntensity:.9});
   if(m==='camo')return SM(0xffffff,{map:camoT,metalness:.2,roughness:.8});
   if(m==='gold')return SM(0xffd27a,{map:hullT,metalness:1,roughness:.22,emissive:0x3a2600,emissiveIntensity:.5});
-  return SM(0xe8eef6,{map:hullT,metalness:.85,roughness:.28})}
+  const sk=SKINS[(cs||{}).color],hc=new THREE.Color(0xe8eef6);if(sk)hc.lerp(new THREE.Color(sk.c),.5);return SM(hc,{map:hullT,metalness:.8,roughness:.3})}
 const SM=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.5,...o}),GL=c=>new THREE.MeshBasicMaterial({color:c,toneMapped:false});
 function pilotMesh(kind,cc){const p=new THREE.Group(),blk=new THREE.MeshBasicMaterial({color:0x111111}),wht=new THREE.MeshBasicMaterial({color:0xffffff});const S=(r,m,x,y,z,sx=1,sy=1,sz=1)=>{const o=new THREE.Mesh(new THREE.SphereGeometry(r,14,10),m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);p.add(o);return o};
   const Bx=(w,h,d,m,x,y,z)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);p.add(o);return o};
@@ -927,9 +1062,13 @@ const sfx={moo:()=>av(()=>ps(['moo1','moo2','moo3','moo4'],.2,rr(.94,1.1))||SYN.
   win:()=>ps('win',.32),lose:()=>ps('lose',.3),abduct:()=>ps('abduct',.22,rr(.95,1.1))};
 const VOICE={cow:'moo',gold:'moo',cosmic:'moo',pig:'oink',sheep:'baa',chicken:'cluck',farmer:'hey',tractor:'thud'};
 const CRY={cow:[['Муууу!','Moooo!'],['МУУУ?!','MOOO?!']],gold:[['МУУУ!!!','MOOO!!!']],cosmic:[['М-У-У-У-У~','M-O-O-O-O~'],['Бип-муу?','Beep-moo?']],pig:[['Хрю-хрю!','Oink-oink!'],['ХРЮ?!','OINK?!']],sheep:[['Бееее!','Baaaa!']],chicken:[['Ко-ко-ко!','Bawk-bawk!'],['КУДАХ!','BAWK!']],farmer:[['ОТПУСТИ!','PUT ME DOWN!'],['Мама!','Mommy!'],['Ты чё творишь?!','What are you doing?!']],tractor:[['ДЫР-ДЫР…','VROOM-VROOM…']]};
-function humSet(on){const a=ac();if(!a)return;if(on&&!hum&&!muted&&SB.beamloop){const s=a.createBufferSource(),g=a.createGain(),f=a.createBiquadFilter();s.buffer=SB.beamloop;s.loop=true;s.loopStart=.05;s.loopEnd=SB.beamloop.duration-.05;s.playbackRate.value=.85;f.type='lowpass';f.frequency.value=2200;g.gain.value=0;g.gain.setTargetAtTime(.13,a.currentTime,.08);s.connect(f).connect(g).connect(out());s.start(0,.05);ps('beamup',.16,1.1);hum={o1:s,o2:{stop(){}},g};return}
-  if(on&&!hum&&!muted){const o1=a.createOscillator(),o2=a.createOscillator(),g=a.createGain(),f=a.createBiquadFilter();o1.type='sawtooth';o2.type='sawtooth';o1.frequency.value=72;o2.frequency.value=74.5;f.type='lowpass';f.frequency.value=600;g.gain.value=.035;
-  o1.connect(f);o2.connect(f);f.connect(g).connect(out());o1.start();o2.start();hum={o1,o2,g}}else if(!on&&hum){hum.g.gain.setTargetAtTime(0,a.currentTime,.05);const h=hum;setTimeout(()=>{h.o1.stop();h.o2.stop()},200);hum=null}}
+// луч: тихий тёплый тон (соль + ре) с лёгким вибрато и коротким «вжух» вверх. Можно выключить в настройках
+function humSet(on){const a=ac();if(!a)return;
+  if(on&&!hum&&!muted&&LS.get('ufo_bsnd',true)){const t0=a.currentTime,o1=a.createOscillator(),o2=a.createOscillator(),lfo=a.createOscillator(),lg=a.createGain(),g=a.createGain(),f=a.createBiquadFilter();
+    o1.type='sine';o2.type='triangle';o1.frequency.value=196;o2.frequency.value=293.7;lfo.frequency.value=4.5;lg.gain.value=2.5;lfo.connect(lg);lg.connect(o1.frequency);lg.connect(o2.frequency);
+    f.type='lowpass';f.frequency.value=1000;g.gain.value=0;g.gain.setTargetAtTime(.028,t0,.12);o1.connect(f);o2.connect(f);f.connect(g).connect(out());o1.start();o2.start();lfo.start();
+    const s=a.createOscillator(),sg=a.createGain();s.type='sine';s.frequency.setValueAtTime(330,t0);s.frequency.exponentialRampToValueAtTime(880,t0+.22);sg.gain.setValueAtTime(.0001,t0);sg.gain.exponentialRampToValueAtTime(.03,t0+.04);sg.gain.exponentialRampToValueAtTime(.0001,t0+.3);s.connect(sg).connect(out());s.start(t0);s.stop(t0+.32);
+    hum={o1,o2:{stop(){o2.stop();lfo.stop()}},g}}else if(!on&&hum){hum.g.gain.setTargetAtTime(0,a.currentTime,.05);const h=hum;setTimeout(()=>{h.o1.stop();h.o2.stop()},200);hum=null}}
 
 // ============ MUSIC / AMBIENT ============
 // у каждой карты свой процедурный саундтрек и свой фон: сверчки и совы, неоновый гул, ливень с ветром
@@ -1117,7 +1256,7 @@ function drawSel(){const chip=(it,on,fn)=>{const b=document.createElement('butto
   for(const id of['modes','modes2'])$(id).replaceChildren(...MODES.map(m=>chip(m,m.id===selMode,()=>{selMode=m.id;LS.set('ufo_mode',m.id);drawSel();sfx.tick(3)})));
   for(const id of['maps','maps2'])$(id).replaceChildren(...[...MAPS,...SOON].map(m=>chip(m,m.id===selMap,()=>{if(m.soon){const n=$('mapNote');n.hidden=false;n.textContent=_t(`«${tx(m.n)}» ещё строится: свои животные, своя раскладка и механика. Появится в одном из следующих обновлений. Пока играем на Ночной ферме.`,`"${tx(m.n)}" is still being built: its own animals, layout and mechanics. Coming in a future update. For now we play on Night Farm.`);sfx.tick(1);return}$('mapNote').hidden=true;selMap=m.id;LS.set('ufo_map',m.id);if(m.id!=='random')applyMap(m.id);drawSel();sfx.tick(5)})));
   const M=MODES.find(m=>m.id===selMode),P=MAPS.find(m=>m.id===selMap);{const r=$('mRule'),h=document.createElement('b'),ul=document.createElement('ul');h.textContent=tx(M.n)+' · '+(M.t>=120?M.t/60+' '+_t('мин','min'):M.t+' '+_t('с','s'));for(const x of RULES[M.id]||[]){const li=document.createElement('li');li.textContent=tx(x);ul.append(li)}r.replaceChildren(h,ul)}$('mdesc').textContent=tx(M.d)+(P?'. '+tx(P.n)+': '+tx(P.d):'');
-  const sub=tx(M.n)+' · '+(P?tx(P.n):_t('случайная карта','random map'));$('selSub').textContent=sub;if(NET.ok&&!roomCode&&!$('goOn').disabled)setPlay(_t('Играть онлайн','Play online'),sub);if(!NET.ok)setPlay(_t('Начать похищение','Start abducting'),sub,$('go'))}
+  const sub=tx(M.n)+' · '+(P?tx(P.n):_t('случайная карта','random map'));$('selSub').textContent=sub;$('mSel').style.setProperty('--pm',`url(assets/cards/m-${M.id}.svg)`);if(NET.ok&&!roomCode&&!$('goOn').disabled)setPlay(_t('Играть онлайн','Play online'),sub);if(!NET.ok)setPlay(_t('Начать похищение','Start abducting'),sub,$('go'))}
 function setPlay(a,b,el=$('goOn')){const x=document.createElement('b'),y=document.createElement('small');x.textContent=a;y.textContent=b;el.replaceChildren(x,y)}
 function pickRound(){const fresh=!LS.get('ufo_tut',0)&&totPts()===0;mode=fresh?'classic':selMode;applyMap(fresh?'farm':selMap==='random'?pick(MAPS).id:selMap)}
 function update(dt){if(NET.on&&!NET.host){clientUpdate(dt);return}LOG=NET.on?NET.ev:null;hostUpdate(dt);LOG=null;if(NET.on)netHostTick(dt)}
@@ -1189,6 +1328,27 @@ function hostUpdate(dt){clock+=dt;
 
 // ============ RENDER ============
 const MENUEL=document.getElementById('menu');let vo=0;const PV=new THREE.Vector3(330,22,352);
+// витрина магазина: отдельная «сцена» высоко над картой — фон, подиум, кольца. Свой фон можно положить в assets/shop-bg.webp (16:9)
+const SR=new THREE.Vector3(PV.x+1400,620,PV.z+1400),SRH=8;let SRG=null,SHOP=false;
+function srTex(){const c=document.createElement('canvas');c.width=1024;c.height=576;const g=c.getContext('2d');
+  const gr=g.createRadialGradient(512,250,20,512,250,660);gr.addColorStop(0,'#8a46ff');gr.addColorStop(.3,'#43188c');gr.addColorStop(.65,'#190b40');gr.addColorStop(1,'#07041a');g.fillStyle=gr;g.fillRect(0,0,1024,576);
+  for(let i=0;i<180;i++){g.fillStyle=`rgba(255,255,255,${(Math.random()*.7).toFixed(2)})`;const r=Math.random()*1.6+.4;g.fillRect(Math.random()*1024,Math.random()*330,r,r)}
+  g.globalCompositeOperation='lighter';for(let i=0;i<7;i++){const x=70+i*147,lg=g.createLinearGradient(0,0,0,400);lg.addColorStop(0,i%2?'rgba(255,190,80,.26)':'rgba(120,200,255,.2)');lg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=lg;g.beginPath();g.moveTo(x-12,0);g.lineTo(x+12,0);g.lineTo(512+(x-512)*.3+46,400);g.lineTo(512+(x-512)*.3-46,400);g.fill()}
+  const hy=372;g.strokeStyle='rgba(255,90,220,.5)';g.lineWidth=2;for(let i=-18;i<=18;i++){g.beginPath();g.moveTo(512+i*16,hy);g.lineTo(512+i*130,576);g.stroke()}
+  for(let k=0;k<10;k++){const y=hy+Math.pow(k/9,2)*204;g.globalAlpha=.2+k/14;g.beginPath();g.moveTo(0,y);g.lineTo(1024,y);g.stroke()}g.globalAlpha=1;
+  const hg=g.createLinearGradient(0,hy-46,0,hy+34);hg.addColorStop(0,'rgba(255,120,240,0)');hg.addColorStop(.6,'rgba(255,150,240,.5)');hg.addColorStop(1,'rgba(255,120,240,0)');g.fillStyle=hg;g.fillRect(0,hy-46,1024,80);
+  g.globalCompositeOperation='source-over';const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
+function buildSR(){SRG=new THREE.Group();SRG.position.copy(SR);
+  const bd=new THREE.Mesh(new THREE.PlaneGeometry(560,315),new THREE.MeshBasicMaterial({map:srTex(),fog:false,color:0xb0b0c0}));bd.position.set(0,12,-150);SRG.add(bd);
+  new THREE.TextureLoader().load('assets/shop-bg.webp',t=>{t.colorSpace=THREE.SRGBColorSpace;bd.material.map=t;bd.material.needsUpdate=true},undefined,()=>{});
+  const add=(geo,m,y)=>{const o=new THREE.Mesh(geo,m);o.position.y=y;SRG.add(o);return o};
+  add(new THREE.CylinderGeometry(5.4,6,1.8,48),SM(0x2a2e52,{metalness:.6,roughness:.45}),-SRH-.9);
+  add(new THREE.CylinderGeometry(7,7.5,1.2,48),SM(0x181a32,{metalness:.6,roughness:.55}),-SRH-2.4);
+  const r1=add(new THREE.TorusGeometry(5.45,.11,8,72).rotateX(Math.PI/2),GL(new THREE.Color(1.6,1,.3)),-SRH),r2=add(new THREE.TorusGeometry(7.1,.09,8,72).rotateX(Math.PI/2),GL(new THREE.Color(1.2,.35,1.4)),-SRH-1.8);
+  for(let i=0;i<16;i++){const a=i/16*6.28;const l=add(new THREE.SphereGeometry(.16,8,6),GL(new THREE.Color(i%2?2:.6,i%2?1.4:1.8,i%2?.4:2)),-SRH-1.8);l.position.x=Math.cos(a)*7.1;l.position.z=Math.sin(a)*7.1}
+  const gc=document.createElement('canvas');gc.width=gc.height=128;const gg=gc.getContext('2d'),rg=gg.createRadialGradient(64,64,0,64,64,64);rg.addColorStop(0,'rgba(255,210,140,.35)');rg.addColorStop(.5,'rgba(255,150,70,.1)');rg.addColorStop(1,'rgba(255,120,40,0)');gg.fillStyle=rg;gg.fillRect(0,0,128,128);
+  add(new THREE.PlaneGeometry(13,13).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(gc),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}),-SRH+.04);
+  SRG.userData.r=[r1,r2];SRG.visible=false;scene.add(SRG)}
 const col2=new THREE.Color(),WARM=new THREE.Color(1.6,1.15,.6);
 let ZOOM=Math.min(1.7,Math.max(.85,+LS.get('ufo_zoom',1)||1));function setZoom(z){ZOOM=Math.min(1.7,Math.max(.85,Math.round(z*100)/100));LS.set('ufo_zoom',ZOOM);zLab()}
 addEventListener('wheel',e=>{if(state!=='play'||PAUSED)return;setZoom(ZOOM*(e.deltaY>0?1.08:1/1.08))},{passive:true});
@@ -1196,7 +1356,8 @@ addEventListener('keydown',e=>{if(state!=='play'||document.activeElement===$('nm
 const cpos=new THREE.Vector3(),clook=new THREE.Vector3(),cbase=new THREE.Vector3(WS/2,80,WS/2+60);
 function render(dt){for(const m of cnt.keys())cnt.set(m,0);const t=clock;
   const port=W<H,hk=port?1.4:1;const menu=state==='menu';let f=menu?{x:PV.x,z:PV.z,lvl:0}:me||ufos[0]||{x:MS.x,z:MS.z,lvl:0},rc=false;if(!menu&&RCAM&&RCAM.t>0&&me&&!me.alive){const k=byPid(RCAM.pid);if(k&&k.alive){f=k;rc=true}}
-  const ch=(state==='menu'?50:(31+LV[f.lvl].R*1.6)*ZOOM)*hk*(clip||rc?.62:1);if(menu){const a=t*.12+.4,d=port?50:29;cpos.set(PV.x+Math.sin(a)*d,PV.y+11,PV.z+Math.cos(a)*d);cbase.copy(cpos);clook.set(PV.x,PV.y-2.5,PV.z);if(!vo){vo=1}camera.setViewOffset(W,H,port?0:W*.17,port?H*.27:0,W,H)}
+  const ch=(state==='menu'?50:(31+LV[f.lvl].R*1.6)*ZOOM)*hk*(clip||rc?.62:1);if(menu&&SHOP){const d=port?50:33;cpos.set(SR.x,SR.y+4,SR.z+d);cbase.copy(cpos);clook.set(SR.x,SR.y-3,SR.z);vo=1;camera.setViewOffset(W,H,port?0:W*.28,port?H*.25:0,W,H)}
+  else if(menu){const a=t*.12+.4,d=port?50:29;cpos.set(PV.x+Math.sin(a)*d,PV.y+11,PV.z+Math.cos(a)*d);cbase.copy(cpos);clook.set(PV.x,PV.y-2.5,PV.z);if(!vo){vo=1}camera.setViewOffset(W,H,port?0:W*.17,port?H*.27:0,W,H)}
   else{if(vo){vo=0;camera.clearViewOffset();cbase.set(f.x,UY+ch,f.z+ch*.72)}cpos.set(f.x,UY+ch,f.z+ch*.72);cbase.lerp(cpos,1-Math.exp(-dt*4));clook.lerp(V.set(f.x,0,f.z-4),1-Math.exp(-dt*6))}shake=Math.max(0,shake-dt*1.6);const sk=shake*shake*3;camera.position.set(cbase.x+rnd(-sk,sk),cbase.y+rnd(-sk,sk),cbase.z+rnd(-sk,sk));camera.lookAt(clook);
   sky.position.copy(camera.position);moon.position.copy(camera.position).addScaledVector(MOONDIR,1100);
   mL.position.set(f.x+MOONDIR.x*250,MOONDIR.y*250+50,f.z+MOONDIR.z*250);mL.target.position.set(f.x,0,f.z);
@@ -1205,7 +1366,9 @@ function render(dt){for(const m of cnt.keys())cnt.set(m,0);const t=clock;
     if(u.alive){u.g.position.set(u.x,UY+Math.sin(t*2+u.c)*.4,u.z);if(u.glT>0){u.glT-=dt;u.g.visible=Math.random()>.3;u.g.position.x+=rnd(-1.5,1.5);u.g.position.z+=rnd(-1.5,1.5)}const wb=u.stun>0?Math.sin(t*32)*.25:0;u.g.rotation.set(u.vz*.018+wb,0,-u.vx*.018-wb);if(shielded(u))put(BUB,u.x,UY,u.z,0,0,0,1+u.lvl*.08);u.g.scale.setScalar(1+u.lvl*.08)}
     if(u.alive){ufoFx(u,t,dt,UY,Lv.R,u.beam);trailFx(u,dt)}else{u.beam_k=0;u.beamM.visible=u.spot.visible=false}
     if(u.alive&&u!==me){const lc=mode==='team'?TEAMS[u.team|0].c:hexc(u);if(u._lc!==lc){u._lc=lc;u.el.style.color=lc}const rv=me&&me.rival===u&&state==='play';const tx=u.name+(rv?_t(' · обидчик',' · nemesis'):'')+(u.stun>0?_t(' · оглушён',' · stunned'):'');if(u.el.textContent!==tx)u.el.textContent=tx;u.el.classList.toggle('rv',rv);proj(u.x,UY+4,u.z,u.el)}else u.el.style.display='none'}
-  if(pv){pv.g.visible=menu;if(menu){pv.g.position.set(PV.x,PV.y+Math.sin(t*1.5)*.5,PV.z);pv.g.rotation.set(Math.sin(t*.7)*.06,t*.25,Math.cos(t*.9)*.06);ufoFx(pv,t,dt,PV.y,6,true);
+  if(SRG){SRG.visible=menu&&SHOP;if(SRG.visible){SRG.userData.r[0].rotation.y+=dt*.4;SRG.userData.r[1].rotation.y-=dt*.25}}
+  if(pv&&menu&&SHOP){pv.g.visible=true;pv.g.position.set(SR.x,SR.y+Math.sin(t*1.5)*.4,SR.z);pv.g.rotation.set(Math.sin(t*.7)*.05,t*.45,Math.cos(t*.9)*.05);const n0=glit.length,dy=SR.y-SRH;ufoFx(pv,t,dt,SRH,5.5,tab==='beam'||tab==='set');pv.beamM.position.y+=dy;pv.spot.position.y+=dy;for(let i=n0;i<glit.length;i++)glit[i].y+=dy}
+  else if(pv){pv.g.visible=menu;if(menu){pv.g.position.set(PV.x,PV.y+Math.sin(t*1.5)*.5,PV.z);pv.g.rotation.set(Math.sin(t*.7)*.06,t*.25,Math.cos(t*.9)*.06);ufoFx(pv,t,dt,PV.y,6,true);
       const cy=4+((t*.3)%1)*12;put(IM.cow,PV.x+Math.sin(t)*.6,cy,PV.z,t*1.3,t*.8,t*.5,1.35)}else{pv.beamM.visible=pv.spot.visible=false}}
   for(const g of glit){g.y+=g.vy*dt;g.life-=dt;if(g.k==='storm'){g.x+=rnd(-1,1);g.z+=rnd(-1,1)}put(SPARK,g.x,g.y,g.z,g.life*6,g.life*4,0,g.k==='storm'?.6*g.life:g.k==='smoke'?(1.7-g.life)*1.3:g.life,undefined,undefined,g.c)}glit=glit.filter(g=>g.life>0);
   {const k=state==='play'||state==='end'?leader():null;crown.visible=!!(k&&k.alive);if(crown.visible){crown.position.set(k.x,UY+2.9+Math.sin(t*3)*.2,k.z);crown.rotation.y+=dt*1.5;crown.scale.setScalar(1+k.lvl*.08)}}
@@ -1302,7 +1465,7 @@ function edgeArrow(){const a=$('arr');let tg=null,lab='',ac='#5cff8a';if(state==
   if(!tg){a.style.display='none';return}V.set(tg.x,0,tg.z).project(camera);let sx=V.x,sy=-V.y;if(V.z>1){sx=-sx;sy=-sy}
   const mx=1-70/W*2,my=1-90/H*2;if(V.z<1&&Math.abs(sx)<mx&&Math.abs(sy)<my){a.style.display='none';return}
   const sc=Math.max(Math.abs(sx)/mx,Math.abs(sy)/my);sx/=sc;sy/=sc;a.style.display='block';a.style.setProperty('--ac',ac);a.style.transform=`translate(${(sx+1)/2*W}px,${(sy+1)/2*H}px)`;a.firstChild.style.transform=`rotate(${Math.atan2(sy*H,sx*W)}rad)`;if(a.lastChild.textContent!==lab)a.lastChild.textContent=lab}
-const randCos=()=>({shape:pick(COS.shape).id,pilot:pick(COS.pilot).id,beam:pick(COS.beam).id,trail:pick(COS.trail).id,arr:pick(COS.arr).id,drop:pick(COS.drop).id,gad:pick(GAD).id,up:[Math.random()<.4?1:0,Math.random()<.4?1:0,Math.random()<.4?1:0]});
+const randCos=()=>({color:Math.floor(Math.random()*SKINS.length),shape:pick(COS.shape).id,pilot:pick(COS.pilot).id,beam:pick(COS.beam).id,trail:pick(COS.trail).id,arr:pick(COS.arr).id,drop:pick(COS.drop).id,gad:pick(GAD).id,up:[Math.random()<.4?1:0,Math.random()<.4?1:0,Math.random()<.4?1:0]});
 function resetWorld(ns){mines=[];for(const u of ufos){killMesh(u);u.el.remove()}for(const c of crates)c.el.remove();ufos=[];for(const e of ents)e.dead=1;ents=[];spawnQ=[];entMap.clear();crMap.clear();pells=[];for(const t of texts)t.el.remove();texts=[];if(!ns)for(const t of Object.keys(COUNT))for(let i=0;i<cntOf(t);i++)spawn(t);evIx=0;x2=false;secretT=Math.random()<.55?rnd(45,150)*MDef().t/180:-1;roundT=MDef().t;kb=null;strikes=[];stormT=5;if(mode==='kotb'&&!ns)kbReset();crates=[];crateT=12;crHint=0;rings=[];kingPrev=null;$('feed').replaceChildren();$('unl').hidden=true}
 function start(){if(NET.on)netLeave();const nm=myName();ac();pickRound();resetWorld();
   me=makeUfo(nm,SKINS[cos.color].c,false,0,cos,'L');pl.color.set(SKINS[cos.color].c);ufos.push(me);if(!LS.get('ufo_tut',0)&&totPts()===0){const p=pens[0];me.x=me.nx=(p.x0+p.x1)/2;me.z=me.nz=(p.z0+p.z1)/2}UNAMES.forEach((n,i)=>ufos.push(makeUfo(n,UCOL[i+1],true,i+1,randCos())));roundInit();for(const u of ufos)GX.ar(u.pid);state='play';playUI()}
@@ -1344,18 +1507,23 @@ function league(r){let i=0;for(let k=0;k<LEAGUES.length;k++)if(r>=LEAGUES[k][0])
 const RPD=[30,18,8,0,-6,-10,-12,-14];
 function noMoney(b,price){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');$('netst').textContent=_t(`Не хватает ${price-coins} молока. Играй раунды и выполняй задания!`,`You need ${price-coins} more milk. Play rounds and finish missions!`);sfx.thud()}
 const coinHTML=v=>`<i class="coin"></i>${v}`;
+const IEMO={shape:'🛸',beam:'✨',trail:'💨',pilot:'👽',arr:'🌀',drop:'💥'},rar=k=>{if(k.x||k.star)return 4;const p=PRICE(k);return p<=0?0:p<=1000?1:p<=3000?2:3};
 function drawProf(){const pl=pilotLv(totPts()),lg=league(rp),rk=[...RANKS].reverse().find(r=>pl.n>=r[0]);
-  $('prof').innerHTML=`<span class="cn">${coinHTML(coins)}<span class="xn">${xenHTML(xen)}</span></span><span class="lg" style="color:${lg.col}">${lg.name}</span><div class="pl">${_t('Пилот','Pilot')} ${_t('ур.','lvl')} ${pl.n} · ${tx(rk[1])} · ${rp} RP<div class="bar2"><i style="width:${Math.round(pl.cur/pl.need*100)}%"></i></div></div>`}
+  $('tLv').textContent=pl.n;$('tAv').style.setProperty('--p',Math.round(pl.cur/pl.need*100)+'%');$('tAv').title=`${pl.cur} / ${pl.need} XP`;$('tRank').textContent=tx(rk[1])+' · '+_t('ур.','lvl')+' '+pl.n;
+  $('tLgN').textContent=$('tLgM').textContent=lg.name;$('tLgM').style.color=lg.col;$('tLg').style.setProperty('--lc',lg.col);$('tLgR').textContent=rp+' RP'+(lg.next?_t(` · ещё ${lg.next-rp}`,` · ${lg.next-rp} to go`):'');
+  $('tCoins').textContent=$('sCoins').textContent=coins;$('tXenV').textContent=$('sXen').textContent=xen;
+  $('shopBdg').hidden=!allItems().some(k=>!owned(k)&&!k.x&&PRICE(k)>0&&PRICE(k)<=coins)}
 function drawSkins(){for(const c of['shape','pilot','beam','trail','arr','drop']){const k=COS[c].find(k=>k.id===cos[c]);if(!k||!owned({...k,cat:c}))cos[c]=COS[c][0].id}if(!SKINS[cos.color]||!owned({...SKINS[cos.color],cat:'color',id:cos.color}))cos.color=0;
   if(!GAD.some(g=>g.id===cos.gad)||!(cos.gad==='dash'||own.includes('gad:'+cos.gad)))cos.gad='dash';if(!Array.isArray(cos.up))cos.up=[0,0,0];saveCos();
   drawProf();drawGift();
   menuSubs();
   // hangar
+  const gear=tab==='gad'||tab==='up';$('items').hidden=gear;$('gadW').hidden=tab!=='gad';$('upW').hidden=tab!=='up';
   if(tab==='set')$('items').replaceChildren(...SETS.map(s=>{const its=Object.entries(s.it).map(([c,id])=>itemOf(c,id)),has=its.every(k=>owned(k)),on=Object.entries(s.it).every(([c,id])=>cos[c]===id),b=document.createElement('button');
-    b.className='it set'+(on?' on':'')+(has?'':' lk');const n=document.createElement('span');n.textContent='★ '+tx(s.n);const d=document.createElement('small');d.textContent=tx(s.d);b.append(n,d);if(!has){const sm=document.createElement('small');sm.className='pr xp';sm.innerHTML=xenHTML(s.x);b.append(sm)}
+    b.className='it set r4'+(on?' on':'')+(has?'':' lk');const n=document.createElement('span');n.textContent='★ '+tx(s.n);const d=document.createElement('small');d.textContent=tx(s.d);b.append(n,d);if(!has){const sm=document.createElement('small');sm.className='pr xp';sm.innerHTML=xenHTML(s.x);b.append(sm)}
     b.onclick=()=>{if(!has){if(!spendX(s.x))return noXen(b,s.x);for(const k of its)if(!owned(k))own.push(ikey(k));LS.set('ufo_own',own);$('netst').textContent=_t(`Набор «${tx(s.n)}» твой!`,`The «${tx(s.n)}» set is yours!`)}else sfx.zap();Object.assign(cos,s.it);saveCos();buildPv();drawSkins()};return b}));
-  else{const list=tab==='color'?SKINS.map((k,i)=>({...k,id:i,cat:'color'})):COS[tab].map(k=>({...k,cat:tab}));
-  $('items').replaceChildren(...list.map(k=>{const b=document.createElement('button'),has=owned(k),pr=PRICE(k);b.className='it'+(cos[tab]===k.id?' on':'')+(has?'':' lk');
+  else if(!gear){const list=tab==='color'?SKINS.map((k,i)=>({...k,id:i,cat:'color'})):COS[tab].map(k=>({...k,cat:tab}));
+  $('items').replaceChildren(...list.map(k=>{const b=document.createElement('button'),has=owned(k),pr=PRICE(k);b.className='it r'+rar(k)+(cos[tab]===k.id?' on':'')+(has?'':' lk');b.dataset.e=IEMO[tab]||'';
     if(tab==='color'){const i=document.createElement('i');i.style.background=k.mat==='vapor'?'linear-gradient(90deg,#ff7ad9,#5ad8ff)':k.mat==='glitch'?'repeating-linear-gradient(0deg,#101418 0 3px,#5cff8a 3px 5px,#ff4fd8 5px 6px)':k.mat==='camo'?'radial-gradient(circle at 30% 30%,#7a6a40 0 25%,#3a4a26 26% 55%,#5a6a3a 56%)':'#'+k.c.toString(16).padStart(6,'0');b.append(i)}
     const n=document.createElement('span');n.textContent=(k.star?'★ ':'')+tx(k.n);b.append(n);if(!has){const sm=document.createElement('small');sm.className='pr'+(k.x?' xp':'');sm.innerHTML=k.x?xenHTML(k.x):coinHTML(pr);b.append(sm)}
     b.onclick=()=>{if(!has){if(k.x){if(!spendX(k.x))return noXen(b,k.x)}else if(!spend(pr))return noMoney(b,pr);own.push(ikey(k));LS.set('ufo_own',own);$('netst').textContent=_t(`Куплено: «${tx(k.n)}»!`,`Purchased: «${tx(k.n)}»!`)}else sfx.zap();cos[tab]=k.id;saveCos();buildPv();drawSkins()};return b}))}
@@ -1406,9 +1574,13 @@ $('olJoin').onclick=()=>{const c=$('olCode').value.toUpperCase().replace(/[^A-Z0
 $('olCode').addEventListener('keydown',e=>{if(e.key==='Enter')$('olJoin').onclick()});
 // ---- экраны главного меню ----
 let mview='vMain';
-function showView(v){mview=v;for(const s of document.querySelectorAll('#menu .view'))s.hidden=s.id!==v;$('menu').classList.toggle('see',v==='vHangar'||v==='vGear');$('menu').classList.toggle('sub',v!=='vMain');$('menu').classList.toggle('wide',v==='vPlay');if(v==='vMis')drawDaily('daily');const el=$(v);if(el)el.scrollTop=0}
-function menuSubs(){if(daily){const n=daily.m.filter(m=>m.done).length,el=$('misSub');el.textContent=daily.all?_t('Все заказы выполнены ✓','All contracts done ✓'):_t(`Выполнено ${n} из ${daily.m.length} · +${MREW} молока за каждый`,`${n} of ${daily.m.length} done · +${MREW} milk each`);el.classList.toggle('hot',!daily.all)}}
-for(const b of document.querySelectorAll('.mnav button[data-v]'))b.onclick=()=>{ac();sfx.tick(4);showView(b.dataset.v)};
+function showView(v){mview=v;SHOP=v==='vShop';if(SHOP&&!SRG)buildSR();for(const s of document.querySelectorAll('#menu .view'))s.hidden=s.id!==v;$('menu').classList.toggle('see',SHOP);$('menu').classList.toggle('shopv',SHOP);$('menu').classList.toggle('home',v==='vMain');$('menu').classList.toggle('sub',v!=='vMain');$('menu').classList.toggle('wide',v==='vPlay');if(v==='vMis')drawDaily('daily');const el=$(v);if(el)el.scrollTop=0}
+function menuSubs(){if(daily){const n=daily.m.filter(m=>m.done).length,el=$('misSub'),bd=$('misBdg');bd.hidden=daily.all;bd.textContent=daily.m.length-n;el.textContent=daily.all?_t('Все заказы выполнены ✓','All contracts done ✓'):_t(`Выполнено ${n} из ${daily.m.length} · +${MREW} молока за каждый`,`${n} of ${daily.m.length} done · +${MREW} milk each`);el.classList.toggle('hot',!daily.all)}}
+for(const b of document.querySelectorAll('#menu [data-v]'))b.onclick=()=>{ac();sfx.tick(4);showView(b.dataset.v)};
+$('mSel').onclick=()=>{ac();sfx.tick(4);if(NET.ok&&!roomCode){showView('vPlay');olStat()}else showView('vSel')};
+$('tMilk').onclick=$('tXen').onclick=()=>{ac();sfx.tick(4);showView('vShop')};$('tLg').onclick=()=>{ac();sfx.tick(4);showView('vMis')};$('tSet').onclick=()=>{ac();sfx.tick(4);showView('vSet')};
+{const o=$('optBs');o.checked=LS.get('ufo_bsnd',true);o.onchange=()=>{LS.set('ufo_bsnd',o.checked);if(!o.checked)humSet(false)}}
+$('netst').onclick=()=>{$('netst').textContent=''};new MutationObserver(()=>{clearTimeout(window.__nst);if($('netst').textContent)window.__nst=setTimeout(()=>{if(state==='menu')$('netst').textContent=''},7000)}).observe($('netst'),{childList:true,characterData:true,subtree:true});
 for(const b of document.querySelectorAll('#menu .back,#menu [data-go]'))b.onclick=()=>{sfx.tick(3);showView('vMain')};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&state==='menu'&&!$('menu').hidden&&mview!=='vMain')showView('vMain')});
 setTimeout(()=>{const o=$('optRec');o.checked=LS.get('ufo_rec',true);o.onchange=()=>LS.set('ufo_rec',o.checked);if(!REC.ok)$('optRecL').hidden=true});
@@ -1435,7 +1607,7 @@ function tutTick(dt){if(!TUT.on||!me||state!=='play')return;TUT.t+=dt;TUT.tg=nul
   else if(s===2){if(me.cd>pcd()-1||TUT.t>14)done=true}
   if(done){TUT.step++;TUT.t=0;sfx.zap();vibe(20);if(TUT.step>=TSTEPS.length){TUT.on=false;LS.set('ufo_tut',1);document.body.classList.remove('tlock');addCoins(100);banner(_t('Ты готов, пилот!','You are ready, pilot!'),_t('+100 молока. Гаджеты — в «Снаряжении», скины — в ангаре','+100 milk. Gadgets are in «Gear», skins in the hangar'));sfx.lvl()}tutDraw()}}
 $('nudge').onclick=()=>{LS.set('ufo_nudge',1);mtab='hangar';$('toHangar').onclick()};
-$('toHangar').onclick=()=>{if(NET.on)netLeave();$('netst').textContent='';drawDaily('daily');state='menu';if(me){killMesh(me);me.el.remove();ufos=ufos.filter(u=>u!==me);me=null}$('end').hidden=true;$('menu').hidden=false;showView(mtab==='hangar'?'vHangar':'vMain');mtab='';drawSkins()};
+$('toHangar').onclick=()=>{if(NET.on)netLeave();$('netst').textContent='';drawDaily('daily');state='menu';if(me){killMesh(me);me.el.remove();ufos=ufos.filter(u=>u!==me);me=null}$('end').hidden=true;$('menu').hidden=false;showView(mtab==='hangar'?'vShop':'vMain');mtab='';drawSkins()};
 buildPv();for(const b of $('tabs').children)b.onclick=()=>{tab=b.dataset.k;drawSkins()};drawSkins();setAuto(autoBeam);
 $('go').onclick=start;$('again').onclick=start;$('nm').addEventListener('keydown',e=>{if(e.key==='Enter')start()});
 addEventListener('resize',()=>{W=innerWidth;H=innerHeight;camera.aspect=W/H;camera.updateProjectionMatrix();R.setSize(W,H);composer.setSize(W,H)});
@@ -1594,7 +1766,7 @@ document.addEventListener('visibilitychange',()=>{if(NET.on)netSend({t:'vis',hid
 $('goOn').onclick=()=>{if(roomCode)netJoin('code',roomCode);else{ac();sfx.tick(4);showView('vPlay');olStat()}};$('goFr').onclick=()=>netJoin('new');
 function netInit(){if(NET.ok){$('goOn').disabled=false;$('goFr').disabled=false;if(roomCode)setPlay(_t(`Войти в комнату ${roomCode}`,`Join room ${roomCode}`),_t('тебя позвал друг','a friend invited you'));else drawSel();if(roomCode){$('inv').hidden=false;$('inv').textContent=_t(`Друг зовёт тебя в комнату ${roomCode}. Жми «Войти» — полетите вместе.`,`A friend invited you to room ${roomCode}. Press «Join» to fly together.`)}}
   else{$('goOn').hidden=true;$('goFr').hidden=true;$('go').className='btn play';$('go').replaceChildren();$('goOn').after($('go'));drawSel()}}
-if(location.hash==='#dbg')window.__g={me:()=>me,ufos:()=>ufos,mines:()=>mines,rt:v=>roundT=v,net:()=>NET,st:()=>state,mode:()=>mode,map:()=>map,kb:()=>kb,strikes:()=>strikes,MUS:()=>MUS,ev:(k,...a)=>gx(k,...a),cr:(a,b)=>crash(a,b),clips:()=>CLIPS.length};window.__ok=1;$('go').disabled=false;netInit();applyMap(selMap==='random'?'farm':selMap);drawSel();{const o=$('optMus');o.checked=MUS.on;o.onchange=()=>setMusic(o.checked)}
+if(location.hash==='#dbg')window.__g={me:()=>me,ufos:()=>ufos,mines:()=>mines,rt:v=>roundT=v,net:()=>NET,st:()=>state,mode:()=>mode,map:()=>map,kb:()=>kb,strikes:()=>strikes,MUS:()=>MUS,ev:(k,...a)=>gx(k,...a),cr:(a,b)=>crash(a,b),clips:()=>CLIPS.length,pv:()=>pv};window.__ok=1;$('go').disabled=false;netInit();applyMap(selMap==='random'?'farm':selMap);drawSel();{const o=$('optMus');o.checked=MUS.on;o.onchange=()=>setMusic(o.checked)}
 let last=performance.now();
 R.setAnimationLoop(now=>{const raw=Math.min(.25,(now-last)/1000),dt=Math.min(.033,raw);last=now;const ts=slowT>0?.3:1;slowT-=dt;if(NET.on){if(NET.host){let r=raw;while(r>1e-4){const s=Math.min(.033,r);update(s);r-=s}}else update(raw)}else if(!PAUSED)update(dt*ts);render(dt);recFrame();hud(dt);adapt(dt)});
 }
