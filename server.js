@@ -34,7 +34,7 @@ const server = http.createServer((req, res) => {
 const ALPH = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 function newCode() { let c; do { c = ''; for (let i = 0; i < 5; i++) c += ALPH[Math.floor(Math.random() * ALPH.length)]; } while (rooms.has(c)); return c; }
 const cleanCode = s => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
-const cleanName = s => (String(s || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 14)) || 'Пилот';
+const cleanName = s => (String(s || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 14)) || 'Pilot';
 
 function makeRoom(code, pub) { const r = { code, pub, members: new Map(), host: null, lastSnap: Date.now() }; rooms.set(code, r); return r; }
 
@@ -65,7 +65,7 @@ function leave(m) {
 
 const wss = new WebSocketServer({ server, maxPayload: 256 * 1024 });
 wss.on('connection', ws => {
-  const m = { ws, pid: 'p' + (nextPid++), name: 'Пилот', cos: {}, room: null, lastIn: Date.now(), hidden: false };
+  const m = { ws, pid: 'p' + (nextPid++), name: 'Pilot', cos: {}, room: null, lastIn: Date.now(), hidden: false };
   ws.isAlive = true; ws.on('pong', () => ws.isAlive = true);
   ws.on('message', raw => {
     let d; try { d = JSON.parse(raw); } catch (e) { return; }
