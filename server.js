@@ -74,7 +74,7 @@ wss.on('connection', ws => {
       if (r) leave(m);
       m.name = cleanName(d.name);
       const c = d.cos || {};
-      m.cos = { shape: String(c.shape || 'classic').slice(0, 12), pilot: String(c.pilot || 'green').slice(0, 12), beam: String(c.beam || 'normal').slice(0, 12), color: Math.max(0, Math.min(9, c.color | 0)) };
+      m.cos = { shape: String(c.shape || 'classic').slice(0, 12), pilot: String(c.pilot || 'green').slice(0, 12), beam: String(c.beam || 'normal').slice(0, 12), color: Math.max(0, Math.min(9, c.color | 0)), gad: String(c.gad || 'dash').slice(0, 12), up: [0, 1, 2].map(i => Math.max(0, Math.min(3, (Array.isArray(c.up) ? c.up[i] : 0) | 0))) };
       let room = null;
       if (d.mode === 'quick') {
         for (const x of rooms.values()) if (x.pub && x.members.size < MAX && (!room || x.members.size > room.members.size)) room = x;
