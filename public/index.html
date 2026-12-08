@@ -276,7 +276,13 @@ body:has(#menu:not([hidden])) #hud,body:has(#menu:not([hidden])) #touch{visibili
 #menu .chips.pics button:hover:not(:disabled){transform:translateY(-3px);border-color:rgba(92,255,138,.55)}
 #menu .chips.pics button.on{border-color:#5cff8a;box-shadow:0 0 0 1px #5cff8a,0 0 26px rgba(92,255,138,.35)}
 #menu .chips.pics button.on::before{content:'✓';position:absolute;left:8px;top:8px;z-index:1;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#5cff8a;color:#06210f;font:700 15px Rubik,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.5)}
-#menu .chips.pics button.soon .pic{filter:grayscale(.35) brightness(.75)}
+#menu .chips.pics button.soon .pic{filter:grayscale(.35) brightness(.75)}#menu .chips button.soon{cursor:help}
+.mrule{margin-top:10px;padding:10px 14px;border-radius:12px;background:rgba(92,255,138,.08);border:1px solid rgba(92,255,138,.3);text-align:left}
+.mrule b{display:block;font:400 15px 'Russo One',sans-serif;color:#5cff8a;margin-bottom:4px}
+.mrule ul{margin:0;padding-left:18px;display:grid;grid-template-columns:1fr 1fr;gap:3px 22px}.mrule li{font:500 13px/1.35 Rubik,sans-serif;color:#dfe5ff}
+.mapnote{margin-top:8px;padding:8px 12px;border-radius:10px;background:rgba(255,210,63,.12);border:1px solid rgba(255,210,63,.45);font:500 13px/1.35 Rubik,sans-serif;color:#ffe8a0;text-align:left}.mapnote[hidden]{display:none}
+@media (max-aspect-ratio:1/1){.mrule ul{grid-template-columns:1fr}.mrule li{font-size:12px}}
+@media (max-height:620px) and (min-aspect-ratio:1/1){.mrule{margin-top:6px;padding:6px 10px}.mrule b{font-size:12px;margin-bottom:2px}.mrule li{font-size:11px}}
 #menu .chips.pics button[data-id=classic] .pic{background-image:url(assets/cards/m-classic.svg)}
 #menu .chips.pics button[data-id=chaos] .pic{background-image:url(assets/cards/m-chaos.svg)}
 #menu .chips.pics button[data-id=kotb] .pic{background-image:url(assets/cards/m-kotb.svg)}
@@ -329,6 +335,8 @@ body:has(#menu:not([hidden])) #hud,body:has(#menu:not([hidden])) #touch{visibili
 .codein .btn2{flex:none;width:auto;padding:0 18px}
 #bPause{position:absolute;right:12px;top:10px;width:42px;height:42px;display:grid;place-items:center;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(10,14,34,.6);pointer-events:auto;cursor:pointer}
 #hud #lb{top:60px}
+#bZoom{position:absolute;right:62px;top:10px;width:42px;height:42px;display:grid;place-items:center;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(10,14,34,.6);pointer-events:auto;cursor:pointer;padding:0;min-height:0}
+#bZoom svg{width:20px;height:20px;fill:none;stroke:#e6ebff;stroke-width:2.2;stroke-linecap:round}#bZoom i{position:absolute;right:2px;bottom:1px;font:600 9px Rubik,sans-serif;font-style:normal;color:#5cff8a}body.clip #bZoom{display:none}
 #menu #olFind{position:sticky;bottom:8px;z-index:2;box-shadow:0 10px 30px rgba(0,0,0,.6)}
 body.clip #bPause{display:none}
 /* ===== Телефон: компактный HUD и кнопки ===== */
@@ -343,6 +351,7 @@ body.tch #hud #mm{width:82px;height:82px;margin-top:5px;border-radius:10px}
 body.tch #hud #timer{top:6px;font-size:22px}
 body.tch #hud #tsc{top:34px;font-size:10px;padding:1px 8px}body.tch #hud #tsc b{font-size:11px}
 body.tch #hud #bPause{right:max(8px,env(safe-area-inset-right));top:8px;width:34px;height:34px;border-radius:10px}body.tch #hud #bPause svg{width:18px;height:18px}
+body.tch #hud #bZoom{right:calc(max(8px,env(safe-area-inset-right)) + 40px);top:8px;width:34px;height:34px;border-radius:10px}body.tch #hud #bZoom svg{width:16px;height:16px}
 body.tch #hud #lb{right:max(10px,env(safe-area-inset-right));top:48px;font-size:10.5px;line-height:1.35}
 body.tch #hud #feed{top:118px;font-size:10px;gap:2px}body.tch #hud #feed div{padding:2px 7px;max-width:46vw}
 body.tch #hud #ev{top:58px;padding:5px 10px;font-size:13px;max-width:62vw}
@@ -405,9 +414,9 @@ body.tch #tut{top:auto;bottom:190px;font-size:15px;padding:6px 10px;width:min(42
 <div id="tl" hidden><div id="score">0</div><div id="lvl"></div>
 <div class="bar"><span data-t="shield">Shield</span><div class="meter"><i id="sh"></i></div></div>
 <div class="bar"><span data-t="hold">Hold</span><div class="meter" id="cg"><i id="cgi"></i></div></div><div id="pc"></div><div id="chl" hidden></div><div id="pw" hidden></div><canvas id="mm" width="300" height="300"></canvas><button id="bInv" hidden>+ Invite a friend</button></div><div id="arr"><i></i><span></span></div>
-<div id="timer" hidden>3:00</div><div id="tsc" hidden></div><button id="bClip" hidden data-t="clip">● Clip 20s</button><button id="bCine" hidden>🎬</button><div id="rcam" hidden></div><div id="wait" hidden></div><div id="wm" data-t="wm">OPERATION MOO<small>play free — link in bio</small></div><div id="lb"></div><button id="bPause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button><div id="feed"></div><div id="unl" hidden></div>
+<div id="timer" hidden>3:00</div><div id="tsc" hidden></div><button id="bClip" hidden data-t="clip">● Clip 20s</button><button id="bCine" hidden>🎬</button><div id="rcam" hidden></div><div id="wait" hidden></div><div id="wm" data-t="wm">OPERATION MOO<small>play free — link in bio</small></div><div id="lb"></div><button id="bZoom" aria-label="Zoom"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.5 10.5h6"/></svg><i id="zLab"></i></button><button id="bPause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button><div id="feed"></div><div id="unl" hidden></div>
 <div id="ev" hidden><b id="evt"></b><small id="evd"></small></div>
-<div id="hint" hidden data-t="hint">WASD — fly · Space — beam · E — pulse · Q — gadget · 1–6 — emotes · M — music</div>
+<div id="hint" hidden data-t="hint">WASD — fly · Space — beam · E — pulse · Q — gadget · 1–6 — emotes · Z, wheel — zoom out · M — music</div>
 <div id="touch"><div id="jzone"></div><div id="joy"><i></i></div><button id="bGad">DASH</button><button id="bAuto">AUTO</button><button id="bPulse" data-t="pulse">PULSE</button><button id="bBeam" data-t="beam">BEAM</button><button id="bEmo">😀</button><div id="emo" hidden></div></div><div id="tut" hidden></div>
 </div>
 <div class="ov" id="menu">
@@ -454,8 +463,8 @@ body.tch #tut{top:auto;bottom:190px;font-size:15px;padding:6px 10px;width:min(42
 </nav>
 </section>
 <section class="view" id="vPlay" hidden><div class="vh"><button class="back" data-t="back">Back</button><h2 data-t="olT">Online game</h2><div class="olstat" id="olstat"></div></div>
-<div class="olg"><div class="olc olm"><div class="sl"><em>1</em><span data-t="sMode">Mode</span></div><div class="chips pics" id="modes2"></div></div>
-<div class="olc olp"><div class="sl"><em>2</em><span data-t="sMap">Map</span></div><div class="chips pics mapc" id="maps2"></div></div>
+<div class="olg"><div class="olc olm"><div class="sl"><em>1</em><span data-t="sMode">Mode</span></div><div class="chips pics" id="modes2"></div><div class="mrule" id="mRule"></div></div>
+<div class="olc olp"><div class="sl"><em>2</em><span data-t="sMap">Map</span></div><div class="chips pics mapc" id="maps2"></div><div class="mapnote" id="mapNote" hidden></div></div>
 <div class="olc ola"><div class="sl"><em>3</em><span data-t="sSrv">Server</span></div><div class="chips srv" id="srvs"></div>
 <button class="btn play" id="olFind"><b data-t="olFind">Find a game</b><small data-t="olFindS">Quick match with players on this mode</small></button>
 <div class="row2"><button class="btn2" id="olNew" data-t="olNew">Room for friends</button><button class="btn2" id="olSolo" data-t="go">Solo game</button></div>
@@ -512,7 +521,7 @@ body.tch #tut{top:auto;bottom:190px;font-size:15px;padding:6px 10px;width:min(42
 <script>
 (function(){var l=null;try{l=localStorage.getItem('ufo_lang')}catch(e){}if(!l)l=/^ru\b|^ru-/i.test(navigator.language||'')?'ru':'en';window.LANG=l==='ru'?0:1;
 document.documentElement.lang=l;if(l!=='ru')return;
-var R={shield:'Щит',hold:'Трюм',clip:'● Клип 20 с',clipT:'Твой клип',cShare:'Поделиться',cSave:'Скачать',cClose:'Закрыть',wm:'ОПЕРАЦИЯ «КОРОВА»<small>играй бесплатно — ссылка в профиле</small>',hint:'WASD — полёт · Пробел — луч · E — импульс · Q — гаджет · 1–6 — эмодзи · M — музыка',pulse:'ИМПУЛЬС',beam:'ЛУЧ',
+var R={shield:'Щит',hold:'Трюм',clip:'● Клип 20 с',clipT:'Твой клип',cShare:'Поделиться',cSave:'Скачать',cClose:'Закрыть',wm:'ОПЕРАЦИЯ «КОРОВА»<small>играй бесплатно — ссылка в профиле</small>',hint:'WASD — полёт · Пробел — луч · E — импульс · Q — гаджет · 1–6 — эмодзи · Z, колесо — отдалить · M — музыка',pulse:'ИМПУЛЬС',beam:'ЛУЧ',
 title:'Операция «Корова»',tag:'Ангар пилота. Собери тарелку и утащи с фермы всё, что мычит.',tShape:'Корпус',tColor:'Окраска',tPilot:'Пилот',tBeam:'Луч',tTrail:'След',tArr:'Появление',tDrop:'Падение',tSet:'★ Наборы',xinfo:'★ — премиум-предметы за Ксенонит. Он даётся за новую лигу (+10), каждый 5-й уровень пилота (+5), 7-й день подарков (+10), космическую корову (+5) и первую победу дня (+2). Покупка Ксенонита за деньги — скоро.',loading:'Загрузка…',goFr:'Позвать друга',go:'Одиночная игра',how:'Как играть',toHangar:'В меню',pTitle:'Пауза',pRes:'Продолжить',pAuto:'Автолуч',pExit:'Выйти в главное меню',pKeys:'Esc или P — пауза · F — весь экран',olT:'Онлайн-игра',sSrv:'Сервер',olFind:'Найти игру',olFindS:'Быстрый подбор игроков на этот режим',olNew:'Комната для друзей',olJoin:'Войти',sScr:'Экран',goS:'Против ботов, работает без интернета',goFrS:'Своя комната и ссылка-приглашение',logo1:'ОПЕРАЦИЯ',logo2:'«КОРОВА»',tagl:'Похищай. Кради. Доставляй.',moo:'МУУ?!',callsign:'Позывной',nSel:'Карта и режим',nHangarS:'Корпус, окраска, луч, пилот, эффекты',nGearS:'Гаджеты и улучшения',nMis:'Заказы и лига',nSet:'Настройки',nSetS:'Звук, управление, язык',nHowS:'Правила и очки',back:'Назад',selOk:'Готово',sLang:'Язык',sCtl:'Управление и звук',optRec:'Запись клипов (кнопка «Клип 20 с»)',mHangar:'Ангар',mGear:'Снаряжение',mMis:'Задания',gGad:'Гаджет — клавиша Q или кнопка рядом с ЛУЧОМ',gUp:'Улучшения — работают всегда',optAuto:'Автолуч: луч включается сам, когда зависаешь над животным',sMode:'Режим',sMap:'Карта',optMus:'Музыка (клавиша M)',
 pts:'<span>Курица <b>5</b></span><span>Овца <b>10</b></span><span>Свинья <b>15</b></span><span>Корова <b>25</b></span><span>Фермер <b>40</b></span><span>Трактор <b>80</b></span>',
 rules:'<li>Держи луч над животным — оно взлетит и будет болтаться. Отпустишь — упадёт.</li><li>Полный трюм вези под корабль-матку в центре (на карте — «Б»). Разгрузка идёт по одному: чем дольше стоишь, тем выше множитель.</li><li><b>Импульс</b> (E, Shift или кнопка) оглушает тарелки рядом и вытряхивает груз из их трюма. Подбирай чужое!</li><li>Кто тебя обокрал — <b>обидчик</b>. Ударь его импульсом — бонус за месть.</li><li><b>Бонусы</b> — светящиеся кристаллы, которые корабль-матка сбрасывает над полями. Просто пролети сквозь кристалл: магнит, турбо или пузырь-щит. Их видно на карте ромбиками.</li><li>Очки за все раунды открывают корпуса, цвета, пилотов и лучи в ангаре.</li><li>Каждый день — три новых задания. Выполнил все — серия дней растёт.</li><li><b>Клип</b> (кнопка вверху или C) прячет интерфейс и замедляет яркие моменты — удобно записывать видео.</li><li>Говорят, иногда где-то в глуши бродит космическая корова…</li>'};
@@ -560,6 +569,11 @@ const PERS=[{tag:'вор',steal:2.4,aggr:.55},{tag:'собиратель',steal:
 let secretT=-1,clip=false,slowT=0,challenge=0,chBeat=false;const ART_URL='https://claude.ai/artifact/CCYr87yDiHgCERhyeEG4q3';
 function slowmo(d=.8){if(clip)slowT=Math.max(slowT,d)}
 let crHint=0,shake=0,rings=[],crates=[],crateT=20,kingPrev=null,feedN=0;
+const RULES={classic:[L('Лови животных лучом и отвози на большой корабль в центре карты','Grab animals with your beam and fly them to the big mothership in the middle'),L('С каждым уровнем луч тянет животных тяжелее: от кур до тракторов','Every level your beam lifts heavier things: from chickens to tractors'),L('Импульсом выбиваешь груз из чужой тарелки и забираешь себе','Your pulse knocks cargo out of rival saucers so you can grab it'),L('3 минуты. Побеждает тот, кто привёз больше всех','3 minutes. Most points delivered wins')],
+  chaos:[L('Животных на карте в 1,6 раза больше','1.6× more animals on the map'),L('Импульс и гаджеты перезаряжаются вдвое быстрее','Pulse and gadgets recharge twice as fast'),L('Ящики с бонусами падают каждые 7–11 секунд','Power-up crates drop every 7–11 seconds'),L('3 минуты сплошной драки','3 minutes of nonstop brawling')],
+  kotb:[L('На карте один золотой Мега-луч','There is one golden Mega Beam on the map'),L('Забери его: радиус ×1,7, сила ×2 и +2 очка каждую секунду','Take it: radius ×1.7, power ×2 and +2 points every second'),L('Владельца видно всем — на него начинается охота','Everyone can see the holder, so the hunt is on'),L('Ударь владельца импульсом, и Мега-луч выпадет','Pulse the holder to make the Mega Beam drop')],
+  team:[L('Две команды: Пятнистые против Рогатых','Two teams: Spotted vs Horned'),L('Очки всех игроков команды складываются','Every teammate’s points add up'),L('Импульс не бьёт своих: прикрывай союзников','Your pulse can’t hit teammates, so cover them'),L('Побеждает команда с большим счётом','The team with more points wins')],
+  sudden:[L('Всего 90 секунд, все стартуют с 1-го уровня','Only 90 seconds, everyone starts at level 1'),L('Щит не восстанавливается','Shields never regenerate'),L('Урон ×1,5: пара ударов — и ты сбит','Damage ×1.5: a couple of hits and you are down'),L('Короткий раунд — идеально для клипа','Short round, perfect for a clip')]};
 const MODES=[{id:'classic',n:L('Классика','Classic'),d:L('3 минуты: кто больше привёз на корабль-матку','3 minutes: most points delivered to the mothership wins'),t:180},
   {id:'chaos',n:L('Хаос','Chaos'),d:L('Импульсы и гаджеты перезаряжаются вдвое быстрее, животных больше','Pulses and gadgets recharge twice as fast, more animals'),t:180},
   {id:'kotb',n:L('Король Луча','King of the Beam'),d:L('На карте один Мега-луч. Захвати и держи: он тянет всё и даёт +2 очка в секунду','One Mega Beam on the map. Grab it and hold it: it lifts anything and gives +2 points per second'),t:180},
@@ -576,7 +590,7 @@ const MDef=()=>MODES.find(m=>m.id===mode)||MODES[0],pcd=()=>mode==='chaos'?PCD/2
 
 // ============ SCENE ============
 const R=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
-R.setPixelRatio(Math.min(devicePixelRatio||1,1.6));R.setSize(W,H);R.domElement.id='c';document.body.prepend(R.domElement);
+const COARSE=matchMedia('(pointer:coarse)').matches;R.setPixelRatio(Math.min(devicePixelRatio||1,COARSE?1.3:1.6));R.setSize(W,H);R.domElement.id='c';document.body.prepend(R.domElement);
 R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.15;
 const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x101a3c,140,480);const TINT=[],GMAT=[];let STARS=null;
 const SKYU={c1:{value:new THREE.Color(.08,.12,.27)},c2:{value:new THREE.Color(.02,.03,.1)},gc:{value:new THREE.Color(.25,.3,.5)}};
@@ -588,7 +602,7 @@ const sky=new THREE.Mesh(new THREE.SphereGeometry(1400,32,16),new THREE.ShaderMa
   const st=new THREE.Points(g,new THREE.PointsMaterial({color:0xcfd8ff,size:1.6,sizeAttenuation:false,fog:false}));sky.add(st);STARS=st}
 const moon=new THREE.Mesh(new THREE.SphereGeometry(40,24,16),new THREE.MeshBasicMaterial({color:new THREE.Color(1.6,1.6,1.4),fog:false,toneMapped:false}));scene.add(moon);const MOONDIR=new THREE.Vector3(.5,.45,-.7).normalize();
 const HEMI=new THREE.HemisphereLight(0x8496d8,0x2a3a22,1.35);HEMI.userData.b=1.35;scene.add(HEMI);
-const mL=new THREE.DirectionalLight(0xb4c6ff,1.9);mL.castShadow=true;mL.shadow.mapSize.set(2048,2048);mL.shadow.bias=-.0005;mL.shadow.normalBias=.5;
+const mL=new THREE.DirectionalLight(0xb4c6ff,1.9);mL.castShadow=true;mL.shadow.mapSize.set(COARSE?1024:2048,COARSE?1024:2048);mL.shadow.bias=-.0005;mL.shadow.normalBias=.5;
 {const c=mL.shadow.camera;c.left=-90;c.right=90;c.top=90;c.bottom=-90;c.near=10;c.far=600}scene.add(mL,mL.target);
 const composer=new EffectComposer(R);composer.addPass(new RenderPass(scene,camera));const bloom=new UnrealBloomPass(new THREE.Vector2(W/2,H/2),.75,.5,.72);composer.addPass(bloom);composer.addPass(new OutputPass());let useBloom=true;
 
@@ -904,8 +918,10 @@ const SYN={moo:()=>{tone(150,.7,'sawtooth',.05,100);tone(152,.7,'sawtooth',.04,9
   hey:()=>tone(260,.3,'sawtooth',.05,180),shot:()=>noise(.16,.35,3000),zap:()=>{tone(700,.12,'triangle',.1,1500)},deliver:()=>{[523,659,784,1046].forEach((f,i)=>tone(f,.2,'triangle',.1,null,i*.09))},lvl:()=>{[392,523,659,784,1046].forEach((f,i)=>tone(f,.22,'square',.05,null,i*.08))},
   crash:()=>{noise(.8,.4,900);tone(300,.8,'sawtooth',.08,60)},thud:()=>noise(.12,.25,400),pulse:()=>{tone(180,.45,'sawtooth',.12,40);noise(.35,.3,1200)},stun:()=>{tone(900,.5,'square',.04,200)},steal:()=>{[700,520,380].forEach((f,i)=>tone(f,.14,'square',.05,null,i*.09))},tick:n=>tone(420+n*28,.07,'triangle',.06),pw:()=>{[523,784,1046,1318].forEach((f,i)=>tone(f,.15,'sine',.09,null,i*.06))},revenge:()=>{[392,494,587,784].forEach((f,i)=>tone(f,.18,'sawtooth',.06,null,i*.07))},dash:()=>{tone(300,.25,'sawtooth',.06,900);noise(.2,.15,2500)},boost:()=>{tone(300,.35,'sawtooth',.06,1400);tone(600,.3,'triangle',.05,1800,.05)},thunder:v=>{noise(2.4,.5*(v||1),220);noise(.3,.35*(v||1),3500)},ev:()=>{[659,523,784].forEach((f,i)=>tone(f,.2,'triangle',.1,null,i*.14))}};
 const rr=(a,b)=>a+Math.random()*(b-a);
-const sfx={moo:()=>ps(['moo1','moo2','moo3','moo4'],.34,rr(.94,1.1))||SYN.moo(),oink:()=>ps(['oink1','oink2','oink3'],.3,rr(.95,1.1))||SYN.oink(),baa:()=>ps(['baa1','baa2','baa3'],.3,rr(.95,1.1))||SYN.baa(),cluck:()=>ps(['cluck1','cluck2','cluck3'],.26,rr(.95,1.1))||SYN.cluck(),
-  hey:()=>ps('boing',.22,rr(.8,.95))||SYN.hey(),shot:()=>ps('shot',.22,rr(.9,1.1))||SYN.shot(),zap:()=>ps('zap',.26,rr(.95,1.08))||SYN.zap(),deliver:()=>{ps('coin',.3,1.05);ps('deliver',.26)||SYN.deliver()},lvl:()=>{ps('chime',.22);ps('lvl',.26)||SYN.lvl()},
+// голоса животных: не чаще одного раза в 4 с и тише, чтобы не было «гав-му» без конца
+let AVT=0;const av=f=>{const n=performance.now();if(n-AVT<4000)return;AVT=n;f()};
+const sfx={moo:()=>av(()=>ps(['moo1','moo2','moo3','moo4'],.2,rr(.94,1.1))||SYN.moo()),oink:()=>av(()=>ps(['oink1','oink2','oink3'],.18,rr(.95,1.1))||SYN.oink()),baa:()=>av(()=>ps(['baa1','baa2','baa3'],.18,rr(.95,1.1))||SYN.baa()),cluck:()=>av(()=>ps(['cluck1','cluck2','cluck3'],.16,rr(.95,1.1))||SYN.cluck()),
+  hey:()=>av(()=>ps('boing',.18,rr(.8,.95))||SYN.hey()),start:()=>{ps('boom',.4,.75);setTimeout(()=>ps('beamup',.28,1.2)||SYN.ev(),180);setTimeout(()=>ps('ev',.3),520)},shot:()=>ps('shot',.22,rr(.9,1.1))||SYN.shot(),zap:()=>ps('zap',.26,rr(.95,1.08))||SYN.zap(),deliver:()=>{ps('coin',.3,1.05);ps('deliver',.26)||SYN.deliver()},lvl:()=>{ps('chime',.22);ps('lvl',.26)||SYN.lvl()},
   crash:()=>ps('crash',.5,rr(.9,1.05))||SYN.crash(),thud:()=>ps('thud',.4,rr(.85,1.15))||SYN.thud(),pulse:()=>ps('pulse',.42,rr(.95,1.05))||SYN.pulse(),stun:()=>ps('stun',.3)||SYN.stun(),steal:()=>ps('steal',.3)||SYN.steal(),tick:n=>ps('tick',.24,.9+(n||0)*.07)||SYN.tick(n),
   pw:()=>ps('pw',.3)||SYN.pw(),revenge:()=>ps('revenge',.3)||SYN.revenge(),dash:()=>ps('whoosh',.4,rr(.95,1.1))||SYN.dash(),boost:()=>ps('boost',.28)||SYN.boost(),thunder:v=>ps('boom',.45*(v||1))||SYN.thunder(v),ev:()=>ps('ev',.3)||SYN.ev(),
   win:()=>ps('win',.32),lose:()=>ps('lose',.3),abduct:()=>ps('abduct',.22,rr(.95,1.1))};
@@ -936,8 +952,8 @@ function bed(fc,type,v,q=.7,lfo){const a=AC,s=a.createBufferSource(),f=a.createB
   if(lfo){const l=a.createOscillator(),lg=a.createGain();l.frequency.value=lfo[0];lg.gain.value=lfo[1];l.connect(lg).connect(f.frequency);l.start();o.l=l}MUS.beds.push(o)}
 function hum2(hz,v){const a=AC,o=a.createOscillator(),f=a.createBiquadFilter(),g=a.createGain();o.type='sawtooth';o.frequency.value=hz;f.type='lowpass';f.frequency.value=220;g.gain.value=v;o.connect(f).connect(g).connect(MUS.ag);o.start();MUS.beds.push({s:o})}
 function ambSet(id){for(const b of MUS.beds){try{b.s.stop();if(b.l)b.l.stop()}catch(e){}}MUS.beds=[];MUS.ev={};
-  if(id==='farm'){const go=()=>{if(MUS.cur!==id||MUS.beds.length)return;if(!SB.night)return void setTimeout(go,600);const a=AC,s=a.createBufferSource(),g=a.createGain();s.buffer=SB.night;s.loop=true;s.loopStart=.06;s.loopEnd=SB.night.duration-.06;g.gain.value=0;g.gain.setTargetAtTime(.2,a.currentTime,1.2);s.connect(g).connect(MUS.ag);s.start(0,.06);MUS.beds.push({s})};go()}}
-const AMB={farm:[[16,34,(t,D)=>ps('owl',.16,rr(.95,1.05),D,2500)],[20,42,(t,D)=>ps('dog',.09,rr(.95,1.05),D,1200)],[14,30,(t,D)=>ps('mooh',.1,rr(.9,1.05),D,900)]]};
+  if(id==='farm'){const go=()=>{if(MUS.cur!==id||MUS.beds.length)return;if(!SB.night)return void setTimeout(go,600);const a=AC,s=a.createBufferSource(),g=a.createGain();s.buffer=SB.night;s.loop=true;s.loopStart=.06;s.loopEnd=SB.night.duration-.06;g.gain.value=0;g.gain.setTargetAtTime(.12,a.currentTime,1.2);s.connect(g).connect(MUS.ag);s.start(0,.06);MUS.beds.push({s})};go()}}
+const AMB={farm:[]};
 function musicSet(id){const a=mbus();if(!a)return;if(a.state==='suspended')a.resume();if(MUS.cur===id)return;MUS.cur=id;MUS.step=0;MUS.nt=a.currentTime+.15;
   MUS.g.gain.cancelScheduledValues(a.currentTime);MUS.g.gain.setValueAtTime(0,a.currentTime);MUS.g.gain.setTargetAtTime(MUS.on?MUSV:0,a.currentTime+.1,.5);MUS.ag.gain.setTargetAtTime(muted?0:1,a.currentTime,.3);ambSet(id);if(!MUS.tm)MUS.tm=setInterval(musTick,60)}
 function musTick(){const a=AC;if(!a||!MUS.cur)return;const S=SONGS[MUS.cur],sp=60/S.bpm/4;if(MUS.nt<a.currentTime-.05)MUS.nt=a.currentTime+.05;
@@ -1000,7 +1016,7 @@ function feed(t,c='#fff'){const f=$('feed'),d=document.createElement('div');d.te
 function onSteal(w,v,t){if(w.bot&&Math.random()<.3)emote(w,pick([0,4,1]));w.stats.stole++;v.stats.lost++;pev(w,'mprog','stole');pev(w,'slow',.7);pev(v,'slow',.9);
   setRival(v,w);pev(v,'feed',L(`${w.name} утащил твою ${T[t].n[0].toLowerCase()}!`,`${w.name} stole your ${T[t].n[1].toLowerCase()}!`),'#ff6b6b');pev(v,'sfx','steal');
   pev(w,'feed',L(`Ты увёл ${T[t].n[0].toLowerCase()} у ${v.name}`,`You snatched a ${T[t].n[1].toLowerCase()} from ${v.name}`),'#5cff8a')}
-function drop(v,t,nx,nz){const e=spawn(t,v.x+rnd(-2,2),v.z+rnd(-2,2));e.y=UY-3;e.vx=nx*rnd(5,13)+rnd(-4,4);e.vz=nz*rnd(5,13)+rnd(-4,4);e.vy=rnd(1,6);e.sx=rnd(-13,13);e.sz=rnd(-13,13);e.st='air';e.from=v;if(Math.random()<.5){gx('s',e.x,UY-1,e.z,pick(CRY[t]||CRY.cow),'#fff',22,90);gx('n',VOICE[t],e.x,e.z,80)}return e}
+function drop(v,t,nx,nz){const e=spawn(t,v.x+rnd(-2,2),v.z+rnd(-2,2));e.y=UY-3;e.vx=nx*rnd(5,13)+rnd(-4,4);e.vz=nz*rnd(5,13)+rnd(-4,4);e.vy=rnd(1,6);e.sx=rnd(-13,13);e.sz=rnd(-13,13);e.st='air';e.from=v;if(Math.random()<.5){gx('s',e.x,UY-1,e.z,pick(CRY[t]||CRY.cow),'#fff',22,90);if(Math.random()<.3)gx('n',VOICE[t],e.x,e.z,50)}return e}
 function pulse(u){if(!u||!u.alive||u.cd>0||u.stun>0)return;u.cd=pcd();gx('r',u.x,u.z,u.c);burst(u.x,UY-1,u.z,hexc(u),18,10);if((u.cos||{}).skin==='glitch')gx('gl',u.pid);
   gx('n','pulse',u.x,u.z,110);pev(u,'shake',.35);let hit=0;
   for(const v of ufos){if(v===u||!v.alive||mate(u,v))continue;const dx=v.x-u.x,dz=v.z-u.z,d=hyp(dx,dz)||1;if(d>PR)continue;const nx=dx/d,nz=dz/d;v.vx+=nx*45;v.vz+=nz*45;if(v.remote)pev(v,'kick',nx*45,nz*45);
@@ -1097,10 +1113,10 @@ function renderModes(t,dt,f){
 function teamHud(){const e=$('tsc');let h;if(mode==='team'){const s=[0,0];for(const u of ufos)s[u.team|0]+=u.score;h=`<b style="color:${TEAMS[0].c}">${tx(TEAMS[0].n)} ${s[0]}</b> : <b style="color:${TEAMS[1].c}">${s[1]} ${tx(TEAMS[1].n)}</b>`}
   else h=tx(MDef().n)+' · '+tx((MAPS.find(m=>m.id===map)||MAPS[0]).n);if(e._h!==h){e._h=h;e.innerHTML=h}}
 let selMode=LS.get('ufo_mode','classic'),selMap=LS.get('ufo_map','farm');if(!MAPS.some(m=>m.id===selMap))selMap='farm';if(!MODES.some(m=>m.id===selMode))selMode='classic';
-function drawSel(){const chip=(it,on,fn)=>{const b=document.createElement('button'),nb=document.createElement('b');nb.textContent=tx(it.n);b.append(nb);if(it.d){const sm=document.createElement('small');sm.textContent=tx(it.d);b.append(sm)}b.dataset.id=it.id;b.title=tx(it.d||it.n);const pic=document.createElement('i');pic.className='pic';b.prepend(pic);if(it.soon){b.disabled=true;b.classList.add('soon');b.dataset.soon=_t('Скоро','Soon')}b.classList.toggle('on',on);b.onclick=fn;return b};
+function drawSel(){const chip=(it,on,fn)=>{const b=document.createElement('button'),nb=document.createElement('b');nb.textContent=tx(it.n);b.append(nb);if(it.d){const sm=document.createElement('small');sm.textContent=tx(it.d);b.append(sm)}b.dataset.id=it.id;b.title=tx(it.d||it.n);const pic=document.createElement('i');pic.className='pic';b.prepend(pic);if(it.soon){b.classList.add('soon');b.dataset.soon=_t('В разработке','In progress');b.setAttribute('aria-disabled','true')}b.classList.toggle('on',on);b.onclick=fn;return b};
   for(const id of['modes','modes2'])$(id).replaceChildren(...MODES.map(m=>chip(m,m.id===selMode,()=>{selMode=m.id;LS.set('ufo_mode',m.id);drawSel();sfx.tick(3)})));
-  for(const id of['maps','maps2'])$(id).replaceChildren(...[...MAPS,...SOON].map(m=>chip(m,m.id===selMap,()=>{selMap=m.id;LS.set('ufo_map',m.id);if(m.id!=='random')applyMap(m.id);drawSel();sfx.tick(5)})));
-  const M=MODES.find(m=>m.id===selMode),P=MAPS.find(m=>m.id===selMap);$('mdesc').textContent=tx(M.d)+(P?'. '+tx(P.n)+': '+tx(P.d):'');
+  for(const id of['maps','maps2'])$(id).replaceChildren(...[...MAPS,...SOON].map(m=>chip(m,m.id===selMap,()=>{if(m.soon){const n=$('mapNote');n.hidden=false;n.textContent=_t(`«${tx(m.n)}» ещё строится: свои животные, своя раскладка и механика. Появится в одном из следующих обновлений. Пока играем на Ночной ферме.`,`"${tx(m.n)}" is still being built: its own animals, layout and mechanics. Coming in a future update. For now we play on Night Farm.`);sfx.tick(1);return}$('mapNote').hidden=true;selMap=m.id;LS.set('ufo_map',m.id);if(m.id!=='random')applyMap(m.id);drawSel();sfx.tick(5)})));
+  const M=MODES.find(m=>m.id===selMode),P=MAPS.find(m=>m.id===selMap);{const r=$('mRule'),h=document.createElement('b'),ul=document.createElement('ul');h.textContent=tx(M.n)+' · '+(M.t>=120?M.t/60+' '+_t('мин','min'):M.t+' '+_t('с','s'));for(const x of RULES[M.id]||[]){const li=document.createElement('li');li.textContent=tx(x);ul.append(li)}r.replaceChildren(h,ul)}$('mdesc').textContent=tx(M.d)+(P?'. '+tx(P.n)+': '+tx(P.d):'');
   const sub=tx(M.n)+' · '+(P?tx(P.n):_t('случайная карта','random map'));$('selSub').textContent=sub;if(NET.ok&&!roomCode&&!$('goOn').disabled)setPlay(_t('Играть онлайн','Play online'),sub);if(!NET.ok)setPlay(_t('Начать похищение','Start abducting'),sub,$('go'))}
 function setPlay(a,b,el=$('goOn')){const x=document.createElement('b'),y=document.createElement('small');x.textContent=a;y.textContent=b;el.replaceChildren(x,y)}
 function pickRound(){const fresh=!LS.get('ufo_tut',0)&&totPts()===0;mode=fresh?'classic':selMode;applyMap(fresh?'farm':selMap==='random'?pick(MAPS).id:selMap)}
@@ -1131,7 +1147,7 @@ function hostUpdate(dt){clock+=dt;
   for(const e of ents){if(e.dead)continue;let best=0,hb=null,cover=0;for(const u of ufos){if(!u.alive||!u.beam)continue;const d=hyp(e.x-u.x,e.z-u.z),r=L_(u).R*(1-e.y/UY*.7)+1;if(d<r){cover++;const p=L_(u).str*(1.25-d/r);if(p>best){best=p;hb=u}}}
     if(e.hold&&hb&&hb!==e.hold&&e.y>2){e.from=e.hold;pev(hb,'say',e.x,e.y+2,e.z,L('ПЕРЕХВАТ!','INTERCEPTED!'),'#5cff8a',20);pev(e.hold,'say',e.x,e.y+2,e.z,L('УТАЩИЛИ!','STOLEN!'),'#ff6b6b',20)}
     if(cover>1&&hb&&Math.random()<dt*1.5){pev(hb,'say',e.x,e.y+3,e.z,L('ПЕРЕТЯГИВАНИЕ!','TUG OF WAR!'),'#ffd23f',18);if(e.hold&&e.hold!==hb)pev(e.hold,'say',e.x,e.y+3,e.z,L('ПЕРЕТЯГИВАНИЕ!','TUG OF WAR!'),'#ffd23f',18)}
-    if(hb&&!e.hold&&e.y<1&&Math.random()<.6){gx('n',VOICE[e.t],e.x,e.z,70);if(Math.random()<.6)gx('s',e.x,3,e.z,pick(CRY[e.t]),'#fff',16,70)}
+    if(hb&&!e.hold&&e.y<1&&Math.random()<.6){if(hb===me&&Math.random()<.35)sfx[VOICE[e.t]]();if(Math.random()<.6)gx('s',e.x,3,e.z,pick(CRY[e.t]),'#fff',16,70)}
     e.hold=hb;if(hb)e.lastHold=hb}
   // entities
   for(const e of ents){if(e.dead)continue;const I=T[e.t];
@@ -1174,10 +1190,13 @@ function hostUpdate(dt){clock+=dt;
 // ============ RENDER ============
 const MENUEL=document.getElementById('menu');let vo=0;const PV=new THREE.Vector3(330,22,352);
 const col2=new THREE.Color(),WARM=new THREE.Color(1.6,1.15,.6);
+let ZOOM=Math.min(1.7,Math.max(.85,+LS.get('ufo_zoom',1)||1));function setZoom(z){ZOOM=Math.min(1.7,Math.max(.85,Math.round(z*100)/100));LS.set('ufo_zoom',ZOOM);zLab()}
+addEventListener('wheel',e=>{if(state!=='play'||PAUSED)return;setZoom(ZOOM*(e.deltaY>0?1.08:1/1.08))},{passive:true});
+addEventListener('keydown',e=>{if(state!=='play'||document.activeElement===$('nm'))return;if(e.code==='Minus'||e.code==='NumpadSubtract')setZoom(ZOOM*1.12);else if(e.code==='Equal'||e.code==='NumpadAdd')setZoom(ZOOM/1.12);else if(e.code==='KeyZ'&&!e.repeat)setZoom(ZOOM<1.15?1.35:ZOOM<1.5?1.7:1)});
 const cpos=new THREE.Vector3(),clook=new THREE.Vector3(),cbase=new THREE.Vector3(WS/2,80,WS/2+60);
 function render(dt){for(const m of cnt.keys())cnt.set(m,0);const t=clock;
   const port=W<H,hk=port?1.4:1;const menu=state==='menu';let f=menu?{x:PV.x,z:PV.z,lvl:0}:me||ufos[0]||{x:MS.x,z:MS.z,lvl:0},rc=false;if(!menu&&RCAM&&RCAM.t>0&&me&&!me.alive){const k=byPid(RCAM.pid);if(k&&k.alive){f=k;rc=true}}
-  const ch=(state==='menu'?50:31+LV[f.lvl].R*1.6)*hk*(clip||rc?.62:1);if(menu){const a=t*.12+.4,d=port?50:29;cpos.set(PV.x+Math.sin(a)*d,PV.y+11,PV.z+Math.cos(a)*d);cbase.copy(cpos);clook.set(PV.x,PV.y-2.5,PV.z);if(!vo){vo=1}camera.setViewOffset(W,H,port?0:W*.17,port?H*.27:0,W,H)}
+  const ch=(state==='menu'?50:(31+LV[f.lvl].R*1.6)*ZOOM)*hk*(clip||rc?.62:1);if(menu){const a=t*.12+.4,d=port?50:29;cpos.set(PV.x+Math.sin(a)*d,PV.y+11,PV.z+Math.cos(a)*d);cbase.copy(cpos);clook.set(PV.x,PV.y-2.5,PV.z);if(!vo){vo=1}camera.setViewOffset(W,H,port?0:W*.17,port?H*.27:0,W,H)}
   else{if(vo){vo=0;camera.clearViewOffset();cbase.set(f.x,UY+ch,f.z+ch*.72)}cpos.set(f.x,UY+ch,f.z+ch*.72);cbase.lerp(cpos,1-Math.exp(-dt*4));clook.lerp(V.set(f.x,0,f.z-4),1-Math.exp(-dt*6))}shake=Math.max(0,shake-dt*1.6);const sk=shake*shake*3;camera.position.set(cbase.x+rnd(-sk,sk),cbase.y+rnd(-sk,sk),cbase.z+rnd(-sk,sk));camera.lookAt(clook);
   sky.position.copy(camera.position);moon.position.copy(camera.position).addScaledVector(MOONDIR,1100);
   mL.position.set(f.x+MOONDIR.x*250,MOONDIR.y*250+50,f.z+MOONDIR.z*250);mL.target.position.set(f.x,0,f.z);
@@ -1288,7 +1307,7 @@ function resetWorld(ns){mines=[];for(const u of ufos){killMesh(u);u.el.remove()}
 function start(){if(NET.on)netLeave();const nm=myName();ac();pickRound();resetWorld();
   me=makeUfo(nm,SKINS[cos.color].c,false,0,cos,'L');pl.color.set(SKINS[cos.color].c);ufos.push(me);if(!LS.get('ufo_tut',0)&&totPts()===0){const p=pens[0];me.x=me.nx=(p.x0+p.x1)/2;me.z=me.nz=(p.z0+p.z1)/2}UNAMES.forEach((n,i)=>ufos.push(makeUfo(n,UCOL[i+1],true,i+1,randCos())));roundInit();for(const u of ufos)GX.ar(u.pid);state='play';playUI()}
 function playUI(){loadDaily();chBeat=false;$('chl').hidden=!challenge;$('bClip').hidden=false;$('bCine').hidden=!REC.ok;$('emo').hidden=true;drawClipBtn();$('share').textContent=_t('Бросить вызов другу','Challenge a friend');$('shareTxt').hidden=true;$('again').disabled=false;$('again').textContent=_t('Ещё раунд','One more round');$('bInv').hidden=!NET.on;$('wait').hidden=true;
-  $('menu').hidden=true;$('end').hidden=true;$('tl').hidden=false;$('timer').hidden=false;$('hint').hidden=false;setTimeout(()=>$('hint').hidden=true,9000);recOn();tutStart();{const M=MDef(),P=MAPS.find(m=>m.id===map)||MAPS[0];banner(`${tx(M.n)} · ${tx(P.n)}`,(mode==='team'&&me?_t(`Ты в команде «${tx(TEAMS[me.team|0].n)}». `,`You're on team ${tx(TEAMS[me.team|0].n)}. `):'')+tx(M.d))}$('tsc').hidden=false;sfx.ev();perf.n=0;perf.sum=0}
+  $('menu').hidden=true;$('end').hidden=true;$('tl').hidden=false;$('timer').hidden=false;$('hint').hidden=false;setTimeout(()=>$('hint').hidden=true,9000);recOn();sfx.start();tutStart();{const M=MDef(),P=MAPS.find(m=>m.id===map)||MAPS[0];banner(`${tx(M.n)} · ${tx(P.n)}`,(mode==='team'&&me?_t(`Ты в команде «${tx(TEAMS[me.team|0].n)}». `,`You're on team ${tx(TEAMS[me.team|0].n)}. `):'')+tx(M.d))}$('tsc').hidden=false;sfx.ev();perf.n=0;perf.sum=0}
 function myName(){const nm=($('nm').value.trim()||_t('Пилот','Pilot')).slice(0,14);try{localStorage.setItem('ufo_name',nm)}catch(e){}return nm}
 function endRound(){pauseClose();if(clip)toggleClip();if(REC.on){saveClip(true);recOff()}$('bClip').hidden=true;$('bInv').hidden=true;if(NET.on&&NET.host){NET.ev.push(['end',ufos.map(u=>[u.pid,u.score,u.stats])]);NET.restart=12}if(NET.on){$('again').disabled=true;NET.restart=12}const pl1=[...ufos].sort((a,b)=>b.score-a.score)[0]===me;if(pl1)mprog('win');state='end';drawDaily('daily2');$('feed').replaceChildren();$('unl').hidden=true;humSet(false);me.ctl.x=me.ctl.z=0;me.ctl.beam=false;const all=[...ufos].sort((a,b)=>b.score-a.score);let place=all.indexOf(me)+1;const tsum=[0,0];for(const u of ufos)tsum[u.team|0]+=u.score;const tWin=tsum[0]===tsum[1]?-1:tsum[0]>tsum[1]?0:1;if(mode==='team')place=tWin<0?3:tWin===(me.team|0)?1:5;(place<=3?sfx.win:sfx.lose)();$('tsc').hidden=true;
   $('et').textContent=mode==='team'?(tWin<0?_t('Ничья!','Draw!'):tWin===(me.team|0)?_t('Победа команды!','Your team wins!'):_t('Команда проиграла','Your team lost')):place===1?_t('Ты главный похититель!','You are the top abductor!'):_t(`${place}-е место`,`${place}${['st','nd','rd'][place-1]||'th'} place`);$('es').textContent=_t(`Коров: ${me.stats.cow} · фермеров: ${me.stats.farmer} · тракторов: ${me.stats.tractor} · украл: ${me.stats.stole} · у тебя украли: ${me.stats.lost}`,`Cows: ${me.stats.cow} · farmers: ${me.stats.farmer} · tractors: ${me.stats.tractor} · stolen: ${me.stats.stole} · lost: ${me.stats.lost}`);
@@ -1369,6 +1388,7 @@ for(const b of document.querySelectorAll('.fsbtn,#mFs'))b.onclick=toggleFS;fsLab
 let PAUSED=false;
 function pauseOpen(){if(!(state==='play'||state==='wait')||PAUSED)return;PAUSED=true;for(const k in keys)keys[k]=0;$('pause').hidden=false;$('pnote').textContent=NET.on?_t('Онлайн-игра не останавливается: соперники продолжают играть.','Online games keep running: your rivals are still playing.'):_t('Игра остановлена.','The game is paused.');$('pMus').checked=MUS.on;$('pAuto').checked=autoBeam;fsLabels();sfx.tick(3)}
 function pauseClose(){PAUSED=false;$('pause').hidden=true}
+$('bZoom').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();setZoom(ZOOM<1.15?1.35:ZOOM<1.5?1.7:1);sfx.tick(2)});function zLab(){$('zLab').textContent='×'+(ZOOM<1.15?1:ZOOM<1.5?2:3)}zLab();
 $('bPause').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();pauseOpen()});
 $('pRes').onclick=pauseClose;$('pMus').onchange=e=>setMusic(e.target.checked);$('pAuto').onchange=e=>setAuto(e.target.checked);
 $('pExit').onclick=()=>{pauseClose();if(NET.on)netLeave();toMenu();$('netst').textContent=''};
@@ -1419,7 +1439,7 @@ $('toHangar').onclick=()=>{if(NET.on)netLeave();$('netst').textContent='';drawDa
 buildPv();for(const b of $('tabs').children)b.onclick=()=>{tab=b.dataset.k;drawSkins()};drawSkins();setAuto(autoBeam);
 $('go').onclick=start;$('again').onclick=start;$('nm').addEventListener('keydown',e=>{if(e.key==='Enter')start()});
 addEventListener('resize',()=>{W=innerWidth;H=innerHeight;camera.aspect=W/H;camera.updateProjectionMatrix();R.setSize(W,H);composer.setSize(W,H)});
-const perf={n:0,sum:0,lvl:0};function adapt(dt){if(state!=='play'||perf.lvl>=2)return;perf.n++;perf.sum+=dt;if(perf.n<150)return;const a=perf.sum/perf.n;perf.n=0;perf.sum=0;if(a>.027){perf.lvl++;if(perf.lvl===1)useBloom=false;else{R.setPixelRatio(1);R.setSize(W,H)}}}
+const perf={n:0,sum:0,lvl:0};function adapt(dt){if(state!=='play'||perf.lvl>=2)return;perf.n++;perf.sum+=dt;if(perf.n<120)return;const a=perf.sum/perf.n;perf.n=0;perf.sum=0;if(a>.024){perf.lvl++;if(perf.lvl===1){useBloom=false;REC.fps=12}else{R.setPixelRatio(1);R.setSize(W,H);R.shadowMap.type=THREE.PCFShadowMap;recOff()}}}
 UNAMES.forEach((n,i)=>ufos.push(makeUfo(n,UCOL[i+1],true,i+1,randCos())));ufos.push(makeUfo('Blorp',UCOL[0],true,0,randCos()));
 // ============ CLIP RECORDER ============
 // пишем игру непрерывно двумя пересекающимися рекордерами: в любой момент есть последние 10–20 секунд.
@@ -1440,7 +1460,7 @@ function clipReady(blob,dur,auto){if(!blob.size)return;const ext=blob.type.inclu
 function drawClipBtn(){const b=$('clipBtn');b.hidden=!CLIPS.length;if(CLIPS.length){const c=CLIPS[CLIPS.length-1];b.textContent=c.auto?_t(`🎬 Клип последних ${c.dur} с раунда — смотреть`,`🎬 Clip of the last ${c.dur}s — watch`):_t(`🎬 Твой клип (${c.dur} с) — смотреть`,`🎬 Your clip (${c.dur}s) — watch`)}}
 function clipPop(txt,c){if(REC.on&&txt)REC.pop={txt:String(txt).slice(0,36),c:c||'#fff',t:performance.now()}}
 function wrapTxt(x,s,max){const w=s.split(' '),out=[];let l='';for(const p of w){const t=l?l+' '+p:p;if(x.measureText(t).width>max&&l){out.push(l);l=p}else l=t}if(l)out.push(l);return out}
-function recFrame(){if(!REC.on||state!=='play')return;const c=R.domElement,cw=c.width,ch=c.height,x=REC.cx,TW=540,TH=960;let sw,sh;if(cw/ch>TW/TH){sh=ch;sw=ch*TW/TH}else{sw=cw;sh=cw*TH/TW}
+function recFrame(){if(!REC.on||state!=='play')return;const nw=performance.now();if(nw-(REC.lf||0)<1000/(REC.fps||20))return;REC.lf=nw;const c=R.domElement,cw=c.width,ch=c.height,x=REC.cx,TW=540,TH=960;let sw,sh;if(cw/ch>TW/TH){sh=ch;sw=ch*TW/TH}else{sw=cw;sh=cw*TH/TW}
   try{x.drawImage(c,(cw-sw)/2,(ch-sh)/2,sw,sh,0,0,TW,TH)}catch(e){return}
   x.textAlign='center';x.lineJoin='round';const g=x.createLinearGradient(0,0,0,170);g.addColorStop(0,'rgba(0,0,0,.6)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,TW,170);
   x.font="34px 'Russo One',sans-serif";x.lineWidth=7;x.strokeStyle='#000';x.fillStyle='#fff';wrapTxt(x,REC.hook,480).slice(0,2).forEach((l,i)=>{x.strokeText(l,TW/2,62+i*42);x.fillText(l,TW/2,62+i*42)});

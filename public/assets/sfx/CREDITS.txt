@@ -2,4 +2,3 @@ All sounds are CC0 (public domain).
 - Kenney (kenney.nl): Sci-Fi Sounds, Digital SFX, RPG Audio
 - qubodup: Sci-Fi Cow & Alien soundpack (OpenGameArt)
 - BigSoundBank.com / Joseph Sardin: cows, pigs, sheep, hens, owl, dog, night insects, whoosh, coin, chimes, boing
-- OpenGameArt: sheep_baa (CC0)
