@@ -583,6 +583,7 @@ body.tch #hud #bClip,body.tch #hud #bCine{top:calc(max(6px,env(safe-area-inset-t
 
 /* ===== Зеркальное управление: джойстик справа, кнопки слева ===== */
 body.tch.jr #jzone{left:auto;right:0}
+@media (orientation:portrait){body.tch #jzone{width:56%;height:72%}}
 body.tch.jr #joy{left:auto;right:max(16px,env(safe-area-inset-right))}
 body.tch.jr #bBeam{right:auto;left:max(14px,env(safe-area-inset-left))}
 body.tch.jr #bPulse{right:auto;left:calc(max(14px,env(safe-area-inset-left)) + 102px)}
@@ -601,7 +602,7 @@ body.tch.jr #emo{right:auto;left:calc(max(14px,env(safe-area-inset-left)) + 146p
 #rot .rph{width:64px;height:110px;border:5px solid #5cff8a;border-radius:14px;position:relative;animation:rph 2.2s ease-in-out infinite;box-shadow:0 0 24px rgba(92,255,138,.5)}
 #rot .rph::after{content:'';position:absolute;left:50%;bottom:6px;width:14px;height:4px;margin-left:-7px;border-radius:2px;background:#5cff8a}
 @keyframes rph{0%,25%{transform:rotate(0)}55%,100%{transform:rotate(-90deg)}}
-@media (orientation:portrait){body.tch #rot{display:flex}}
+
 
 /* Магазин на телефоне в горизонтальном режиме */
 @media (max-height:500px){#vShop .tabs{display:flex;overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap}#vShop .tabs::-webkit-scrollbar{display:none}#vShop .tabs button{flex:none;padding:0 12px;white-space:nowrap;min-height:34px}#vShop .vh .swal{display:none}#vShop .vh h2.shopT{font-size:22px}}
@@ -731,8 +732,8 @@ body.tch.jr #emo{right:auto;left:calc(max(14px,env(safe-area-inset-left)) + 146p
   #menu .hright #goOn{min-height:56px}.hub .thow{min-height:30px}.hright #gift{min-height:30px}}
 @media (max-aspect-ratio:1/1){.hlogo{grid-row:1;align-self:start;margin-top:4px}.hub .thow{flex-direction:row;align-items:center;justify-content:center}}
 
-/* ===== Телефон горизонтально: всё мельче ===== */
-@media (max-height:500px){
+/* ===== Телефон: всё мельче (и горизонтально, и вертикально) ===== */
+@media (max-height:500px),(max-width:500px){
  body.tch #tbar,body.tch #vMain,body.tch #menu .side,body.tch #menu>.mst,body.tch #pause .card,body.tch #end .card,body.tch #clipv .card{zoom:.7}
  body.tch #hud #tl,body.tch #hud #lb,body.tch #hud #timer,body.tch #hud #tsc,body.tch #hud #bClip,body.tch #hud #bCine,body.tch #hud #bPause,body.tch #hud #bZoom,body.tch #hud #ev,body.tch #hud #feed,body.tch #tut{zoom:.8}
  body.tch .hlogo .l1{display:block}
@@ -760,6 +761,8 @@ body.tch.jr #emo{right:auto;left:calc(max(14px,env(safe-area-inset-left)) + 146p
 .a5 .h5ff i:nth-child(n+15),.a5 .h5up i:nth-child(n+15){display:none}
 #menu:not(.home) .stage *,#menu[hidden] *{animation-play-state:paused}
 body:not(.tch) canvas#c{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23062a1d' stroke-width='5'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%233CFFB0' stroke-width='2.5'/%3E%3Cpath d='M16 1v7M16 24v7M1 16h7M24 16h7' stroke='%23062a1d' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M16 1v7M16 24v7M1 16h7M24 16h7' stroke='%233CFFB0' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%23FFB347' stroke='%23062a1d' stroke-width='1.2'/%3E%3C/svg%3E") 16 16,crosshair}
+
+@media (max-aspect-ratio:1/1){body.tch #menu.shopv .side{width:100%;--side:100%}}
 </style></head><body>
 <div id="flash"></div><div id="hud"><div id="labels"></div>
 <div id="tl" hidden><div class="trow"><div id="score">0</div><span id="lvS"></span></div><div id="lvl"></div>
@@ -1622,7 +1625,7 @@ function srTex(){const c=document.createElement('canvas');c.width=1024;c.height=
   g.globalCompositeOperation='source-over';const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
 function buildSR(){SRG=new THREE.Group();SRG.position.copy(SR);
   const bd=new THREE.Mesh(new THREE.PlaneGeometry(560,315),new THREE.MeshBasicMaterial({map:srTex(),fog:false,color:0xb0b0c0}));bd.position.set(0,12,-150);SRG.add(bd);SRG.userData.bd=bd;
-  new THREE.TextureLoader().load('assets/shop-bg.webp',t=>{t.colorSpace=THREE.SRGBColorSpace;bd.material.map=t;bd.material.color.set(0xc8c8d0);bd.material.needsUpdate=true},undefined,()=>{});
+  new THREE.TextureLoader().load('assets/shop-bg.webp',t=>{t.colorSpace=THREE.SRGBColorSpace;bd.material.map=t;bd.material.color.set(0xe6e6ee);bd.material.needsUpdate=true},undefined,()=>{});
   const add=(geo,m,y)=>{const o=new THREE.Mesh(geo,m);o.position.y=y;SRG.add(o);return o};
   add(new THREE.CylinderGeometry(5.4,6,1.8,48),SM(0x2a2e52,{metalness:.6,roughness:.45}),-SRH-.9);
   add(new THREE.CylinderGeometry(7,7.5,1.2,48),SM(0x181a32,{metalness:.6,roughness:.55}),-SRH-2.4);
@@ -1630,7 +1633,7 @@ function buildSR(){SRG=new THREE.Group();SRG.position.copy(SR);
   for(let i=0;i<16;i++){const a=i/16*6.28;const l=add(new THREE.SphereGeometry(.16,8,6),GL(new THREE.Color(i%2?2:.6,i%2?1.4:1.8,i%2?.4:2)),-SRH-1.8);l.position.x=Math.cos(a)*7.1;l.position.z=Math.sin(a)*7.1}
   const gc=document.createElement('canvas');gc.width=gc.height=128;const gg=gc.getContext('2d'),rg=gg.createRadialGradient(64,64,0,64,64,64);rg.addColorStop(0,'rgba(255,210,140,.35)');rg.addColorStop(.5,'rgba(255,150,70,.1)');rg.addColorStop(1,'rgba(255,120,40,0)');gg.fillStyle=rg;gg.fillRect(0,0,128,128);
   add(new THREE.PlaneGeometry(13,13).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(gc),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}),-SRH+.04);
-  SRG.userData.r=[r1,r2];SRG.visible=false;scene.add(SRG)}
+  SRG.userData.r=[r1,r2];for(const o of SRG.children)if(o!==bd)o.visible=false;SRG.visible=false;scene.add(SRG)}
 const col2=new THREE.Color(),WARM=new THREE.Color(1.6,1.15,.6);
 let ZOOM=Math.min(1.7,Math.max(.85,+LS.get('ufo_zoom',1)||1));function setZoom(z){ZOOM=Math.min(1.7,Math.max(.85,Math.round(z*100)/100));LS.set('ufo_zoom',ZOOM);zLab()}
 addEventListener('wheel',e=>{if(state!=='play'||PAUSED)return;setZoom(ZOOM*(e.deltaY>0?1.08:1/1.08))},{passive:true});
@@ -1648,7 +1651,7 @@ function render(dt){for(const m of cnt.keys())cnt.set(m,0);const t=clock;
     if(u.alive){u.g.position.set(u.x,UY+Math.sin(t*2+u.c)*.4,u.z);if(u.glT>0){u.glT-=dt;u.g.visible=Math.random()>.3;u.g.position.x+=rnd(-1.5,1.5);u.g.position.z+=rnd(-1.5,1.5)}const wb=u.stun>0?Math.sin(t*32)*.25:0;u.g.rotation.set(u.vz*.018+wb,0,-u.vx*.018-wb);if(shielded(u))put(BUB,u.x,UY,u.z,0,0,0,1+u.lvl*.08);u.g.scale.setScalar(1+u.lvl*.08)}
     if(u.alive){ufoFx(u,t,dt,UY,Lv.R,u.beam);trailFx(u,dt)}else{u.beam_k=0;u.beamM.visible=u.spot.visible=false}
     if(u.alive&&u!==me){const lc=mode==='team'?TEAMS[u.team|0].c:hexc(u);if(u._lc!==lc){u._lc=lc;u.el.style.color=lc}const rv=me&&me.rival===u&&state==='play';const tx=u.name+(rv?_t(' · обидчик',' · nemesis'):'')+(u.stun>0?_t(' · оглушён',' · stunned'):'');if(u.el.textContent!==tx)u.el.textContent=tx;u.el.classList.toggle('rv',rv);proj(u.x,UY+4,u.z,u.el)}else u.el.style.display='none'}
-  if(SRG){SRG.visible=menu&&SHOP;if(SRG.visible){const bd=SRG.userData.bd,d=port?50:33,D=d+150,vh=2*D*Math.tan(.4887),vw=vh*W/H,ox=port?0:.28,oy=port?.25:0,h=Math.max(vh,vw/1.792)*1.3;bd.scale.set(h*1.792/560,h/315,1);bd.position.set(ox*vw,5-8/d*D-oy*vh,-150);SRG.userData.r[0].rotation.y+=dt*.4;SRG.userData.r[1].rotation.y-=dt*.25}}
+  if(SRG){SRG.visible=menu&&SHOP;if(SRG.visible){const bd=SRG.userData.bd,d=port?50:33,D=d+150,vh=2*D*Math.tan(.4887),vw=vh*W/H,ox=port?0:.28,oy=port?.25:0,h=port?Math.max(vh*1.1,vw/1.6):Math.max(vh*1.2,vw*.66/1.792);bd.scale.set(h*1.792/560,h/315,1);bd.position.set(0,port?4-12*D/d+.23*h:4-7*D/d-.04*h,-150);SRG.userData.r[0].rotation.y+=dt*.4;SRG.userData.r[1].rotation.y-=dt*.25}}
   if(pv&&menu&&SHOP){pv.g.visible=true;pv.g.position.set(SR.x,SR.y+Math.sin(t*1.5)*.4,SR.z);pv.g.rotation.set(Math.sin(t*.7)*.05,t*.45,Math.cos(t*.9)*.05);const n0=glit.length,dy=SR.y-SRH;ufoFx(pv,t,dt,SRH,5.5,tab==='beam'||tab==='set');pv.beamM.position.y+=dy;pv.spot.position.y+=dy;for(let i=n0;i<glit.length;i++)glit[i].y+=dy}
   else if(pv){pv.g.visible=menu;if(menu){pv.g.position.set(PV.x,PV.y+Math.sin(t*1.5)*.5,PV.z);pv.g.rotation.set(Math.sin(t*.7)*.06,t*.25,Math.cos(t*.9)*.06);ufoFx(pv,t,dt,PV.y,6,true);
       const cy=4+((t*.3)%1)*12;put(IM.cow,PV.x+Math.sin(t)*.6,cy,PV.z,t*1.3,t*.8,t*.5,1.35)}else{pv.beamM.visible=pv.spot.visible=false}}
@@ -1759,7 +1762,7 @@ function endRound(){pauseClose();if(clip)toggleClip();if(REC.on){saveClip(true);
   $('et').textContent=mode==='team'?(tWin<0?_t('Ничья!','Draw!'):tWin===(me.team|0)?_t('Победа команды!','Your team wins!'):_t('Команда проиграла','Your team lost')):place===1?_t('Ты главный похититель!','You are the top abductor!'):_t(`${place}-е место`,`${place}${['st','nd','rd'][place-1]||'th'} place`);$('es').textContent=_t(`Коров: ${me.stats.cow} · фермеров: ${me.stats.farmer} · тракторов: ${me.stats.tractor} · украл: ${me.stats.stole} · у тебя украли: ${me.stats.lost}`,`Cows: ${me.stats.cow} · farmers: ${me.stats.farmer} · tractors: ${me.stats.tractor} · stolen: ${me.stats.stole} · lost: ${me.stats.lost}`);
   const th=[...ufos].sort((a,b)=>b.stats.stole-a.stats.stole)[0];if(challenge)$('es').textContent+=me.score>challenge?_t(` · Вызов побит: ${me.score} > ${challenge}!`,` · Challenge beaten: ${me.score} > ${challenge}!`):_t(` · Вызов не побит: нужно больше ${challenge}`,` · Challenge not beaten: need more than ${challenge}`);
   $('aw').textContent=th.stats.stole?_t(`Главный вор раунда: ${th===me?'ты':th.name} (${th.stats.stole})`,`Top thief of the round: ${th===me?'you':th.name} (${th.stats.stole})`):'';if(mode==='team')$('aw').textContent=`${tx(TEAMS[0].n)} ${tsum[0]} : ${tsum[1]} ${tx(TEAMS[1].n)}`;
-  const t0=totPts();let tot=t0+me.score;try{localStorage.setItem('ufo_total',tot)}catch(e){}$('unlk').textContent='';$('tut').hidden=true;TUT.on=false;document.body.classList.remove('tlock');giveRewards(place,all.length,t0,tot);
+  const t0=totPts();let tot=t0+me.score;try{localStorage.setItem('ufo_total',tot)}catch(e){}$('unlk').textContent='';$('tut').hidden=true;TUT.on=false;LS.set('ufo_tut',1);document.body.classList.remove('tlock');giveRewards(place,all.length,t0,tot);
   const ol=$('res');ol.replaceChildren(...all.map((u,i)=>{const li=document.createElement('li');if(u===me)li.className='me';const a=document.createElement('span'),b=document.createElement('b');a.textContent=`${i+1}. ${u.name}`;b.textContent=u.score;li.append(a,b);return li}));
   let best=0;try{best=+localStorage.getItem('ufo_best')||0}catch(e){}if(me.score>best){try{localStorage.setItem('ufo_best',me.score)}catch(e){}$('rec').textContent=_t('Новый рекорд!','New record!')}else $('rec').textContent=_t('Рекорд: ','Record: ')+best;
   drawSkins();{const n=$('nudge');n.hidden=!!LS.get('ufo_nudge',0);if(!n.hidden)n.innerHTML=_t(`🛒 Загляни в ангар: у тебя ${coinHTML(coins)} — хватит на первый скин`,`🛒 Visit the hangar: you have ${coinHTML(coins)} — enough for your first skin`)}
@@ -1866,7 +1869,6 @@ for(const b of document.querySelectorAll('.fsbtn,#mFs'))b.onclick=toggleFS;fsLab
 let PAUSED=false;
 function pauseOpen(){if(!(state==='play'||state==='wait')||PAUSED)return;PAUSED=true;for(const k in keys)keys[k]=0;$('pause').hidden=false;$('pnote').textContent=NET.on?_t('Онлайн-игра не останавливается: соперники продолжают играть.','Online games keep running: your rivals are still playing.'):_t('Игра остановлена.','The game is paused.');$('pMus').checked=MUS.on;$('pAuto').checked=autoBeam;fsLabels();sfx.tick(3)}
 function pauseClose(){PAUSED=false;$('pause').hidden=true}
-matchMedia('(orientation:portrait)').addEventListener('change',e=>{if(e.matches&&document.body.classList.contains('tch')&&!NET.on)pauseOpen()});
 $('bZoom').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();setZoom(ZOOM<1.15?1.35:ZOOM<1.5?1.7:1);sfx.tick(2)});function zLab(){$('zLab').textContent='×'+(ZOOM<1.15?1:ZOOM<1.5?2:3)}zLab();
 $('bPause').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();pauseOpen()});
 $('pRes').onclick=pauseClose;$('pMus').onchange=e=>setMusic(e.target.checked);$('pAuto').onchange=e=>setAuto(e.target.checked);
@@ -1911,7 +1913,7 @@ const TUT={on:false,step:0,t:0,tg:null};
 const TSTEPS=[()=>document.body.classList.contains('tch')?_t('Зажми ЛУЧ, чтобы захватить корову','Hold BEAM to grab the cow')+(autoBeam?_t('<small>или просто зависни над ней — автолуч</small>','<small>or just hover over it — auto-beam</small>'):''):_t('Зажми ПРОБЕЛ, чтобы захватить корову','Hold SPACE to grab the cow'),
   ()=>_t('Отнеси её на большой корабль в центре','Take it to the big ship in the center'),
   ()=>_t('Импульс открыт! Подлети к чужой тарелке и жми ','Pulse unlocked! Fly up to another saucer and press ')+(document.body.classList.contains('tch')?_t('ИМПУЛЬС','PULSE'):'E')+_t('<small>он вышибает груз из соперника — подбирай!</small>','<small>it knocks the cargo out of a rival — grab it!</small>')];
-function tutStart(){TUT.on=!LS.get('ufo_tut',0)&&totPts()===0;TUT.step=0;TUT.t=0;document.body.classList.toggle('tlock',TUT.on);tutDraw()}
+function tutStart(){TUT.on=!LS.get('ufo_tut',0)&&totPts()===0;TUT.step=0;TUT.t=0;document.body.classList.remove('tlock');tutDraw()}
 function tutDraw(){const el=$('tut');el.hidden=!TUT.on;if(!TUT.on)return;el.innerHTML=TSTEPS[TUT.step]();el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}
 function tutTick(dt){if(!TUT.on||!me||state!=='play')return;TUT.t+=dt;TUT.tg=null;const s=TUT.step;let done=false;
   if(s===0){let b=null,bd=1e9;for(const e of ents)if(e.t==='cow'&&(e.y<1||e.hold===me)){const d=hyp(e.x-me.x,e.z-me.z);if(d<bd){bd=d;b=e}}TUT.tg=b;if(me.cargo.length)done=true}
@@ -1970,10 +1972,10 @@ const inviteUrl=()=>location.origin+'/?room='+NET.code;
 const MOUSE={x:0,y:0,ok:false};addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){MOUSE.x=e.clientX;MOUSE.y=e.clientY;MOUSE.ok=true}},{passive:true});
 const _rc=new THREE.Raycaster(),_pl=new THREE.Plane(new THREE.Vector3(0,1,0),0),_hv=new THREE.Vector3();
 function aimAt(){if(!MOUSE.ok||document.body.classList.contains('tch')||!me)return null;_pl.constant=-UY;_rc.setFromCamera({x:MOUSE.x/innerWidth*2-1,y:-(MOUSE.y/innerHeight)*2+1},camera);if(!_rc.ray.intersectPlane(_pl,_hv))return null;const dx=_hv.x-me.x,dz=_hv.z-me.z;return hyp(dx,dz)>1?{x:dx,z:dz,t:clock}:null}
-function doGadget(){if(!me||!me.alive||me.gcd>0||me.stun>0||TUT.on)return;me.aim=aimAt();const g=GAD.find(q=>q.id===me.gad)||GAD[0];vibe(20);
+function doGadget(){if(!me||!me.alive||me.gcd>0||me.stun>0)return;me.aim=aimAt();const g=GAD.find(q=>q.id===me.gad)||GAD[0];vibe(20);
   if(NET.on&&!NET.host){NET.gseq=(NET.gseq||0)+1;NET.gT=clock;me.gcd=gcdOf(g);if(g.id==='dash'){let dx=me.ctl.x,dz=me.ctl.z;if(me.aim&&clock-me.aim.t<.4){dx=me.aim.x;dz=me.aim.z;me.aim=null}if(hyp(dx,dz)<.1){dx=me.vx;dz=me.vz}const l=hyp(dx,dz)||1;me.vx=dx/l*78;me.vz=dz/l*78;sfx.dash()}}
   else useGadget(me)}
-function doPulse(){if(!me||(TUT.on&&TUT.step<2))return;if(NET.on&&!NET.host){if(me.alive&&me.cd<=0&&me.stun<=0){NET.pseq++;NET.pT=clock;me.cd=pcd();rings.push({x:me.x,z:me.z,life:.45,c:new THREE.Color(me.c).multiplyScalar(2.4)});sfx.pulse();shake=Math.max(shake,.35)}}else pulse(me)}
+function doPulse(){if(!me)return;if(NET.on&&!NET.host){if(me.alive&&me.cd<=0&&me.stun<=0){NET.pseq++;NET.pT=clock;me.cd=pcd();rings.push({x:me.x,z:me.z,life:.45,c:new THREE.Color(me.c).multiplyScalar(2.4)});sfx.pulse();shake=Math.max(shake,.35)}}else pulse(me)}
 function netSend(o){if(NET.ws&&NET.ws.readyState===1)NET.ws.send(JSON.stringify(o))}
 function netJoin(mode,code){ac();const nm=myName();NET.wantMode=mode;$('netst').textContent=_t('Подключаемся…','Connecting…');
   let ws;try{ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws')}catch(e){$('netst').textContent=_t('Сервер недоступен','Server unavailable');return}
@@ -2093,10 +2095,5 @@ R.setAnimationLoop(now=>{const idle=state==='menu'&&!MENUEL.hidden&&!MENUEL.clas
 (function(){var lt=0;document.addEventListener('touchend',function(e){var n=Date.now(),t=e.target;if(n-lt<350&&!(t.closest&&t.closest('button,input,label,a,select,textarea,#touch')))e.preventDefault();lt=n},{passive:false});
 ['gesturestart','gesturechange','gestureend','dblclick'].forEach(function(ev){document.addEventListener(ev,function(e){e.preventDefault()},{passive:false})})})();
 </script>
-<script>
-/* Android: при первом касании пробуем полноэкранный режим и поворот */
-(function(){const P=()=>matchMedia('(orientation:portrait)').matches;const go=()=>{if(!document.body.classList.contains('tch'))return;const so=screen.orientation;if(!so||!so.lock)return;
-  const lock=()=>so.lock('landscape').catch(()=>{});if(document.fullscreenElement)lock();else if(document.documentElement.requestFullscreen&&P())document.documentElement.requestFullscreen({navigationUI:'hide'}).then(lock).catch(()=>{})};
-  document.getElementById('rot').addEventListener('click',go);addEventListener('pointerdown',()=>{if(P())go()},{once:true})})();
-</script>
+
 </body></html>
