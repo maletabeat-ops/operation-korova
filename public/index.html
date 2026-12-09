@@ -730,6 +730,24 @@ body.tch.jr #emo{right:auto;left:calc(max(14px,env(safe-area-inset-left)) + 146p
   .hub .tile{min-height:56px;gap:2px}.hub .tile small{display:none}.hub .tshop .sbag{width:34px;height:34px;top:6px}
   #menu .hright #goOn{min-height:56px}.hub .thow{min-height:30px}.hright #gift{min-height:30px}}
 @media (max-aspect-ratio:1/1){.hlogo{grid-row:1;align-self:start;margin-top:4px}.hub .thow{flex-direction:row;align-items:center;justify-content:center}}
+
+/* ===== Телефон горизонтально: всё мельче ===== */
+@media (max-height:500px){
+ body.tch #tbar,body.tch #vMain,body.tch #menu .side,body.tch #menu>.mst,body.tch #pause .card,body.tch #end .card,body.tch #clipv .card{zoom:.7}
+ body.tch #hud #tl,body.tch #hud #lb,body.tch #hud #timer,body.tch #hud #tsc,body.tch #hud #bClip,body.tch #hud #bCine,body.tch #hud #bPause,body.tch #hud #bZoom,body.tch #hud #ev,body.tch #hud #feed,body.tch #tut{zoom:.8}
+ body.tch .hlogo .l1{display:block}
+ body.tch #menu.shopv .side{width:76vw;--side:76vw}
+ body.tch #joy{width:92px;height:92px;bottom:12px}body.tch #joy i{width:38px;height:38px;margin:-19px}
+ body.tch #bBeam{width:72px;height:72px;bottom:12px;font-size:13px!important}
+ body.tch #bPulse{width:52px;height:52px;bottom:14px;right:calc(max(14px,env(safe-area-inset-right)) + 80px);font-size:8.5px!important}
+ body.tch #bGad{width:44px;height:44px;bottom:92px;right:calc(max(14px,env(safe-area-inset-right)) + 18px);font-size:7.5px!important}
+ body.tch #bAuto{width:42px!important;height:20px!important;bottom:72px;right:calc(max(14px,env(safe-area-inset-right)) + 78px);font-size:8px!important}
+ body.tch #bEmo{width:30px!important;height:30px!important;bottom:98px;right:calc(max(14px,env(safe-area-inset-right)) + 82px);font-size:14px!important}
+ body.tch.jr #joy{right:max(14px,env(safe-area-inset-right))}
+ body.tch.jr #bPulse{right:auto;left:calc(max(14px,env(safe-area-inset-left)) + 80px)}body.tch.jr #bGad{right:auto;left:calc(max(14px,env(safe-area-inset-left)) + 18px)}
+ body.tch.jr #bAuto{right:auto;left:calc(max(14px,env(safe-area-inset-left)) + 78px)}body.tch.jr #bEmo{right:auto;left:calc(max(14px,env(safe-area-inset-left)) + 82px)}
+ body.tch.jr #emo{left:calc(max(14px,env(safe-area-inset-left)) + 118px);bottom:96px}
+}
 </style></head><body>
 <div id="flash"></div><div id="hud"><div id="labels"></div>
 <div id="tl" hidden><div class="trow"><div id="score">0</div><span id="lvS"></span></div><div id="lvl"></div>
