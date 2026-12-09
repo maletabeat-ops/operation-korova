@@ -579,7 +579,7 @@ body.tch #hud #tsc:not(.tm){display:none}
 body.tch #hud #lb{top:calc(max(8px,env(safe-area-inset-top)) + 42px);padding:5px 9px;border-radius:12px;background:rgba(8,10,30,.55);border:1px solid rgba(255,255,255,.12);font-size:10.5px;text-shadow:none}
 body.tch #hud #timer{top:max(6px,env(safe-area-inset-top));padding:1px 12px;border-radius:12px;background:rgba(8,10,30,.55);border:1px solid rgba(255,255,255,.12);text-shadow:none}
 body.tch #hud #bClip,body.tch #hud #bCine{top:calc(max(6px,env(safe-area-inset-top)) + 38px)}
-@media (max-height:500px){body.tch #hud #mm{width:calc(100% + 18px);height:auto}body.tch #hud #tl{width:118px}}
+@media (max-height:500px){body.tch #hud #tl{width:226px;display:grid;grid-template-columns:1fr 84px;column-gap:10px;align-items:start}body.tch #hud #tl>*{grid-column:1}body.tch #hud #tl>#mm{grid-column:2;grid-row:1/span 8;width:84px;height:84px;margin:0;border-radius:10px;border:1px solid rgba(255,255,255,.14)}}
 
 /* ===== Зеркальное управление: джойстик справа, кнопки слева ===== */
 body.tch.jr #jzone{left:auto;right:0}
@@ -590,6 +590,28 @@ body.tch.jr #bGad{right:auto;left:calc(max(14px,env(safe-area-inset-left)) + 24p
 body.tch.jr #bAuto{right:auto;left:calc(max(14px,env(safe-area-inset-left)) + 100px)}
 body.tch.jr #bEmo{right:auto;left:calc(max(14px,env(safe-area-inset-left)) + 104px)}
 body.tch.jr #emo{right:auto;left:calc(max(14px,env(safe-area-inset-left)) + 146px)}
+
+/* Импульс: враг в зоне удара */
+#bPulse.tgt{animation:ptg .5s ease-in-out infinite alternate;border-color:#fff!important}
+@keyframes ptg{from{box-shadow:0 0 10px rgba(255,210,63,.6);transform:scale(1)}to{box-shadow:0 0 34px rgba(255,210,63,1);transform:scale(1.1)}}
+
+/* ===== Только горизонтально на телефоне ===== */
+#rot{display:none;position:fixed;inset:0;z-index:50;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(circle at 50% 40%,#1a2350,#05071a 70%);color:#fff;text-align:center;font-family:'Russo One',sans-serif;padding:24px}
+#rot b{font-size:26px;font-weight:400}#rot small{font:600 15px Rubik,sans-serif;color:#aab4e0}
+#rot .rph{width:64px;height:110px;border:5px solid #5cff8a;border-radius:14px;position:relative;animation:rph 2.2s ease-in-out infinite;box-shadow:0 0 24px rgba(92,255,138,.5)}
+#rot .rph::after{content:'';position:absolute;left:50%;bottom:6px;width:14px;height:4px;margin-left:-7px;border-radius:2px;background:#5cff8a}
+@keyframes rph{0%,25%{transform:rotate(0)}55%,100%{transform:rotate(-90deg)}}
+@media (orientation:portrait){body.tch #rot{display:flex}}
+
+/* Магазин на телефоне в горизонтальном режиме */
+@media (max-height:500px){#vShop .tabs{display:flex;overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap}#vShop .tabs::-webkit-scrollbar{display:none}#vShop .tabs button{flex:none;padding:0 12px;white-space:nowrap;min-height:34px}#vShop .vh .swal{display:none}#vShop .vh h2.shopT{font-size:22px}}
+
+/* Пауза в горизонтальном режиме на телефоне: две колонки */
+@media (max-height:500px){#pause .pcard{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;align-content:center;width:min(640px,92vw);max-height:94vh;padding:14px 18px;overflow:auto}
+ #pause .pcard h2{grid-column:1/-1;font-size:22px;margin:0;text-align:center}#pause .pcard #pnote{grid-column:1/-1;margin:0;font-size:12px}
+ #pause .pcard #pRes{grid-column:1;grid-row:3/span 2;min-height:96px;margin:0;font-size:22px}
+ #pause .pcard #pFs,#pause .pcard .opt,#pause .pcard .danger{grid-column:2;margin:0;min-height:40px;font-size:14px;padding:6px 12px}
+ #pause .pcard .danger{grid-column:1;grid-row:5}#pause .pcard [data-t=pKeys]{display:none}}
 </style></head><body>
 <div id="flash"></div><div id="hud"><div id="labels"></div>
 <div id="tl" hidden><div class="trow"><div id="score">0</div><span id="lvS"></span></div><div id="lvl"></div>
@@ -600,6 +622,7 @@ body.tch.jr #emo{right:auto;left:calc(max(14px,env(safe-area-inset-left)) + 146p
 <div id="hint" hidden data-t="hint">WASD — fly · Space — beam · E — pulse · Q — gadget · 1–6 — emotes · Z, wheel — zoom out · M — music</div>
 <div id="touch"><div id="jzone"></div><div id="joy"><i></i></div><button id="bGad">DASH</button><button id="bAuto">AUTO</button><button id="bPulse" data-t="pulse">PULSE</button><button id="bBeam" data-t="beam">BEAM</button><button id="bEmo">😀</button><div id="emo" hidden></div></div><div id="tut" hidden></div>
 </div>
+<div id="rot"><div class="rph"></div><b data-t="rotT">Rotate your phone</b><small data-t="rotS">The game is played in landscape</small></div>
 <div class="ov home" id="menu">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></symbol>
@@ -711,7 +734,7 @@ body.tch.jr #emo{right:auto;left:calc(max(14px,env(safe-area-inset-left)) + 146p
 <script>
 (function(){var l=null;try{l=localStorage.getItem('ufo_lang')}catch(e){}if(!l)l=/^ru\b|^ru-/i.test(navigator.language||'')?'ru':'en';window.LANG=l==='ru'?0:1;
 document.documentElement.lang=l;if(l!=='ru')return;
-var R={optJr:'Джойстик справа, кнопки слева (телефон)',hShop:'Магазин',hShopS:'Тарелки, лучи, гаджеты',hMis:'Задания',selL:'Режим и карта',selCh:'Изменить',goSh:'Одиночная',goShS:'против ботов, без сети',frSh:'С другом',frShS:'своя комната',tGad:'Гаджеты',tUp:'Улучшения',optBs:'Звук луча',shield:'Щит',hold:'Трюм',clip:'● Клип 20 с',clipT:'Твой клип',cShare:'Поделиться',cSave:'Скачать',cClose:'Закрыть',wm:'ОПЕРАЦИЯ «КОРОВА»<small>играй бесплатно — ссылка в профиле</small>',hint:'WASD — полёт · Пробел — луч · E — импульс · Q — гаджет · 1–6 — эмодзи · Z, колесо — отдалить · M — музыка',pulse:'ИМПУЛЬС',beam:'ЛУЧ',
+var R={rotT:'Поверни телефон',rotS:'Игра идёт в горизонтальном режиме',optJr:'Джойстик справа, кнопки слева (телефон)',hShop:'Магазин',hShopS:'Тарелки, лучи, гаджеты',hMis:'Задания',selL:'Режим и карта',selCh:'Изменить',goSh:'Одиночная',goShS:'против ботов, без сети',frSh:'С другом',frShS:'своя комната',tGad:'Гаджеты',tUp:'Улучшения',optBs:'Звук луча',shield:'Щит',hold:'Трюм',clip:'● Клип 20 с',clipT:'Твой клип',cShare:'Поделиться',cSave:'Скачать',cClose:'Закрыть',wm:'ОПЕРАЦИЯ «КОРОВА»<small>играй бесплатно — ссылка в профиле</small>',hint:'WASD — полёт · Пробел — луч · E — импульс · Q — гаджет · 1–6 — эмодзи · Z, колесо — отдалить · M — музыка',pulse:'ИМПУЛЬС',beam:'ЛУЧ',
 title:'Операция «Корова»',tag:'Ангар пилота. Собери тарелку и утащи с фермы всё, что мычит.',tShape:'Корпус',tColor:'Окраска',tPilot:'Пилот',tBeam:'Луч',tTrail:'След',tArr:'Появление',tDrop:'Падение',tSet:'★ Наборы',xinfo:'★ — премиум-предметы за Ксенонит. Он даётся за новую лигу (+10), каждый 5-й уровень пилота (+5), 7-й день подарков (+10), космическую корову (+5) и первую победу дня (+2). Покупка Ксенонита за деньги — скоро.',loading:'Загрузка…',goFr:'Позвать друга',go:'Одиночная игра',how:'Как играть',toHangar:'В меню',pTitle:'Пауза',pRes:'Продолжить',pAuto:'Автолуч',pExit:'Выйти в главное меню',pKeys:'Esc или P — пауза · F — весь экран',olT:'Онлайн-игра',sSrv:'Сервер',olFind:'Найти игру',olFindS:'Быстрый подбор игроков на этот режим',olNew:'Комната для друзей',olJoin:'Войти',sScr:'Экран',goS:'Против ботов, работает без интернета',goFrS:'Своя комната и ссылка-приглашение',logo1:'ОПЕРАЦИЯ',logo2:'«КОРОВА»',tagl:'Похищай. Кради. Доставляй.',moo:'МУУ?!',callsign:'Позывной',nSel:'Карта и режим',nHangarS:'Корпус, окраска, луч, пилот, эффекты',nGearS:'Гаджеты и улучшения',nMis:'Заказы и лига',nSet:'Настройки',nSetS:'Звук, управление, язык',nHowS:'Правила и очки',back:'Назад',selOk:'Готово',sLang:'Язык',sCtl:'Управление и звук',optRec:'Запись клипов (кнопка «Клип 20 с»)',mHangar:'Ангар',mGear:'Снаряжение',mMis:'Задания',gGad:'Гаджет — клавиша Q или кнопка рядом с ЛУЧОМ',gUp:'Улучшения — работают всегда',optAuto:'Автолуч: луч включается сам, когда зависаешь над животным',sMode:'Режим',sMap:'Карта',optMus:'Музыка (клавиша M)',
 pts:'<span>Курица <b>5</b></span><span>Овца <b>10</b></span><span>Свинья <b>15</b></span><span>Корова <b>25</b></span><span>Фермер <b>40</b></span><span>Трактор <b>80</b></span>',
 rules:'<li>Держи луч над животным — оно взлетит и будет болтаться. Отпустишь — упадёт.</li><li>Полный трюм вези под корабль-матку в центре (на карте — «Б»). Разгрузка идёт по одному: чем дольше стоишь, тем выше множитель.</li><li><b>Импульс</b> (E, Shift или кнопка) оглушает тарелки рядом и вытряхивает груз из их трюма. Подбирай чужое!</li><li>Кто тебя обокрал — <b>обидчик</b>. Ударь его импульсом — бонус за месть.</li><li><b>Бонусы</b> — светящиеся кристаллы, которые корабль-матка сбрасывает над полями. Просто пролети сквозь кристалл: магнит, турбо или пузырь-щит. Их видно на карте ромбиками.</li><li>Очки за все раунды открывают корпуса, цвета, пилотов и лучи в ангаре.</li><li>Каждый день — три новых задания. Выполнил все — серия дней растёт.</li><li><b>Клип</b> (кнопка вверху или C) прячет интерфейс и замедляет яркие моменты — удобно записывать видео.</li><li>Говорят, иногда где-то в глуши бродит космическая корова…</li>'};
@@ -740,7 +763,7 @@ const T={chicken:{m:1,v:5,n:['Курица','Chicken'],w:3,f:9},sheep:{m:2,v:10,
 const COUNT={chicken:24,sheep:14,pig:12,cow:22,farmer:4,tractor:4};
 const LV=[{s:0,R:5,str:5,cap:5,spd:22},{s:150,R:6.2,str:7,cap:8,spd:24},{s:400,R:7.4,str:9.5,cap:12,spd:26},{s:800,R:8.6,str:13,cap:16,spd:28},{s:1400,R:10,str:16,cap:22,spd:30}];
 const FARMS=[[140,140],[420,140],[140,420],[420,420]];
-const PR=17,PCD=6;
+const PR=20,PCD=5;
 const SKINS=[{n:['Кислотная','Acid'],c:0x5cff8a,need:0},{n:['Солнечная','Sunny'],c:0xffd23f,need:0},{n:['Розовая','Pink'],c:0xff7ad9,need:800},{n:['Хромовая','Chrome'],c:0xeef0ff,need:2500},{n:['Апельсин','Orange'],c:0xff9a3c,need:5000},{n:['Лаймовая','Lime'],c:0xc6ff3a,need:9000},
   {n:['Вейпорвейв','Vaporwave'],c:0xff7ad9,mat:'vapor',x:30,star:1},{n:['Глитч','Glitch'],c:0x5cff8a,mat:'glitch',x:35,star:1},{n:['Камуфляж','Camo'],c:0x9bff4f,mat:'camo',p:1500},{n:['Золото','Gold'],c:0xffd23f,mat:'gold',p:4000}];
 const RANKS=[[1,['Стажёр','Rookie']],[5,['Похититель','Abductor']],[10,['Гроза ферм','Farm Terror']],[20,['Адмирал тарелок','Saucer Admiral']],[35,['Легенда амбаров','Barn Legend']]];
@@ -1270,7 +1293,7 @@ function pulse(u){if(!u||!u.alive||u.cd>0||u.stun>0)return;u.cd=pcd();gx('r',u.x
   gx('n','pulse',u.x,u.z,110);pev(u,'shake',.35);let hit=0;
   for(const v of ufos){if(v===u||!v.alive||mate(u,v))continue;const dx=v.x-u.x,dz=v.z-u.z,d=hyp(dx,dz)||1;if(d>PR)continue;const nx=dx/d,nz=dz/d;v.vx+=nx*45;v.vz+=nz*45;if(v.remote)pev(v,'kick',nx*45,nz*45);
     if(shielded(v)){pev(u,'say',v.x,UY+3,v.z,L('ОТРАЖЕНО!','DEFLECTED!'),'#d99bff',20);pev(v,'say',v.x,UY+3,v.z,L('ОТРАЖЕНО!','DEFLECTED!'),'#d99bff',20);continue}
-    if(v.imm>0)continue;hit++;u.stats.hits++;v.stun=1.6;v.imm=3.2;v.beam=false;v.shield-=18*arm(v)*(mode==='sudden'?1.5:1);if(kbHold(v))kbDrop(v,nx,nz);v.hitT=0;
+    if(v.imm>0)continue;hit++;u.stats.hits++;v.stun=1.6;v.imm=1.4;v.beam=false;v.shield-=36*arm(v)*(mode==='sudden'?1.5:1);if(kbHold(v))kbDrop(v,nx,nz);v.hitT=0;
     const king=leader()===v;let n=Math.min(v.cargo.length,2+Math.floor(v.cargo.length*.35)+(king?2:0));
     for(let i=0;i<n;i++)drop(v,v.cargo.splice(Math.floor(Math.random()*v.cargo.length),1)[0],nx,nz);if(n)gx('dx',r1(v.x),r1(v.z),(u.cos||{}).drop||'none');
     pev(v,'shake',.8);pev(v,'sfx','stun');pev(v,'banner',L(`${u.name} ударил импульсом!`,`${u.name} hit you with a pulse!`),n?L(`Из трюма вылетело: ${n}. Лови обратно!`,`${n} knocked out of your hold. Catch them!`):L('Ты оглушён на секунду','Stunned for a second'));if(n)setRival(v,u);
@@ -1380,7 +1403,7 @@ function hostUpdate(dt){clock+=dt;
     if(u.bot){u.th-=dt;if(u.th<=0)think(u);botCtl(u);botPulse(u,dt);botGadget(u,dt)}
     if(u.stun>0){u.stun-=dt;u.ctl={x:0,z:0,beam:false};if(Math.random()<dt*14)burst(u.x+rnd(-4,4),UY,u.z+rnd(-4,4),'#ffd23f',1,4)}
     if(u.remote){const k=Math.min(1,dt*12);u.nx+=u.vx*dt;u.nz+=u.vz*dt;u.x=cl(u.x+(u.nx-u.x)*k,15,WS-15);u.z=cl(u.z+(u.nz-u.z)*k,15,WS-15);u.beam=u.stun>0?false:u.ctl.beam}else{const Lv=L_(u),k=Math.min(1,dt*(map==='ice'?1.15:3));u.vx+=(u.ctl.x*Lv.spd-u.vx)*k;u.vz+=(u.ctl.z*Lv.spd-u.vz)*k;envTick(u,dt);u.x=cl(u.x+u.vx*dt,15,WS-15);u.z=cl(u.z+u.vz*dt,15,WS-15);u.beam=u.ctl.beam}
-    u.hitT+=dt;if(u.hitT>3&&mode!=='sudden')u.shield=Math.min(100,u.shield+6*dt);
+    u.hitT+=dt;if(u.hitT>6&&mode!=='sudden')u.shield=Math.min(100,u.shield+5*dt);
     const inZ=hyp(u.x-MS.x,u.z-MS.z)<24;
     if(inZ&&u.cargo.length&&u.stun<=0&&state!=='end'){u.dl-=dt;if(u.dl<=0){u.dl=.16;const t=u.cargo.pop(),m=Math.min(3,1+.12*u.ul.n)*(x2?2:1),p=Math.round(T[t].v*m);u.ul.n++;u.ul.pts+=p;u.ul.m=m;u.score+=p;
         u.stats.all++;if(t==='cow'||t==='gold'||t==='cosmic')u.stats.cow++;pev(u,'mprog','all');if(t==='cow'||t==='gold'||t==='cosmic')pev(u,'mprog','cow');if(t==='tractor')pev(u,'mprog','tractor');if(t==='farmer')pev(u,'mprog','farmer');if(t==='farmer')u.stats.farmer++;if(t==='tractor')u.stats.tractor++;
@@ -1543,7 +1566,7 @@ loadDaily();readChallenge();
 let hudT=0;
 function hud(dt){if(RCAM){RCAM.t-=dt;$('rcam').hidden=!(RCAM.t>0&&me&&!me.alive&&state==='play');if(RCAM.t<=0)RCAM=null}edgeArrow();if(state==='play'){minimap(dt);const Lv=L_(me);$('score').textContent=me.score;$('lvl').textContent=_t(`Уровень ${me.lvl+1} · луч ${Lv.str>=12?'тянет тракторы':Lv.str>=6?'тянет всё, кроме тракторов':'коровы и мельче'}`,`Level ${me.lvl+1} · beam lifts ${Lv.str>=12?'tractors':Lv.str>=6?'all but tractors':'cows and smaller'}`);
   $('sh').style.width=Math.max(0,me.shield)+'%';$('sh').style.background=me.shield<35?'#ff5a4a':'#6fd3ff';$('cgi').style.width=(me.cargo.length/Lv.cap*100)+'%';{const t=_t('Ур. ','Lv ')+(me.lvl+1),c=me.cargo.length+'/'+Lv.cap;if($('lvS').textContent!==t)$('lvS').textContent=t;if($('cgN').textContent!==c)$('cgN').textContent=c}
-  const pc=$('pc');if(me.cd>0)pc.textContent=_t(`Импульс через ${Math.ceil(me.cd)} с`,`Pulse in ${Math.ceil(me.cd)}s`);else pc.innerHTML=_t('Импульс <b>готов</b>','Pulse <b>ready</b>');$('bPulse').style.setProperty('--r',me.cd>0?1-me.cd/pcd():1);{const g=GAD.find(q=>q.id===me.gad)||GAD[0],gn=tx(g.n);const sp=document.createElement('span');sp.textContent=' · '+(me.gcd>0?`${gn} ${Math.ceil(me.gcd)}${_t(' с','s')}`:gn+' ✓');pc.append(sp);const bg=$('bGad');if(bg.textContent!==gn.toUpperCase())bg.textContent=gn.toUpperCase();bg.style.setProperty('--r',me.gcd>0?1-me.gcd/gcdOf(g):1)}
+  const pc=$('pc');if(me.cd>0)pc.textContent=_t(`Импульс через ${Math.ceil(me.cd)} с`,`Pulse in ${Math.ceil(me.cd)}s`);else pc.innerHTML=_t('Импульс <b>готов</b>','Pulse <b>ready</b>');$('bPulse').style.setProperty('--r',me.cd>0?1-me.cd/pcd():1);{const tg=me.cd<=0&&me.alive&&ufos.some(v=>v!==me&&v.alive&&!mate(me,v)&&hyp(v.x-me.x,v.z-me.z)<PR);$('bPulse').classList.toggle('tgt',tg)}{const g=GAD.find(q=>q.id===me.gad)||GAD[0],gn=tx(g.n);const sp=document.createElement('span');sp.textContent=' · '+(me.gcd>0?`${gn} ${Math.ceil(me.gcd)}${_t(' с','s')}`:gn+' ✓');pc.append(sp);const bg=$('bGad');if(bg.textContent!==gn.toUpperCase())bg.textContent=gn.toUpperCase();bg.style.setProperty('--r',me.gcd>0?1-me.gcd/gcdOf(g):1)}
   if(me.score!==hud.ls){if(hud.ls!=null&&me.score>hud.ls){const sc=$('score');sc.classList.remove('bump');void sc.offsetWidth;sc.classList.add('bump')}hud.ls=me.score}tutTick(dt);
   if(challenge){$('chl').textContent=me.score>challenge?_t(`Вызов побит! (${challenge})`,`Challenge beaten! (${challenge})`):_t(`Вызов друга: ${me.score} / ${challenge}`,`Friend's challenge: ${me.score} / ${challenge}`);if(!chBeat&&me.score>challenge){chBeat=true;banner(_t('Вызов побит!','Challenge beaten!'),_t(`Ты обогнал результат друга: ${challenge}`,`You beat your friend's score: ${challenge}`));sfx.revenge()}}
   const pw=$('pw');pw.hidden=!me.pw;if(me.pw)pw.textContent=`${tx(PWT[me.pw.k].n)} · ${Math.ceil(me.pw.t)}${_t(' с','s')}`;if(kbHold(me)){pw.hidden=false;pw.textContent=_t('МЕГА-ЛУЧ у тебя · +2 очка/с','MEGA BEAM is yours · +2 pts/s')}else if(me.boost>0&&!me.pw){pw.hidden=false;pw.textContent=_t('НЕОН-УСКОРЕНИЕ!','NEON BOOST!')}
@@ -1694,6 +1717,7 @@ for(const b of document.querySelectorAll('.fsbtn,#mFs'))b.onclick=toggleFS;fsLab
 let PAUSED=false;
 function pauseOpen(){if(!(state==='play'||state==='wait')||PAUSED)return;PAUSED=true;for(const k in keys)keys[k]=0;$('pause').hidden=false;$('pnote').textContent=NET.on?_t('Онлайн-игра не останавливается: соперники продолжают играть.','Online games keep running: your rivals are still playing.'):_t('Игра остановлена.','The game is paused.');$('pMus').checked=MUS.on;$('pAuto').checked=autoBeam;fsLabels();sfx.tick(3)}
 function pauseClose(){PAUSED=false;$('pause').hidden=true}
+matchMedia('(orientation:portrait)').addEventListener('change',e=>{if(e.matches&&document.body.classList.contains('tch')&&!NET.on)pauseOpen()});
 $('bZoom').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();setZoom(ZOOM<1.15?1.35:ZOOM<1.5?1.7:1);sfx.tick(2)});function zLab(){$('zLab').textContent='×'+(ZOOM<1.15?1:ZOOM<1.5?2:3)}zLab();
 $('bPause').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();pauseOpen()});
 $('pRes').onclick=pauseClose;$('pMus').onchange=e=>setMusic(e.target.checked);$('pAuto').onchange=e=>setAuto(e.target.checked);
@@ -1916,5 +1940,11 @@ R.setAnimationLoop(now=>{const raw=Math.min(.25,(now-last)/1000),dt=Math.min(.03
 // iPhone: двойной тап и щипок не должны увеличивать страницу — иначе играть невозможно
 (function(){var lt=0;document.addEventListener('touchend',function(e){var n=Date.now(),t=e.target;if(n-lt<350&&!(t.closest&&t.closest('button,input,label,a,select,textarea,#touch')))e.preventDefault();lt=n},{passive:false});
 ['gesturestart','gesturechange','gestureend','dblclick'].forEach(function(ev){document.addEventListener(ev,function(e){e.preventDefault()},{passive:false})})})();
+</script>
+<script>
+/* Android: при первом касании пробуем полноэкранный режим и поворот */
+(function(){const P=()=>matchMedia('(orientation:portrait)').matches;const go=()=>{if(!document.body.classList.contains('tch'))return;const so=screen.orientation;if(!so||!so.lock)return;
+  const lock=()=>so.lock('landscape').catch(()=>{});if(document.fullscreenElement)lock();else if(document.documentElement.requestFullscreen&&P())document.documentElement.requestFullscreen({navigationUI:'hide'}).then(lock).catch(()=>{})};
+  document.getElementById('rot').addEventListener('click',go);addEventListener('pointerdown',()=>{if(P())go()},{once:true})})();
 </script>
 </body></html>

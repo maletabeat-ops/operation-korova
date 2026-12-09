@@ -3,6 +3,8 @@ services:
     name: operation-korova
     runtime: node
     plan: free
+    autoDeploy: true
+    branch: main
     buildCommand: npm install
     startCommand: node server.js
     healthCheckPath: /healthz
