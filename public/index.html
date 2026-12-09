@@ -612,6 +612,124 @@ body.tch.jr #emo{right:auto;left:calc(max(14px,env(safe-area-inset-left)) + 146p
  #pause .pcard #pRes{grid-column:1;grid-row:3/span 2;min-height:96px;margin:0;font-size:22px}
  #pause .pcard #pFs,#pause .pcard .opt,#pause .pcard .danger{grid-column:2;margin:0;min-height:40px;font-size:14px;padding:6px 12px}
  #pause .pcard .danger{grid-column:1;grid-row:5}#pause .pcard [data-t=pKeys]{display:none}}
+
+/* ===================== Меню v5: единый стиль (soft low-poly, ночь, изумруд) ===================== */
+:root{--acc:#3CFFB0;--em:#2EE6A6;--em2:#3CFFB0;--navy:#0B1220;--navy2:#121A2F;--amb:#FFB347;--txt:#EEF2FF;--txt2:#A9B3CF}
+#menu{background:var(--navy)}
+/* фон главного экрана: одна картинка, без чёрных полей */
+#menu.home .stage .art,#menu .stage .art.a5{display:block}
+#menu.home .stage::before{content:none}
+#menu .art.a5{left:clamp(calc(100cqw - var(--wi)),calc(30cqw - .27 * var(--wi)),0px);transform-origin:27% 40%;animation:mkb5 34s ease-in-out infinite alternate}
+@keyframes mkb5{from{scale:1;translate:0 -50%}to{scale:1.07;translate:.6cqw -50.6%}}
+#menu .art.a5 .abg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.a5 .h5beam{position:absolute;inset:0;clip-path:polygon(20.6% 34.5%,30.6% 34.5%,37.6% 79.5%,17.4% 79.5%);background:repeating-linear-gradient(180deg,rgba(190,255,225,0) 0 2.2cqh,rgba(190,255,225,.16) 2.6cqh,rgba(190,255,225,0) 3.4cqh);background-size:100% 6cqh;mix-blend-mode:screen;animation:h5b 1.6s linear infinite,h5bp 3.2s ease-in-out infinite}
+@keyframes h5b{to{background-position:0 -6cqh}}@keyframes h5bp{0%,100%{opacity:.55}50%{opacity:1}}
+.a5 .h5core{position:absolute;left:21%;top:30%;width:9%;height:7%;border-radius:50%;background:radial-gradient(closest-side,rgba(220,255,240,.75),rgba(60,255,176,0));mix-blend-mode:screen;animation:h5bp 2.4s ease-in-out infinite}
+.a5 .h5ring{position:absolute;left:11.4%;top:19%;width:27.4%;height:11%;border-radius:50%;box-shadow:0 0 2.2cqw .4cqw rgba(60,255,176,.55),inset 0 0 1.2cqw rgba(60,255,176,.5);mix-blend-mode:screen;animation:h5r 2.8s ease-in-out infinite}
+@keyframes h5r{0%,100%{opacity:.25}50%{opacity:.85}}
+.a5 .h5lamp i{position:absolute;width:3.2%;height:3.4%;margin:-1.7% 0 0 -1.6%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,240,190,.95),rgba(255,179,71,.35) 55%,rgba(255,179,71,0));mix-blend-mode:screen;animation:h5l 2.8s ease-in-out infinite}
+@keyframes h5l{0%,100%{opacity:.15;transform:scale(.8)}40%{opacity:1;transform:scale(1.15)}}
+.a5 .h5moon{position:absolute;left:71.5%;top:1.5%;width:8%;height:14.4%;border-radius:50%;background:radial-gradient(closest-side,rgba(220,235,255,.55),rgba(220,235,255,0));mix-blend-mode:screen;animation:h5m 6s ease-in-out infinite}
+@keyframes h5m{0%,100%{opacity:.4;transform:scale(1)}50%{opacity:.9;transform:scale(1.12)}}
+.a5 .h5win i{position:absolute;border-radius:2px;background:rgba(255,190,90,.9);box-shadow:0 0 1.4cqw .3cqw rgba(255,179,71,.65);mix-blend-mode:screen;animation:h5w 4.5s ease-in-out infinite}
+@keyframes h5w{0%,100%{opacity:.35}30%{opacity:.75}55%{opacity:.45}75%{opacity:.9}}
+.a5 .h5up i{position:absolute;top:76%;width:var(--s);height:var(--s);border-radius:50%;background:#d8ffef;box-shadow:0 0 8px 2px rgba(60,255,176,.8);opacity:0;animation:h5u var(--d) linear infinite}
+@keyframes h5u{0%{transform:translateY(0);opacity:0}15%{opacity:.95}85%{opacity:.7}100%{transform:translateY(-38cqh);opacity:0}}
+.a5 .h5tw i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 6px 1px rgba(200,220,255,.9);animation:h5t var(--d) ease-in-out infinite}
+@keyframes h5t{0%,100%{opacity:.1;transform:scale(.6)}50%{opacity:1;transform:scale(1.3)}}
+.a5 .h5ff i,.bg5 .ff5 i{position:absolute;width:6px;height:6px;border-radius:50%;background:#f4ffb0;box-shadow:0 0 10px 3px rgba(220,255,120,.75);opacity:0;animation:h5f var(--d) ease-in-out infinite}
+@keyframes h5f{0%{transform:translate(0,0);opacity:0}20%{opacity:1}50%{transform:translate(calc(var(--dx) * .6),calc(var(--dy) * .5));opacity:.35}75%{opacity:1}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+.a5 .moo5{position:absolute;left:31.5%;top:46%;padding:.35em .75em;border-radius:1em 1em 1em .2em;background:#fff;color:#16203a;font:400 clamp(12px,1.25cqw,22px) 'Russo One',sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.35);opacity:0;transform-origin:left bottom;animation:h5moo 9s ease-out infinite;animation-delay:-5s}
+@keyframes h5moo{0%,62%{opacity:0;transform:scale(.4)}66%{opacity:1;transform:scale(1.08)}69%,86%{opacity:1;transform:scale(1)}92%,100%{opacity:0;transform:scale(.9) translateY(-6px)}}
+#menu.home .vig{background:linear-gradient(90deg,rgba(11,18,32,0) 42%,rgba(11,18,32,.5) 72%,rgba(11,18,32,.72) 100%),linear-gradient(180deg,rgba(11,18,32,.55) 0,rgba(11,18,32,0) 16%,rgba(11,18,32,0) 70%,rgba(11,18,32,.6) 100%)}
+/* фон внутренних экранов: затемнённая ферма */
+.bg5{position:absolute;inset:0;z-index:0;background:var(--navy) url(assets/sub-bg.webp) center/cover no-repeat;opacity:0;transition:opacity .45s;pointer-events:none}
+.bg5 .ff5{position:absolute;inset:0}
+#menu.sub:not(.shopv) .bg5{opacity:1}
+#menu.sub:not(.shopv) .stage{display:none}
+#menu.sub:not(.shopv):not(.wide) .side{margin:0 auto;width:min(760px,100%);--side:min(760px,100%)}
+#menu.sub:not(.shopv) .side::before{inset:0;-webkit-mask:none;mask:none;border-radius:0;background:linear-gradient(180deg,rgba(11,18,32,.35),rgba(11,18,32,.72));-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+#menu.wide .side::before{background:linear-gradient(180deg,rgba(11,18,32,.3),rgba(11,18,32,.65))}
+/* главный экран: всё справа, сцена слева открыта */
+.view.hub{grid-template-columns:1fr minmax(330px,min(38vw,470px));grid-template-rows:1fr auto;gap:12px;padding:86px 28px 22px}
+.hlogo{grid-column:2;grid-row:1;align-self:start;justify-self:center;text-align:center;transform:rotate(-2deg);transform-origin:center;margin-top:8px}
+.logo .l1{color:var(--txt);text-shadow:0 0 14px rgba(60,255,176,.35)}
+.logo .l2{color:var(--em2);text-shadow:0 0 24px rgba(60,255,176,.5),0 3px 0 #14936a,0 6px 0 #0a4a36,0 12px 18px rgba(0,0,0,.55)}
+.hright{grid-column:2;grid-row:2;display:flex;flex-direction:column;gap:12px}
+.hright #gift{margin:0}
+.hub .hleft{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-self:auto}
+.hub .tile{min-height:104px;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:6px;padding:12px 14px;border-radius:22px;box-shadow:0 5px 0 rgba(0,0,0,.28),0 10px 24px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.28)}
+.hub .tile b{font-size:18px}.hub .tile small{font-size:11.5px}
+.hub .tshop{background:linear-gradient(160deg,#ffd598,#FFB347 55%,#f0902e);color:#3b1d00;animation:none}
+.hub .tshop::after{animation-duration:5s}
+.hub .tshop .sbag{position:absolute;right:6px;top:4px;width:58px;height:58px}
+.hub .tmis{background:linear-gradient(160deg,#1d5c50,#123b36);color:#e6fff6;border:1px solid rgba(60,255,176,.32)}
+.hub .tmis .ic{position:absolute;right:14px;top:14px;width:30px;height:30px;color:var(--em2)}
+.hub .bdg{right:auto;left:12px;top:10px}
+.hub .tile span{position:relative;z-index:1}
+#menu .hright #goOn{min-height:100px;margin:0;border-radius:26px;clip-path:none;padding:12px 22px;background:linear-gradient(180deg,#9dffdb,#3CFFB0 45%,#22d494);color:#042a1d;box-shadow:0 6px 0 #138a62,0 0 0 rgba(60,255,176,0);animation:pl5 2.2s ease-in-out infinite}
+#menu .hright #goOn b{font-size:clamp(28px,2.6vw,38px);letter-spacing:.06em}
+#menu .hright #goOn small{font:600 13px Rubik,sans-serif;opacity:.8;text-transform:none;letter-spacing:0}
+#menu .hright #goOn::before{width:54px;height:54px;background-color:#063a29;background-size:30px}
+#menu .hright #goOn:hover{filter:brightness(1.06)}#menu .hright #goOn:active{transform:translateY(3px);box-shadow:0 3px 0 #138a62}
+@keyframes pl5{0%,100%{box-shadow:0 6px 0 #138a62,0 0 0 0 rgba(60,255,176,0)}50%{box-shadow:0 6px 0 #138a62,0 0 36px 4px rgba(60,255,176,.55)}}
+.hsec{display:flex;gap:10px}
+.hub .thow{flex:1;min-height:46px;flex-direction:row;align-items:center;justify-content:center;gap:8px;padding:6px 14px;border-radius:16px;background:rgba(11,18,32,.72);border:1px solid rgba(255,255,255,.12);color:var(--txt2);box-shadow:none}
+.hub .thow .ic{width:22px;height:22px}.hub .thow b{font-size:13px}.hub .thow small{display:none}
+.hub .thow:hover{color:#fff;border-color:rgba(60,255,176,.4)}
+#vMain .msel,#vMain .hrow{display:none}
+/* верхняя панель */
+.ppl,.lgb,.cur,.tic{background:rgba(11,18,32,.78);border-color:rgba(255,255,255,.13);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.lgb{border-color:color-mix(in srgb,var(--lc) 60%,transparent)}
+.av{background:conic-gradient(var(--em2) var(--p),#1c2747 0)}.av b{background:radial-gradient(circle at 35% 30%,#2b4f7a,#121a2f)}
+.cur em{background:linear-gradient(180deg,#9dffdb,#2EE6A6);color:#04251a}
+.pn small{color:var(--amb)}
+.cur:hover,.tic:hover{border-color:rgba(60,255,176,.6)}
+#tbar{background:linear-gradient(180deg,rgba(11,18,32,.7),rgba(11,18,32,0))}
+/* общие кнопки и экраны */
+.btn{background:var(--em2);color:#042a1d;box-shadow:0 5px 0 #138a62;border-radius:16px}
+.btn2{border-color:rgba(255,255,255,.14);background:rgba(11,18,32,.55);border-radius:14px;color:var(--txt)}
+.btn2:hover{border-color:rgba(60,255,176,.5)}
+#menu .play{border-radius:22px;clip-path:none;background:linear-gradient(180deg,#9dffdb,#3CFFB0 45%,#22d494);color:#042a1d}
+#menu .play::before{background-color:#063a29}
+.vh .back{clip-path:none;border-radius:14px;background:rgba(18,26,47,.85);border:1px solid rgba(60,255,176,.3);color:#d6fff0}
+.vh .back:hover{border-color:var(--em2)}
+.vh h2{color:var(--txt)}
+#menu .sl em{background:var(--em2);color:#042a1d}
+#menu .chips button.on,#menu .chips button[aria-pressed=true]{border-color:var(--em2)!important;box-shadow:0 0 0 2px rgba(60,255,176,.35),0 0 22px rgba(60,255,176,.25)}
+.card,.pcard{background:rgba(14,21,40,.94);border:1px solid rgba(60,255,176,.18);border-radius:22px}
+/* онлайн недоступен: на экране игры остаётся одиночная */
+#vPlay.off #olFind,#vPlay.off #olNew,#vPlay.off .codein,#vPlay.off #srvs,#vPlay.off .ola>.sl{display:none}
+#vPlay.off #olSolo{min-height:72px;font:400 22px 'Russo One',sans-serif;background:linear-gradient(180deg,#9dffdb,#3CFFB0 45%,#22d494);color:#042a1d;border:0;box-shadow:0 5px 0 #138a62}
+/* телефон горизонтально */
+@media (max-height:500px){
+  .view.hub{grid-template-columns:1fr minmax(280px,44vw);padding:62px 14px 10px;gap:8px}
+  .hlogo{margin-top:0}.hlogo .l1{font-size:11px}.hlogo .l2{font-size:clamp(26px,4.4vw,36px)}
+  .hright{gap:8px}.hub .hleft{gap:8px}
+  .hub .tile{min-height:68px;padding:8px 10px;border-radius:16px}.hub .tile b{font-size:14px}.hub .tile small{font-size:10px}
+  .hub .tshop .sbag{width:40px;height:40px}.hub .tmis .ic{width:22px;height:22px;right:10px;top:10px}
+  #menu .hright #goOn{min-height:64px;border-radius:18px;padding:6px 14px}#menu .hright #goOn b{font-size:24px}#menu .hright #goOn small{font-size:11px}#menu .hright #goOn::before{width:38px;height:38px;background-size:22px}
+  .hub .thow{min-height:34px}.hub .thow b{font-size:11px}
+  .hright #gift{min-height:34px;font-size:12px;padding:4px 10px}}
+/* узкий экран (окно компьютера портретом) */
+@media (max-aspect-ratio:1/1){
+  .view.hub{grid-template-columns:1fr;grid-template-rows:1fr auto auto}
+  .hlogo{grid-column:1;grid-row:2;align-self:end}
+  .hright{grid-column:1;grid-row:3}
+  #menu .art.a5{left:clamp(calc(100cqw - var(--wi)),calc(50cqw - .27 * var(--wi)),0px)}
+  .hub .hleft{grid-template-columns:1fr 1fr}
+  .hub .tile{flex-direction:column;align-items:flex-start;text-align:left}}
+
+/* v5 правки */
+.hub .tile{overflow:visible}.hub .tshop::after{display:none}
+.hub .tile span{max-width:100%}
+.hub .bdg{left:auto;right:-6px;top:-8px;min-width:24px;height:24px;line-height:24px;font-size:13px;padding:0 7px;box-shadow:0 0 0 3px rgba(11,18,32,.85)}
+.hub .tshop .sbag{right:14px}
+#menu.sub:not(.shopv):not(.wide) .side::before{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+@media (max-height:500px){.hlogo .l1{display:none}.hlogo .l2{font-size:clamp(22px,3.6vw,30px)}
+  .hub .tile{min-height:56px;gap:2px}.hub .tile small{display:none}.hub .tshop .sbag{width:34px;height:34px;top:6px}
+  #menu .hright #goOn{min-height:56px}.hub .thow{min-height:30px}.hright #gift{min-height:30px}}
+@media (max-aspect-ratio:1/1){.hlogo{grid-row:1;align-self:start;margin-top:4px}.hub .thow{flex-direction:row;align-items:center;justify-content:center}}
 </style></head><body>
 <div id="flash"></div><div id="hud"><div id="labels"></div>
 <div id="tl" hidden><div class="trow"><div id="score">0</div><span id="lvS"></span></div><div id="lvl"></div>
@@ -646,33 +764,34 @@ body.tch.jr #emo{right:auto;left:calc(max(14px,env(safe-area-inset-left)) + 146p
 </div>
 <p class="small mst" id="netst"></p>
 
-<div class="stage" aria-hidden="true"><div class="art">
-<img class="abg" src="assets/menu-bg.webp" srcset="assets/menu-bg-s.webp 1200w, assets/menu-bg.webp 2000w" sizes="(max-aspect-ratio:1/1) 90vh, 100vw" alt="" decoding="async">
-<i class="fx rays"></i><i class="fx beamfx"></i><i class="fx dust"></i><i class="fx side1"></i><i class="fx side2"></i><i class="fx moonfx"></i>
-<i class="slt g" style="left:32.25%;top:35.84%;animation-delay:-1.48s"></i><i class="slt g" style="left:37.35%;top:35.13%;animation-delay:-0.96s"></i><i class="slt g" style="left:42.1%;top:36.0%;animation-delay:-1.38s"></i><i class="slt o" style="left:30.75%;top:32.4%;animation-delay:-1.03s"></i><i class="slt o" style="left:37.85%;top:31.4%;animation-delay:-0.41s"></i><i class="slt c" style="left:35%;top:32%;animation-delay:-1.90s"></i><i class="slt c" style="left:40.25%;top:32.3%;animation-delay:-0.72s"></i>
-<div class="parts"><i class="pt lf" style="--x:31.1;--d:3.7s;--dl:-4.2s;--r:-326deg"></i><i class="pt sp" style="--x:45.0;--d:3.5s;--dl:-3.8s;--s:4.7px"></i><i class="pt sp" style="--x:28.0;--d:3.5s;--dl:-2.7s;--s:2.7px"></i><i class="pt lf" style="--x:37.4;--d:3.4s;--dl:-3.7s;--r:-172deg"></i><i class="pt sp" style="--x:39.7;--d:5.1s;--dl:-0.4s;--s:3.8px"></i><i class="pt sp" style="--x:23.4;--d:3.9s;--dl:-3.6s;--s:2.4px"></i><i class="pt lf" style="--x:33.7;--d:5.0s;--dl:-3.7s;--r:173deg"></i><i class="pt sp" style="--x:44.9;--d:3.8s;--dl:-3.8s;--s:3.9px"></i><i class="pt sp" style="--x:32.4;--d:5.0s;--dl:-0.4s;--s:2.2px"></i><i class="pt lf" style="--x:27.8;--d:5.4s;--dl:-2.8s;--r:-79deg"></i><i class="pt sp" style="--x:35.0;--d:6.2s;--dl:-2.4s;--s:2.7px"></i><i class="pt sp" style="--x:27.0;--d:5.8s;--dl:-0.5s;--s:2.9px"></i><i class="pt lf" style="--x:35.9;--d:4.3s;--dl:-2.9s;--r:223deg"></i><i class="pt sp" style="--x:49.4;--d:3.6s;--dl:-2.7s;--s:4.3px"></i><i class="pt sp" style="--x:26.3;--d:4.8s;--dl:-0.3s;--s:4.0px"></i><i class="pt lf" style="--x:43.4;--d:5.1s;--dl:-5.7s;--r:-79deg"></i><i class="pt sp" style="--x:31.5;--d:4.4s;--dl:-3.2s;--s:4.4px"></i><i class="pt sp" style="--x:23.9;--d:3.5s;--dl:-1.8s;--s:4.1px"></i><i class="pt lf" style="--x:23.8;--d:5.6s;--dl:-2.0s;--r:191deg"></i><i class="pt sp" style="--x:49.8;--d:5.9s;--dl:-1.8s;--s:3.2px"></i><i class="pt sp" style="--x:40.7;--d:3.3s;--dl:-3.0s;--s:2.5px"></i><i class="pt lf" style="--x:25.3;--d:3.4s;--dl:-5.0s;--r:-268deg"></i></div>
-<div class="cowwrap"><img class="acow" src="assets/cow.webp" alt=""><span class="moo" data-t="moo">MOO?!</span></div>
-<i class="fx emit"></i><i class="fx flash"></i>
-<div class="tw"><i style="left:86.7%;top:19.1%;animation-delay:-3.7s;animation-duration:3.2s"></i><i style="left:59.8%;top:19.3%;animation-delay:-1.1s;animation-duration:2.3s"></i><i style="left:72.2%;top:25.7%;animation-delay:-2.8s;animation-duration:4.5s"></i><i style="left:84.1%;top:18.4%;animation-delay:-0.9s;animation-duration:2.2s"></i><i style="left:59.1%;top:30.3%;animation-delay:-0.0s;animation-duration:4.1s"></i><i style="left:60.6%;top:14.1%;animation-delay:-0.6s;animation-duration:3.3s"></i><i style="left:80.7%;top:15.7%;animation-delay:-0.5s;animation-duration:4.1s"></i><i style="left:96.7%;top:30.2%;animation-delay:-3.0s;animation-duration:3.1s"></i><i style="left:92.9%;top:42.9%;animation-delay:-2.7s;animation-duration:3.4s"></i><i style="left:70.7%;top:18.9%;animation-delay:-1.9s;animation-duration:3.0s"></i><i style="left:61.0%;top:44.3%;animation-delay:-1.8s;animation-duration:2.3s"></i><i style="left:80.2%;top:6.4%;animation-delay:-2.3s;animation-duration:3.3s"></i><i style="left:96.6%;top:28.4%;animation-delay:-0.3s;animation-duration:2.5s"></i><i style="left:69.7%;top:29.3%;animation-delay:-3.8s;animation-duration:3.5s"></i><i style="left:74.3%;top:7.0%;animation-delay:-2.0s;animation-duration:4.4s"></i><i style="left:74.6%;top:15.4%;animation-delay:-0.6s;animation-duration:3.9s"></i></div><i class="shoot"></i>
+<div class="bg5" aria-hidden="true"><div class="ff5"><i style="left:69.2%;top:35.8%;--d:6.3s;animation-delay:-6.9s;--dx:-7px;--dy:-57px"></i><i style="left:92.1%;top:71.2%;--d:10.8s;animation-delay:-0.8s;--dx:36px;--dy:-57px"></i><i style="left:84.8%;top:59.5%;--d:8.0s;animation-delay:-5.5s;--dx:43px;--dy:-48px"></i><i style="left:14.4%;top:64.2%;--d:7.4s;animation-delay:-1.1s;--dx:-34px;--dy:-58px"></i><i style="left:21.4%;top:50.3%;--d:7.8s;animation-delay:-7.6s;--dx:-21px;--dy:-37px"></i><i style="left:19.1%;top:52.6%;--d:6.1s;animation-delay:-2.5s;--dx:-48px;--dy:-27px"></i><i style="left:54.9%;top:42.3%;--d:8.8s;animation-delay:-9.3s;--dx:-39px;--dy:-23px"></i><i style="left:43.5%;top:62.2%;--d:11.0s;animation-delay:-3.9s;--dx:1px;--dy:-29px"></i><i style="left:96.3%;top:52.3%;--d:11.0s;animation-delay:-7.1s;--dx:14px;--dy:-42px"></i><i style="left:35.4%;top:33.5%;--d:6.8s;animation-delay:-0.7s;--dx:24px;--dy:-48px"></i><i style="left:17.7%;top:35.5%;--d:11.0s;animation-delay:-8.7s;--dx:17px;--dy:-47px"></i><i style="left:25.3%;top:49.0%;--d:8.8s;animation-delay:-1.6s;--dx:-5px;--dy:-48px"></i><i style="left:94.3%;top:93.2%;--d:9.3s;animation-delay:-2.4s;--dx:47px;--dy:-46px"></i><i style="left:36.2%;top:30.1%;--d:8.3s;animation-delay:-4.7s;--dx:0px;--dy:-51px"></i><i style="left:50.5%;top:30.3%;--d:7.6s;animation-delay:-0.9s;--dx:-10px;--dy:-58px"></i><i style="left:4.2%;top:49.8%;--d:7.4s;animation-delay:-5.9s;--dx:3px;--dy:-26px"></i><i style="left:65.1%;top:76.5%;--d:11.3s;animation-delay:-3.9s;--dx:-17px;--dy:-16px"></i><i style="left:16.3%;top:77.1%;--d:9.9s;animation-delay:-0.4s;--dx:34px;--dy:-20px"></i></div></div>
+<div class="stage" aria-hidden="true"><div class="art a5">
+<img class="abg" src="assets/home-bg.webp" srcset="assets/home-bg-s.webp 1200w, assets/home-bg.webp 2000w" sizes="100vw" alt="" decoding="async">
+<i class="h5beam"></i><i class="h5core"></i><i class="h5ring"></i><i class="h5moon"></i>
+<div class="h5up"><i style="left:25.5%;--d:2.9s;animation-delay:-3.0s;--s:3.3px"></i><i style="left:28.5%;--d:3.3s;animation-delay:-0.3s;--s:5.0px"></i><i style="left:21.5%;--d:3.5s;animation-delay:-0.3s;--s:3.4px"></i><i style="left:26.9%;--d:4.3s;animation-delay:-0.6s;--s:3.9px"></i><i style="left:29.8%;--d:4.5s;animation-delay:-2.7s;--s:4.6px"></i><i style="left:34.7%;--d:2.7s;animation-delay:-3.9s;--s:4.2px"></i><i style="left:23.0%;--d:2.8s;animation-delay:-1.4s;--s:6.3px"></i><i style="left:23.5%;--d:3.8s;animation-delay:-2.9s;--s:4.5px"></i><i style="left:28.7%;--d:2.7s;animation-delay:-0.3s;--s:3.8px"></i><i style="left:30.5%;--d:3.5s;animation-delay:-1.4s;--s:5.3px"></i><i style="left:27.3%;--d:3.2s;animation-delay:-3.7s;--s:5.8px"></i><i style="left:24.4%;--d:3.7s;animation-delay:-2.4s;--s:6.5px"></i><i style="left:31.2%;--d:3.2s;animation-delay:-4.5s;--s:3.5px"></i><i style="left:26.9%;--d:4.1s;animation-delay:-0.7s;--s:5.0px"></i><i style="left:21.5%;--d:3.9s;animation-delay:-3.5s;--s:5.3px"></i><i style="left:33.3%;--d:3.2s;animation-delay:-3.2s;--s:5.4px"></i><i style="left:29.1%;--d:3.5s;animation-delay:-3.9s;--s:6.8px"></i><i style="left:27.6%;--d:3.9s;animation-delay:-0.3s;--s:5.8px"></i><i style="left:30.1%;--d:4.6s;animation-delay:-3.8s;--s:4.1px"></i><i style="left:26.4%;--d:3.9s;animation-delay:-0.1s;--s:4.8px"></i><i style="left:23.4%;--d:2.8s;animation-delay:-0.3s;--s:6.1px"></i><i style="left:22.8%;--d:3.1s;animation-delay:-1.8s;--s:6.5px"></i></div>
+<div class="h5lamp"><i style="left:15.25%;top:30.6%;animation-delay:0.00s"></i><i style="left:18.85%;top:27.5%;animation-delay:-0.35s"></i><i style="left:25.3%;top:25.7%;animation-delay:-0.70s"></i><i style="left:31.85%;top:25.7%;animation-delay:-1.05s"></i><i style="left:35.5%;top:27.5%;animation-delay:-1.40s"></i><i style="left:35.25%;top:30.5%;animation-delay:-1.75s"></i><i style="left:15.85%;top:33.3%;animation-delay:-2.10s"></i><i style="left:19.75%;top:35.1%;animation-delay:-2.45s"></i></div>
+<div class="h5win"><i style="left:82.4%;top:60.6%;width:1.7%;height:2.6%;animation-delay:0.0s"></i><i style="left:91.2%;top:62.0%;width:1.1%;height:3.0%;animation-delay:-1.3s"></i><i style="left:93.7%;top:62.0%;width:1.1%;height:3.0%;animation-delay:-2.6s"></i></div>
+<div class="h5tw"><i style="left:60.9%;top:22.2%;--d:3.8s;animation-delay:-4.5s"></i><i style="left:64.8%;top:42.4%;--d:3.5s;animation-delay:-2.7s"></i><i style="left:82.8%;top:26.5%;--d:3.0s;animation-delay:-2.6s"></i><i style="left:72.8%;top:36.5%;--d:2.3s;animation-delay:-2.8s"></i><i style="left:54.7%;top:14.2%;--d:4.3s;animation-delay:-2.5s"></i><i style="left:73.1%;top:35.4%;--d:4.7s;animation-delay:-2.2s"></i><i style="left:76.1%;top:24.2%;--d:3.5s;animation-delay:-3.5s"></i><i style="left:66.7%;top:25.5%;--d:3.4s;animation-delay:-4.7s"></i><i style="left:81.3%;top:40.6%;--d:4.8s;animation-delay:-1.3s"></i><i style="left:73.0%;top:43.5%;--d:4.5s;animation-delay:-0.7s"></i><i style="left:47.2%;top:21.5%;--d:2.2s;animation-delay:-1.2s"></i><i style="left:44.3%;top:31.5%;--d:4.4s;animation-delay:-4.5s"></i><i style="left:49.1%;top:33.5%;--d:4.0s;animation-delay:-0.7s"></i><i style="left:92.1%;top:44.6%;--d:2.7s;animation-delay:-4.8s"></i><i style="left:63.5%;top:23.4%;--d:5.0s;animation-delay:-4.2s"></i><i style="left:49.5%;top:21.0%;--d:3.5s;animation-delay:-1.7s"></i><i style="left:51.5%;top:16.0%;--d:4.2s;animation-delay:-0.1s"></i><i style="left:59.6%;top:29.5%;--d:3.5s;animation-delay:-0.3s"></i><i style="left:98.1%;top:36.7%;--d:4.9s;animation-delay:-0.5s"></i><i style="left:55.7%;top:3.7%;--d:4.3s;animation-delay:-1.4s"></i><i style="left:47.6%;top:20.6%;--d:4.7s;animation-delay:-4.1s"></i><i style="left:55.3%;top:8.6%;--d:4.8s;animation-delay:-2.9s"></i></div>
+<div class="h5ff"><i style="left:9.7%;top:79.5%;--d:8.3s;animation-delay:-8.8s;--dx:26px;--dy:-15px"></i><i style="left:28.7%;top:78.5%;--d:7.2s;animation-delay:-8.8s;--dx:37px;--dy:-44px"></i><i style="left:18.9%;top:73.0%;--d:6.4s;animation-delay:-4.8s;--dx:7px;--dy:-39px"></i><i style="left:2.4%;top:78.6%;--d:7.2s;animation-delay:-5.7s;--dx:36px;--dy:-22px"></i><i style="left:51.5%;top:84.5%;--d:9.1s;animation-delay:-0.5s;--dx:32px;--dy:-19px"></i><i style="left:86.0%;top:89.9%;--d:7.4s;animation-delay:-4.0s;--dx:-32px;--dy:-25px"></i><i style="left:8.0%;top:68.0%;--d:6.3s;animation-delay:-1.6s;--dx:-13px;--dy:-48px"></i><i style="left:2.0%;top:70.5%;--d:5.6s;animation-delay:-3.6s;--dx:-38px;--dy:-15px"></i><i style="left:61.0%;top:70.5%;--d:6.5s;animation-delay:-3.5s;--dx:-11px;--dy:-45px"></i><i style="left:83.5%;top:95.8%;--d:7.8s;animation-delay:-4.8s;--dx:-33px;--dy:-46px"></i><i style="left:34.9%;top:73.9%;--d:10.0s;animation-delay:-1.6s;--dx:-38px;--dy:-12px"></i><i style="left:52.7%;top:70.4%;--d:8.3s;animation-delay:-0.3s;--dx:2px;--dy:-11px"></i><i style="left:84.9%;top:86.9%;--d:6.6s;animation-delay:-3.7s;--dx:-27px;--dy:-19px"></i><i style="left:53.1%;top:89.4%;--d:7.0s;animation-delay:-2.2s;--dx:25px;--dy:-11px"></i><i style="left:83.9%;top:90.2%;--d:9.9s;animation-delay:-7.4s;--dx:-22px;--dy:-29px"></i><i style="left:36.1%;top:66.9%;--d:5.2s;animation-delay:-2.8s;--dx:-19px;--dy:-22px"></i><i style="left:93.8%;top:79.4%;--d:10.6s;animation-delay:-9.9s;--dx:36px;--dy:-35px"></i><i style="left:23.2%;top:72.8%;--d:6.2s;animation-delay:-2.0s;--dx:10px;--dy:-14px"></i><i style="left:82.7%;top:80.4%;--d:8.9s;animation-delay:-8.0s;--dx:-33px;--dy:-24px"></i><i style="left:89.3%;top:89.5%;--d:9.5s;animation-delay:-4.8s;--dx:-26px;--dy:-18px"></i><i style="left:33.9%;top:90.0%;--d:10.8s;animation-delay:-4.0s;--dx:-8px;--dy:-12px"></i><i style="left:71.6%;top:71.1%;--d:5.8s;animation-delay:-1.5s;--dx:32px;--dy:-18px"></i><i style="left:16.0%;top:90.8%;--d:10.9s;animation-delay:-6.6s;--dx:-12px;--dy:-28px"></i><i style="left:14.6%;top:66.4%;--d:10.8s;animation-delay:-6.5s;--dx:2px;--dy:-13px"></i><i style="left:43.6%;top:92.2%;--d:10.0s;animation-delay:-2.1s;--dx:-20px;--dy:-38px"></i><i style="left:25.1%;top:83.6%;--d:6.6s;animation-delay:-4.2s;--dx:-30px;--dy:-14px"></i></div>
+<span class="moo5" data-t="moo">MOO?!</span>
 </div><div class="vig"></div></div>
 <section class="view hub" id="vMain">
 <div class="hlogo logo"><span class="l1" data-t="logo1">OPERATION</span><span class="l2" data-t="logo2">MOO</span></div>
-<div class="hleft">
-<button class="tile tshop" data-v="vShop"><i class="sbag"></i><span><b data-t="hShop">Shop</b><small data-t="hShopS">Saucers, beams, gadgets</small></span><em class="bdg" id="shopBdg" hidden>!</em></button>
-<button class="tile tmis" data-v="vMis"><svg class="ic"><use href="#i-list"/></svg><span><b data-t="hMis">Contracts</b><small id="misSub"></small></span><em class="bdg" id="misBdg" hidden></em></button>
-<button class="tile thow" data-v="vHow"><svg class="ic"><use href="#i-how"/></svg><span><b data-t="how">How to play</b><small data-t="nHowS">Rules and points</small></span></button>
-</div>
 <div class="hright">
 <button id="gift" hidden></button>
 <div id="vs" hidden></div><div id="inv" hidden></div>
-<button class="msel" id="mSel"><i class="pm"></i><span><small data-t="selL">Mode &amp; map</small><b id="selSub"></b></span><em data-t="selCh">Change</em></button>
+<div class="hleft">
+<button class="tile tshop" data-v="vShop"><i class="sbag"></i><span><b data-t="hShop">Shop</b><small data-t="hShopS">Saucers, beams, gadgets</small></span><em class="bdg" id="shopBdg" hidden>!</em></button>
+<button class="tile tmis" data-v="vMis"><svg class="ic"><use href="#i-list"/></svg><span><b data-t="hMis">Contracts</b><small id="misSub"></small></span><em class="bdg" id="misBdg" hidden></em></button>
+</div>
 <button class="btn play" id="goOn" disabled data-t="loading">Loading…</button>
+<div class="hsec"><button class="tile thow" data-v="vHow"><svg class="ic"><use href="#i-how"/></svg><span><b data-t="how">How to play</b><small data-t="nHowS">Rules and points</small></span></button><button class="msel" id="mSel"><i class="pm"></i><span><small data-t="selL">Mode &amp; map</small><b id="selSub"></b></span><em data-t="selCh">Change</em></button></div>
 <div class="hrow"><button id="go" class="hb" disabled><svg class="ic"><use href="#i-solo"/></svg><span><b data-t="goSh">Solo</b><small data-t="goShS">vs bots, offline</small></span></button><button id="goFr" class="hb" disabled><svg class="ic"><use href="#i-fr"/></svg><span><b data-t="frSh">With a friend</b><small data-t="frShS">your own room</small></span></button></div>
 </div>
 </section>
 <div class="side">
 
-<section class="view" id="vPlay" hidden><div class="vh"><button class="back" data-t="back">Back</button><h2 data-t="olT">Online game</h2><div class="olstat" id="olstat"></div></div>
+<section class="view" id="vPlay" hidden><div class="vh"><button class="back" data-t="back">Back</button><h2 data-t="olT">Play</h2><div class="olstat" id="olstat"></div></div>
 <div class="olg"><div class="olc olm"><div class="sl"><em>1</em><span data-t="sMode">Mode</span></div><div class="chips pics" id="modes2"></div><div class="mrule" id="mRule"></div></div>
 <div class="olc olp"><div class="sl"><em>2</em><span data-t="sMap">Map</span></div><div class="chips pics mapc" id="maps2"></div><div class="mapnote" id="mapNote" hidden></div></div>
 <div class="olc ola"><div class="sl"><em>3</em><span data-t="sSrv">Server</span></div><div class="chips srv" id="srvs"></div>
@@ -735,7 +854,7 @@ body.tch.jr #emo{right:auto;left:calc(max(14px,env(safe-area-inset-left)) + 146p
 (function(){var l=null;try{l=localStorage.getItem('ufo_lang')}catch(e){}if(!l)l=/^ru\b|^ru-/i.test(navigator.language||'')?'ru':'en';window.LANG=l==='ru'?0:1;
 document.documentElement.lang=l;if(l!=='ru')return;
 var R={rotT:'Поверни телефон',rotS:'Игра идёт в горизонтальном режиме',optJr:'Джойстик справа, кнопки слева (телефон)',hShop:'Магазин',hShopS:'Тарелки, лучи, гаджеты',hMis:'Задания',selL:'Режим и карта',selCh:'Изменить',goSh:'Одиночная',goShS:'против ботов, без сети',frSh:'С другом',frShS:'своя комната',tGad:'Гаджеты',tUp:'Улучшения',optBs:'Звук луча',shield:'Щит',hold:'Трюм',clip:'● Клип 20 с',clipT:'Твой клип',cShare:'Поделиться',cSave:'Скачать',cClose:'Закрыть',wm:'ОПЕРАЦИЯ «КОРОВА»<small>играй бесплатно — ссылка в профиле</small>',hint:'WASD — полёт · Пробел — луч · E — импульс · Q — гаджет · 1–6 — эмодзи · Z, колесо — отдалить · M — музыка',pulse:'ИМПУЛЬС',beam:'ЛУЧ',
-title:'Операция «Корова»',tag:'Ангар пилота. Собери тарелку и утащи с фермы всё, что мычит.',tShape:'Корпус',tColor:'Окраска',tPilot:'Пилот',tBeam:'Луч',tTrail:'След',tArr:'Появление',tDrop:'Падение',tSet:'★ Наборы',xinfo:'★ — премиум-предметы за Ксенонит. Он даётся за новую лигу (+10), каждый 5-й уровень пилота (+5), 7-й день подарков (+10), космическую корову (+5) и первую победу дня (+2). Покупка Ксенонита за деньги — скоро.',loading:'Загрузка…',goFr:'Позвать друга',go:'Одиночная игра',how:'Как играть',toHangar:'В меню',pTitle:'Пауза',pRes:'Продолжить',pAuto:'Автолуч',pExit:'Выйти в главное меню',pKeys:'Esc или P — пауза · F — весь экран',olT:'Онлайн-игра',sSrv:'Сервер',olFind:'Найти игру',olFindS:'Быстрый подбор игроков на этот режим',olNew:'Комната для друзей',olJoin:'Войти',sScr:'Экран',goS:'Против ботов, работает без интернета',goFrS:'Своя комната и ссылка-приглашение',logo1:'ОПЕРАЦИЯ',logo2:'«КОРОВА»',tagl:'Похищай. Кради. Доставляй.',moo:'МУУ?!',callsign:'Позывной',nSel:'Карта и режим',nHangarS:'Корпус, окраска, луч, пилот, эффекты',nGearS:'Гаджеты и улучшения',nMis:'Заказы и лига',nSet:'Настройки',nSetS:'Звук, управление, язык',nHowS:'Правила и очки',back:'Назад',selOk:'Готово',sLang:'Язык',sCtl:'Управление и звук',optRec:'Запись клипов (кнопка «Клип 20 с»)',mHangar:'Ангар',mGear:'Снаряжение',mMis:'Задания',gGad:'Гаджет — клавиша Q или кнопка рядом с ЛУЧОМ',gUp:'Улучшения — работают всегда',optAuto:'Автолуч: луч включается сам, когда зависаешь над животным',sMode:'Режим',sMap:'Карта',optMus:'Музыка (клавиша M)',
+title:'Операция «Корова»',tag:'Ангар пилота. Собери тарелку и утащи с фермы всё, что мычит.',tShape:'Корпус',tColor:'Окраска',tPilot:'Пилот',tBeam:'Луч',tTrail:'След',tArr:'Появление',tDrop:'Падение',tSet:'★ Наборы',xinfo:'★ — премиум-предметы за Ксенонит. Он даётся за новую лигу (+10), каждый 5-й уровень пилота (+5), 7-й день подарков (+10), космическую корову (+5) и первую победу дня (+2). Покупка Ксенонита за деньги — скоро.',loading:'Загрузка…',goFr:'Позвать друга',go:'Одиночная игра',how:'Как играть',toHangar:'В меню',pTitle:'Пауза',pRes:'Продолжить',pAuto:'Автолуч',pExit:'Выйти в главное меню',pKeys:'Esc или P — пауза · F — весь экран',olT:'Играть',sSrv:'Сервер',olFind:'Найти игру',olFindS:'Быстрый подбор игроков на этот режим',olNew:'Комната для друзей',olJoin:'Войти',sScr:'Экран',goS:'Против ботов, работает без интернета',goFrS:'Своя комната и ссылка-приглашение',logo1:'ОПЕРАЦИЯ',logo2:'«КОРОВА»',tagl:'Похищай. Кради. Доставляй.',moo:'МУУ?!',callsign:'Позывной',nSel:'Карта и режим',nHangarS:'Корпус, окраска, луч, пилот, эффекты',nGearS:'Гаджеты и улучшения',nMis:'Заказы и лига',nSet:'Настройки',nSetS:'Звук, управление, язык',nHowS:'Правила и очки',back:'Назад',selOk:'Готово',sLang:'Язык',sCtl:'Управление и звук',optRec:'Запись клипов (кнопка «Клип 20 с»)',mHangar:'Ангар',mGear:'Снаряжение',mMis:'Задания',gGad:'Гаджет — клавиша Q или кнопка рядом с ЛУЧОМ',gUp:'Улучшения — работают всегда',optAuto:'Автолуч: луч включается сам, когда зависаешь над животным',sMode:'Режим',sMap:'Карта',optMus:'Музыка (клавиша M)',
 pts:'<span>Курица <b>5</b></span><span>Овца <b>10</b></span><span>Свинья <b>15</b></span><span>Корова <b>25</b></span><span>Фермер <b>40</b></span><span>Трактор <b>80</b></span>',
 rules:'<li>Держи луч над животным — оно взлетит и будет болтаться. Отпустишь — упадёт.</li><li>Полный трюм вези под корабль-матку в центре (на карте — «Б»). Разгрузка идёт по одному: чем дольше стоишь, тем выше множитель.</li><li><b>Импульс</b> (E, Shift или кнопка) оглушает тарелки рядом и вытряхивает груз из их трюма. Подбирай чужое!</li><li>Кто тебя обокрал — <b>обидчик</b>. Ударь его импульсом — бонус за месть.</li><li><b>Бонусы</b> — светящиеся кристаллы, которые корабль-матка сбрасывает над полями. Просто пролети сквозь кристалл: магнит, турбо или пузырь-щит. Их видно на карте ромбиками.</li><li>Очки за все раунды открывают корпуса, цвета, пилотов и лучи в ангаре.</li><li>Каждый день — три новых задания. Выполнил все — серия дней растёт.</li><li><b>Клип</b> (кнопка вверху или C) прячет интерфейс и замедляет яркие моменты — удобно записывать видео.</li><li>Говорят, иногда где-то в глуши бродит космическая корова…</li>'};
 document.querySelectorAll('[data-t]').forEach(function(e){var v=R[e.dataset.t];if(v!=null)e.innerHTML=v});
@@ -1389,7 +1508,7 @@ function drawSel(){const chip=(it,on,fn)=>{const b=document.createElement('butto
   for(const id of['modes','modes2'])$(id).replaceChildren(...MODES.map(m=>chip(m,m.id===selMode,()=>{selMode=m.id;LS.set('ufo_mode',m.id);drawSel();sfx.tick(3)})));
   for(const id of['maps','maps2'])$(id).replaceChildren(...[...MAPS,...SOON].map(m=>chip(m,m.id===selMap,()=>{if(m.soon){const n=$('mapNote');n.hidden=false;n.textContent=_t(`«${tx(m.n)}» ещё строится: свои животные, своя раскладка и механика. Появится в одном из следующих обновлений. Пока играем на Ночной ферме.`,`"${tx(m.n)}" is still being built: its own animals, layout and mechanics. Coming in a future update. For now we play on Night Farm.`);sfx.tick(1);return}$('mapNote').hidden=true;selMap=m.id;LS.set('ufo_map',m.id);if(m.id!=='random')applyMap(m.id);drawSel();sfx.tick(5)})));
   const M=MODES.find(m=>m.id===selMode),P=MAPS.find(m=>m.id===selMap);{const r=$('mRule'),h=document.createElement('b'),ul=document.createElement('ul');h.textContent=tx(M.n)+' · '+(M.t>=120?M.t/60+' '+_t('мин','min'):M.t+' '+_t('с','s'));for(const x of RULES[M.id]||[]){const li=document.createElement('li');li.textContent=tx(x);ul.append(li)}r.replaceChildren(h,ul)}$('mdesc').textContent=tx(M.d)+(P?'. '+tx(P.n)+': '+tx(P.d):'');
-  const sub=tx(M.n)+' · '+(P?tx(P.n):_t('случайная карта','random map'));$('selSub').textContent=sub;$('mSel').style.setProperty('--pm',`url(assets/cards/m-${M.id}.webp)`);if(NET.ok&&!roomCode&&!$('goOn').disabled)setPlay(_t('Играть онлайн','Play online'),sub);if(!NET.ok)setPlay(_t('Начать похищение','Start abducting'),sub,$('go'))}
+  const sub=tx(M.n)+' · '+(P?tx(P.n):_t('случайная карта','random map'));$('selSub').textContent=sub;$('mSel').style.setProperty('--pm',`url(assets/cards/m-${M.id}.webp)`);if(NET.ok&&!roomCode&&!$('goOn').disabled)setPlay(_t('Играть','Play'),sub);if(!NET.ok)setPlay(_t('Начать похищение','Start abducting'),sub,$('go'));if(!NET.ok&&!roomCode)setPlay(_t('Играть','Play'),sub)}
 function setPlay(a,b,el=$('goOn')){const x=document.createElement('b'),y=document.createElement('small');x.textContent=a;y.textContent=b;el.replaceChildren(x,y)}
 function pickRound(){const fresh=!LS.get('ufo_tut',0)&&totPts()===0;mode=fresh?'classic':selMode;applyMap(fresh?'farm':selMap==='random'?pick(MAPS).id:selMap)}
 function update(dt){if(NET.on&&!NET.host){clientUpdate(dt);return}LOG=NET.on?NET.ev:null;hostUpdate(dt);LOG=null;if(NET.on)netHostTick(dt)}
@@ -1930,7 +2049,7 @@ function clientUpdate(dt){clock+=dt;if(state==='play')roundT-=dt;
 document.addEventListener('visibilitychange',()=>{if(NET.on)netSend({t:'vis',hidden:document.hidden})});
 $('goOn').onclick=()=>{if(roomCode)netJoin('code',roomCode);else{ac();sfx.tick(4);showView('vPlay');olStat()}};$('goFr').onclick=()=>netJoin('new');
 function netInit(){if(NET.ok){$('goOn').disabled=false;$('goFr').disabled=false;if(roomCode)setPlay(_t(`Войти в комнату ${roomCode}`,`Join room ${roomCode}`),_t('тебя позвал друг','a friend invited you'));else drawSel();if(roomCode){$('inv').hidden=false;$('inv').textContent=_t(`Друг зовёт тебя в комнату ${roomCode}. Жми «Войти» — полетите вместе.`,`A friend invited you to room ${roomCode}. Press «Join» to fly together.`)}}
-  else{$('goOn').hidden=true;$('goFr').hidden=true;$('go').className='btn play';$('go').replaceChildren();$('goOn').after($('go'));drawSel()}}
+  else{$('goOn').disabled=false;$('vPlay').classList.add('off');drawSel()}}
 if(location.hash==='#dbg')window.__g={me:()=>me,ufos:()=>ufos,mines:()=>mines,rt:v=>roundT=v,net:()=>NET,st:()=>state,mode:()=>mode,map:()=>map,kb:()=>kb,strikes:()=>strikes,MUS:()=>MUS,ev:(k,...a)=>gx(k,...a),cr:(a,b)=>crash(a,b),clips:()=>CLIPS.length,pv:()=>pv,wk:()=>wrecks};window.__ok=1;$('go').disabled=false;netInit();applyMap(selMap==='random'?'farm':selMap);drawSel();{const o=$('optMus');o.checked=MUS.on;o.onchange=()=>setMusic(o.checked)}
 let last=performance.now();
 R.setAnimationLoop(now=>{const raw=Math.min(.25,(now-last)/1000),dt=Math.min(.033,raw);last=now;const ts=slowT>0?.3:1;slowT-=dt;if(NET.on){if(NET.host){let r=raw;while(r>1e-4){const s=Math.min(.033,r);update(s);r-=s}}else update(raw)}else if(!PAUSED)update(dt*ts);render(dt);recFrame();hud(dt);adapt(dt)});
